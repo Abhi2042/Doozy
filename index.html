@@ -1,301 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231b9cf0'/%3E%3Cstop offset='50%25' stop-color='%2312b8b8'/%3E%3Cstop offset='100%25' stop-color='%2314c373'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23f7f9fc'/%3E%3Cg transform='translate(26,26) scale(1.28)'%3E%3Cpath d='M52 14 H36 C25 14 18 21 18 32 V40 C18 46 23 50 29 50 C35 50 39 42 46 42 C53 42 57 52 63 52 C68 52 73 46 78 41 L92 27' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M30 62 L34 66 L41 58' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 75 L34 79 L41 71' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='48' y1='62' x2='73' y2='62' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='48' y1='75' x2='73' y2='75' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z' fill='url(%23g)'/%3E%3Cpath d='M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doozy — Your Daily Productivity Partner</title>
-<meta name="description" content="Prepare 1 day in advance for Phase II MBBS lectures, practicals, and clinical postings with multi-task lists, custom subjects, backlog tracking, and schedule photo scanning.">
-<meta name="theme-color" content="#1e88e5">
+<title>Doozy — Daily Study &amp; Class Prep Partner</title>
+<meta name="description" content="Doozy: 1-day-advance MBBS class prep to-do list, multi-task agenda planner, and backlog tracker.">
+<meta name="theme-color" content="#12b8b8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Doozy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23f5f8fc'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='24' y1='144' x2='156' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231877f2'/%3E%3Cstop offset='52%25' stop-color='%2316b3b8'/%3E%3Cstop offset='100%25' stop-color='%2318c97e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M52 38h26M38 66V52a14 14 0 0 1 14-14M38 112v22a14 14 0 0 0 14 14h76a14 14 0 0 0 14-14V88' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 80c12 18 24 18 36 4 8-9 16-9 24 2 8 11 16 10 26-2l24-30' fill='none' stroke='url(%23g)' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 106l6 6 12-12M60 128l6 6 12-12M88 106h34M88 128h34' fill='none' stroke='url(%23g)' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M106 34l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10zM130 24l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z' fill='url(%23g)'/%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f5f8fc'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='84' x2='88' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231877f2'/%3E%3Cstop offset='52%25' stop-color='%2316b3b8'/%3E%3Cstop offset='100%25' stop-color='%2318c97e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M28 20h15M20 36v-8a8 8 0 0 1 8-8M20 62v12a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V48' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 44c7 10 14 10 21 2 5-5 9-5 14 1 5 6 9 6 15-1l14-17' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 59l3.5 3.5 7-7M33 71l3.5 3.5 7-7M49 59h20M49 71h20' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59 18l1.8 5.5 5.5 1.8-5.5 1.8-1.8 5.5-1.8-5.5-5.5-1.8 5.5-1.8 1.8-5.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231b9cf0'/%3E%3Cstop offset='50%25' stop-color='%2312b8b8'/%3E%3Cstop offset='100%25' stop-color='%2314c373'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23f7f9fc'/%3E%3Cpath d='M52 14 H36 C25 14 18 21 18 32 V40 C18 46 23 50 29 50 C35 50 39 42 46 42 C53 42 57 52 63 52 C68 52 73 46 78 41 L92 27' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M30 62 L34 66 L41 58' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 75 L34 79 L41 71' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='48' y1='62' x2='73' y2='62' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='48' y1='75' x2='73' y2='75' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z' fill='url(%23g)'/%3E%3Cpath d='M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f3f6fc;--card:#ffffff;--ink:#17243b;--mut:#62728b;--line:#dce4f0;
-  --acc:#1982e8;--acc2:#16b998;--ok:#0a8f61;--warn:#b37214;--bad:#c83742;
-  color-scheme:light;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="oled"]){
-    --bg:#090f1d;--card:#121c30;--ink:#edf2fc;--mut:#95a5bf;--line:#253550;
-    --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="light"]{
-  --bg:#f3f6fc;--card:#ffffff;--ink:#17243b;--mut:#62728b;--line:#dce4f0;
-  --acc:#1982e8;--acc2:#16b998;--ok:#0a8f61;--warn:#b37214;--bad:#c83742;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#090f1d;--card:#121c30;--ink:#edf2fc;--mut:#95a5bf;--line:#253550;
-  --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
-  color-scheme:dark;
-}
-:root[data-theme="oled"]{
-  --bg:#000000;--card:#070707;--ink:#f5f7fc;--mut:#9aa8bc;--line:#232323;
-  --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
-  color-scheme:dark;
-}
-html{min-height:100%;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#14a8b8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="oled"]){--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#2dd4bf;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}}
+:root[data-theme="light"]{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#14a8b8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
+:root[data-theme="dark"]{--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#2dd4bf;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
+:root[data-theme="oled"]{--bg:#000;--card:#080808;--ink:#f5f7fc;--mut:#9ca9bc;--line:#242424;--acc:#2dd4bf;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
 *{box-sizing:border-box}
-body{
-  margin:0 auto;max-width:720px;min-height:100vh;
-  padding:20px 18px calc(130px + env(safe-area-inset-bottom,0px));
-  color:var(--ink);font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  line-height:1.4;letter-spacing:-0.012em;
-  background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 48%),var(--bg);
-}
-#v{min-height:72vh}
-.brand-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin:2px 0 20px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);
-}
+html{min-height:100%;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;max-width:720px;padding:24px 20px calc(130px + env(safe-area-inset-bottom,0px));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;line-height:1.38;color:var(--ink);background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 46%),var(--bg)}
+#v{min-height:75vh}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px}
 .brand-left{display:flex;align-items:center;gap:10px}
-.brand-logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--acc) 25%,transparent))}
-.brand-title{
-  font-size:18px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;
-  background:linear-gradient(120deg,var(--acc),var(--acc2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.brand-sub{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0.01em}
-
-h1{font-size:clamp(27px,5.5vw,36px);line-height:1.08;letter-spacing:-0.045em;margin:0 0 6px;font-weight:800}
-h2{font-size:18px;letter-spacing:-0.025em;margin:26px 0 5px;font-weight:800}
-h3{font-size:17px;letter-spacing:-0.02em;font-weight:700;margin:2px 0}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.brand-tag{font-size:11px;font-weight:600;color:var(--mut)}
+.btn-scan{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--ink);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn-scan:active{transform:scale(.97)}
+h1{font-size:clamp(28px,5.8vw,36px);line-height:1.08;letter-spacing:-.04em;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;letter-spacing:-.025em;margin:26px 0 6px;font-weight:800}
+h3{font-size:17px;letter-spacing:-.02em;margin:2px 0;font-weight:700}
 small,.m{font-size:13px;line-height:1.45;color:var(--mut)}
-
-.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
-.nav .dt{flex:1;text-align:center}
-.prep-badge{
-  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;
-  background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);
-  font-size:11px;font-weight:700;letter-spacing:0.02em;margin-bottom:5px;
-}
-.ic{
-  width:46px;height:46px;border-radius:15px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-size:24px;font-family:inherit;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:transform .15s,background .15s;
-}
-.ic:active,button:active{transform:scale(.97)}
-
-.card{
-  background:linear-gradient(145deg,color-mix(in srgb,var(--card) 96%,white 4%),var(--card));
-  border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:12px 0;
-  box-shadow:0 8px 26px #00000010;
-}
+.card{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 96%,white 4%),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;margin:13px 0;box-shadow:0 8px 28px #00000010}
 .slot{border-left:4px solid var(--c);padding-left:16px}
-.tm{text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:800;color:var(--mut);margin-bottom:4px}
-
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 16px}
-@media(min-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.tile small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;font-weight:700}
-.tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.03em;margin-top:2px}
-
+.slot-hdr-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tm{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:800;margin-bottom:5px;color:var(--mut)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px;gap:12px}
+.nav .dt{flex:1;text-align:center}
+.ic{width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-family:inherit;cursor:pointer}
+.ic:active,button:active{transform:scale(.97)}
+input[type=date],input[type=text],input[type=tel],input[type=password],input[type=number],select,textarea{background:color-mix(in srgb,var(--bg) 82%,var(--card));border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:15px;padding:10px 12px;width:100%}
+input[type=date]{width:auto;min-height:40px;margin-top:6px}
+input[type=number]{width:84px;padding:8px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+.agenda-box{margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 65%,var(--card));border:1px solid var(--line)}
+.task-list{display:flex;flex-direction:column;gap:7px}
+.task-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.task-item.st-done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--card))}
+.task-item.st-miss{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 6%,var(--card))}
+.task-inp{flex:1;min-width:0;border:0 !important;background:transparent !important;padding:4px 6px !important;font-size:13.5px !important;font-weight:500}
+.task-item.st-done .task-inp{text-decoration:line-through;color:var(--mut)}
+.t-btn{min-width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--card));color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+.t-btn.on-p{background:var(--ok);border-color:var(--ok);color:#04180f}
+.t-btn.on-a{background:var(--bad);border-color:var(--bad);color:#fff}
+.t-btn.del{color:var(--mut);font-size:13px}
+.add-task-row{display:flex;gap:6px;margin-top:8px}
+.add-task-row input{flex:1;padding:8px 10px;font-size:13.5px;border-radius:10px}
+.add-task-row button{padding:0 13px;border-radius:10px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 18px}
+.tile{padding:13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tile small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tile b{display:block;font-size:22px;letter-spacing:-.04em;margin-top:3px;font-weight:800}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
-.acts button,.seg button,.grid button,.btn{
-  min-height:42px;border-radius:12px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 60%,var(--card));color:var(--ink);
-  font-family:inherit;font-size:13px;font-weight:700;padding:8px 10px;
-  transition:background .15s,border-color .15s,transform .15s;
-}
+.acts button,.seg button,.grid button,.btn{min-height:42px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--card));color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px}
 .acts .p.on{background:var(--ok);border-color:var(--ok);color:#04180f}
 .acts .a.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .acts .c.on{background:var(--mut);border-color:var(--mut);color:var(--card)}
-
-/* Multi-task list inside each slot */
-.task-list{display:flex;flex-direction:column;gap:7px;margin-top:11px}
-.task-row{
-  display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:12px;
-  background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--line);
-  transition:border-color .15s,background .15s;
-}
-.task-row.st-done{
-  border-color:color-mix(in srgb,var(--ok) 45%,var(--line));
-  background:color-mix(in srgb,var(--ok) 8%,var(--card));
-}
-.task-row.st-miss{
-  border-color:color-mix(in srgb,var(--bad) 45%,var(--line));
-  background:color-mix(in srgb,var(--bad) 8%,var(--card));
-}
-.task-txt{
-  flex:1;min-width:0;border:0!important;background:transparent!important;
-  padding:4px!important;margin:0!important;min-height:32px!important;
-  font-size:14px;font-weight:600;color:var(--ink);border-radius:7px!important;
-}
-.task-txt:focus{background:var(--card)!important;padding:4px 8px!important}
-.task-row.st-done .task-txt{text-decoration:line-through;opacity:0.72}
-.t-mini-acts{display:flex;align-items:center;gap:4px;flex:none}
-.t-btn{
-  width:32px;height:32px;min-height:32px;border-radius:9px;border:1px solid var(--line);
-  background:var(--card);color:var(--mut);font-size:13px;font-weight:800;
-  display:inline-flex;align-items:center;justify-content:center;padding:0;
-}
-.t-btn.done.on{background:var(--ok);border-color:var(--ok);color:#04180f}
-.t-btn.miss.on{background:var(--bad);border-color:var(--bad);color:#fff}
-.t-btn.del:hover{border-color:var(--bad);color:var(--bad)}
-
-.task-add-bar{display:flex;gap:7px;margin-top:9px;align-items:center}
-.task-add-bar input{
-  flex:1;margin:0!important;padding:9px 12px!important;min-height:38px!important;font-size:13px!important;
-}
-.btn-add-task{
-  flex:none;padding:0 13px;min-height:38px;border-radius:11px;
-  border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));
-  background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);
-  font-weight:800;font-size:12px;white-space:nowrap;
-}
-
-/* Custom subject adder */
-.custom-sub-banner{margin:14px 0 8px}
-.btn-custom-sub{
-  width:100%;min-height:46px;border-radius:15px;
-  border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--line));
-  background:color-mix(in srgb,var(--acc) 7%,var(--card));
-  color:var(--acc);font-weight:800;font-size:14px;
-}
-.custom-sub-card{
-  border:1.5px solid var(--acc);
-  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 7%,var(--card)),var(--card));
-}
-.slot-hdr-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.badge-custom{
-  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;
-  text-transform:uppercase;padding:2px 8px;border-radius:99px;
-  background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);
-}
-
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tools .btn{flex:1 1 calc(50% - 4px)}
-.btn.main,.main{
-  width:100%;background:linear-gradient(135deg,var(--acc),var(--acc2));
-  border-color:transparent;color:#fff;font-weight:800;min-height:48px;
-  border-radius:14px;font-size:15px;margin-top:12px;
-  box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 22%,transparent);
-}
-.btn:disabled,.main:disabled{opacity:.4}
+.tools .btn{flex:1 1 calc(50% - 4px);padding:11px 10px}
+.btn.main,.main{width:100%;background:var(--acc);border-color:var(--acc);color:#071022;font-weight:800;min-height:48px;border-radius:14px;margin-top:12px;cursor:pointer;font-size:15px}
+.btn:disabled,.main:disabled{opacity:.4;cursor:not-allowed}
 .seg{display:flex;gap:5px;padding:4px;border:1px solid var(--line);background:var(--bg);border-radius:14px}
 .seg button{flex:1;border:0;background:transparent}
-.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:#071022}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pc{font-size:25px;font-weight:800;letter-spacing:-0.04em}
-.bar{height:8px;background:color-mix(in srgb,var(--line) 75%,var(--bg));border-radius:99px;position:relative;overflow:hidden;margin:11px 0 8px}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,var(--bg));position:relative;overflow:hidden;margin:12px 0 8px}
 .bar i{display:block;height:100%;background:var(--c);border-radius:99px}
-.chip{display:inline-block;padding:3px 9px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border:1px solid currentColor}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc{font-size:25px;font-weight:800;letter-spacing:-.04em}
+.chip{display:inline-block;padding:3px 9px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;font-weight:700;border:1px solid currentColor}
 .safe{color:var(--ok)}.edge{color:var(--warn)}.low{color:var(--bad)}.new{color:var(--mut)}
-.msg{font-size:13px}
-.ring{display:flex;align-items:center;gap:18px;padding:18px;margin:14px 0 6px}
-.ring svg{flex:none;width:124px;height:124px}
-
-label{display:block;font-weight:700;font-size:13px;margin-top:12px}
-input[type=text],input[type=tel],input[type=password],select,input[type=date],.set input[type=number]{
-  width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;
-  border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,var(--card));
-  color:var(--ink);font-family:inherit;font-size:15px;min-height:42px;
-}
-input[type=date]{width:auto}
-.set input[type=number]{width:84px;margin-top:0}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+.ring{display:flex;align-items:center;gap:20px;padding:20px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .set:last-child{border:0}
-.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px;font-weight:600}
-
-/* Scan Photo Bar & Modal */
-.scan-btn-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin:10px 0 12px;padding:12px 15px;border-radius:16px;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--acc2) 10%,var(--card)));
-  border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));
-}
-.btn-scan{
-  flex:none;padding:9px 14px;min-height:38px;border-radius:11px;border:0;
-  background:linear-gradient(135deg,var(--acc),var(--acc2));
-  color:#fff;font-weight:800;font-size:13px;white-space:nowrap;
-}
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(8,14,27,0.68);backdrop-filter:blur(6px);
-  z-index:80;display:flex;align-items:flex-end;justify-content:center;
-  padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));
-}
-@media(min-width:600px){.modal-backdrop{align-items:center}}
-.modal-box{
-  width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
-  background:var(--card);border:1px solid var(--line);border-radius:24px;
-  padding:20px;box-shadow:0 20px 50px #00000045;
-}
-.two-col{display:grid;grid-template-columns:1fr;gap:8px}
-@media(min-width:520px){.two-col{grid-template-columns:1fr 1fr}}
-.scan-item{
-  padding:11px;border-radius:13px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 70%,var(--card));margin-top:8px;
-}
-
-/* Toast */
-.toast{
-  position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-  background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px;
-  font-size:13px;font-weight:700;box-shadow:0 10px 25px #00000035;z-index:95;
-  opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:90vw;text-align:center;
-}
-.toast.show{opacity:1}
-
-/* Bottom Navigation */
-nav{
-  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  transform:translateX(-50%);width:min(96%,540px);padding:6px;
-  display:flex;justify-content:center;gap:4px;
-  background:color-mix(in srgb,var(--card) 92%,transparent);
-  border:1px solid var(--line);border-radius:20px;
-  box-shadow:0 12px 38px #00000028;backdrop-filter:blur(16px);z-index:50;
-}
+label{display:block;font-size:13px;font-weight:700;margin-top:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
+.prep-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.03em;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.nav-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:800;background:var(--bad);color:#fff;vertical-align:middle}
+nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,540px);padding:7px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);display:flex;gap:4px;z-index:20}
 nav[hidden]{display:none}
-nav button{
-  flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;
-  color:var(--mut);font-family:inherit;font-weight:700;font-size:12px;
-  position:relative;padding:6px 4px;
-}
-nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:2px}
+nav button{flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:3px}
 nav button[data-v="today"]:before{content:"◷"}
 nav button[data-v="over"]:before{content:"▥"}
-nav button[data-v="backlog"]:before{content:"📌"}
+nav button[data-v="backlog"]:before{content:"📋"}
 nav button[data-v="set"]:before{content:"⚙"}
-nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
-.nav-badge{
-  position:absolute;top:4px;right:10px;background:var(--bad);color:#fff;
-  font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;line-height:1.3;
-}
-.app-footer{text-align:center;margin-top:32px;padding:10px 0 6px;font-size:12px;font-weight:600;color:var(--mut)}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav button.on{background:var(--acc);color:#071022}
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,14,27,.68);backdrop-filter:blur(6px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:600px){.modal-backdrop{align-items:center}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px 22px}}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:20px;box-shadow:0 20px 60px #0007}
+.scan-item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:color-mix(in srgb,var(--bg) 70%,var(--card))}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.imp-textarea{min-height:125px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.45;resize:vertical;margin-top:6px}
+.prompt-preview{font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:90;box-shadow:0 8px 24px #0004}
+.app-footer{text-align:center;margin-top:32px;padding:12px 0 8px;font-size:12px;font-weight:600;color:var(--mut)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <main id="v"></main>
 <div id="modal-root"></div>
-<footer class="app-footer">Made with 💖 for students of ASIMSR by BR07</footer>
+<div id="toast-root"></div>
+<footer class="app-footer">Doozy · Daily Class Prep &amp; Backlog Partner</footer>
 <nav hidden>
-  <button data-v="today" data-act="nav" data-tab="today">Today</button>
-  <button data-v="over" data-act="nav" data-tab="over">Overview</button>
-  <button data-v="backlog" data-act="nav" data-tab="backlog">Backlog<span id="nav-bl-badge" class="nav-badge" hidden>0</span></button>
-  <button data-v="set" data-act="nav" data-tab="set">Settings</button>
+  <button data-v="today" data-act="nav">Today</button>
+  <button data-v="over" data-act="nav">Progress</button>
+  <button data-v="backlog" data-act="nav">Backlog</button>
+  <button data-v="set" data-act="nav">Settings</button>
 </nav>
 
 <script>
-(function(){
+(function () {
   'use strict';
 
-  /* --- CONSTANTS & TIMETABLE DATA --- */
+  const DOOZY_LOGO = `<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" style="flex:none;border-radius:10px">
+    <defs><linearGradient id="dz-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1b9cf0"/><stop offset="50%" stop-color="#12b8b8"/><stop offset="100%" stop-color="#14c373"/></linearGradient></defs>
+    <rect width="100" height="100" rx="22" fill="color-mix(in srgb, var(--acc) 12%, var(--card))"/>
+    <path d="M52 14 H36 C25 14 18 21 18 32 V40 C18 46 23 50 29 50 C35 50 39 42 46 42 C53 42 57 52 63 52 C68 52 73 46 78 41 L92 27" fill="none" stroke="url(#dz-grad)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51" fill="none" stroke="url(#dz-grad)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M30 62 L34 66 L41 58" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 75 L34 79 L41 71" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="48" y1="62" x2="73" y2="62" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="48" y1="75" x2="73" y2="75" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z" fill="url(#dz-grad)"/>
+    <path d="M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z" fill="url(#dz-grad)"/>
+  </svg>`;
+
+  // Academic calendar boundaries
   const START = new Date(2026, 8, 28);
   const LEC_END = new Date(2027, 7, 31);
   const CLINICAL_THEORY_END = new Date(2027, 0, 31);
@@ -316,8 +161,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     'Obs & Gynae': '#c23a9a',
     Paediatrics: '#4aa53a',
     Surgery: '#b8302f',
-    'Field Visit': '#16b998',
-    'Revision / PYQs': '#1982e8'
+    'Field Visit': '#14a8b8'
   };
 
   const DEPT = ['Medicine', 'Surgery', 'Obs & Gynae', 'Paediatrics', 'Community Medicine', 'Ophthalmology', 'ENT'];
@@ -332,53 +176,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   ];
   const BATCHES = 'ABCDEFGHIJKLMN'.split('');
 
-  const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyDwodSSW9-n4lg8LqCepiclq6qPLxBSOPI",
-    authDomain: "doozy-f4e35.firebaseapp.com",
-    projectId: "doozy-f4e35",
-    storageBucket: "doozy-f4e35.firebasestorage.app",
-    messagingSenderId: "17811722988",
-    appId: "1:17811722988:web:83cd26336e54306be70bc9"
-  };
-
-  /* --- HELPERS --- */
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const pad = n => String(n).padStart(2, '0');
-  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
-  const fd = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' });
-  const fp = v => v == null ? '-' : v.toFixed(1) + '%';
-
-  const PREP_MIN = addDays(START, -1);
-  const PREP_MAX = addDays(END, -1);
-  const clampPrep = d => d < PREP_MIN ? new Date(PREP_MIN) : d > PREP_MAX ? new Date(PREP_MAX) : d;
-
-  const t0 = new Date();
-  const TOD = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
-  let cur = clampPrep(TOD);
-
-  const LS = (k, v) => {
-    try {
-      if (v === undefined) {
-        const raw = localStorage.getItem(k);
-        return raw ? JSON.parse(raw) : null;
-      }
-      if (v === null) {
-        localStorage.removeItem(k);
-        return null;
-      }
-      localStorage.setItem(k, JSON.stringify(v));
-    } catch (e) {
-      return null;
-    }
-  };
-
-  const DATA_SCHEMA_VERSION = 3;
-  const profileKey = p => 'doozy-u-' + p;
-  const legacyKey = p => 'mbbs-u-' + p;
-  const safetyKey = p => 'doozy-safe-' + p;
-
   const def = () => ({
     name: '',
     cb: '',
@@ -387,80 +184,87 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     tT: 75,
     tP: 80,
     theme: 'auto',
-    rec: {},         // { [classDateIso]: { [slotId]: 'P'|'A'|'C' } }
-    topics: {},      // { [classDateIso]: { [slotId]: string } }
-    slotTasks: {},   // { [classDateIso]: { [slotId]: [ { id, text, status: ''|'P'|'A', updatedAt } ] } }
-    customSlots: {}, // { [classDateIso]: [ { id, sub, t, ty, n, updatedAt } ] }
+    rec: {},
+    notes: {},
+    tasks: {},
+    customSlots: {},
+    meta: {},
+    deletedMeta: {},
+    backlogMonth: 'ALL',
+    backlogSub: 'ALL',
     examModeEnabled: false,
     prepDaysI: 3,
     prepDaysII: 3,
     round2Enabled: false,
     round2DaysPerRotation: 14,
-    backlogMonth: 'ALL',
-    backlogSub: 'ALL',
-    openaiKey: '',
-    updatedAt: 0
+    openaiKey: ''
   });
+
+  const LS = (k, v) => {
+    try {
+      if (v === undefined) return JSON.parse(localStorage.getItem(k));
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const DATA_SCHEMA_VERSION = 3;
+  const profileKey = p => 'mbbs-u-' + p;
+  const safetyKey = p => 'mbbs-safe-' + p;
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parseIso = s => { const p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
+  const clamp = d => d < START ? new Date(START) : d > END ? new Date(END) : d;
+  const t0 = new Date();
+  const TOD = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+  let cur = clamp(TOD);
+  const $ = s => document.querySelector(s);
+  const fd = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' });
+  const monthKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1);
+  const monthLabel = ym => { const [y, m] = ym.split('-'); return new Date(+y, +m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); };
 
   let U = null;
   let P = '';
   let view = 'today';
   let armed = false;
 
-  const CustomSubForm = {
-    open: false,
-    preset: 'Pharmacology',
-    customName: '',
-    timeLabel: 'Self Study',
-    ty: 'T',
-    firstTask: ''
-  };
-
-  const Scanner = {
-    open: false,
-    busy: false,
-    status: '',
-    previewUrl: '',
-    items: []
-  };
-
+  const CustomSubForm = { open: false, sub: 'Pharmacology', customName: '', time: 'Evening Self-Study', firstTask: '' };
+  const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
   let toastTimer = null;
-  function showToast(msg) {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
+
+  function toast(msg) {
+    const r = $('#toast-root');
+    if (!r) return;
+    r.innerHTML = `<div class="toast">${esc(msg)}</div>`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => { r.innerHTML = ''; }, 2400);
   }
 
-  function migrateUser(u) {
-    if (!u || typeof u !== 'object') return def();
-    const out = Object.assign(def(), u);
-    if (!out.rec || typeof out.rec !== 'object') out.rec = {};
-    if (!out.topics || typeof out.topics !== 'object') out.topics = {};
-    if (!out.slotTasks || typeof out.slotTasks !== 'object') out.slotTasks = {};
-    if (!out.customSlots || typeof out.customSlots !== 'object') out.customSlots = {};
-    // Migrate legacy single-line topics into slotTasks so everything uses the multi-task list
-    Object.keys(out.topics).forEach(dt => {
-      const tMap = out.topics[dt] || {};
-      const rMap = out.rec[dt] || {};
-      Object.keys(tMap).forEach(sid => {
-        const txt = String(tMap[sid] || '').trim();
-        if (!txt) return;
-        if (!out.slotTasks[dt]) out.slotTasks[dt] = {};
-        if (!Array.isArray(out.slotTasks[dt][sid]) || out.slotTasks[dt][sid].length === 0) {
-          const st = (rMap[sid] === 'P' || rMap[sid] === 'A') ? rMap[sid] : '';
-          out.slotTasks[dt][sid] = [{
-            id: 't_mig_' + sid,
-            text: txt,
-            status: st,
-            updatedAt: out.updatedAt || Date.now()
-          }];
+  function hydrateUser(raw) {
+    const u = Object.assign(def(), raw || {});
+    u.rec = u.rec && typeof u.rec === 'object' ? u.rec : {};
+    u.notes = u.notes && typeof u.notes === 'object' ? u.notes : {};
+    u.tasks = u.tasks && typeof u.tasks === 'object' ? u.tasks : {};
+    u.customSlots = u.customSlots && typeof u.customSlots === 'object' ? u.customSlots : {};
+    u.meta = u.meta && typeof u.meta === 'object' ? u.meta : {};
+    u.deletedMeta = u.deletedMeta && typeof u.deletedMeta === 'object' ? u.deletedMeta : {};
+    Object.entries(u.notes).forEach(([dk, dayNotes]) => {
+      if (!dayNotes || typeof dayNotes !== 'object') return;
+      Object.entries(dayNotes).forEach(([sid, txt]) => {
+        const clean = String(txt || '').trim();
+        if (!clean) return;
+        if (!u.tasks[dk]) u.tasks[dk] = {};
+        if (!Array.isArray(u.tasks[dk][sid]) || u.tasks[dk][sid].length === 0) {
+          const st = (u.rec[dk] && u.rec[dk][sid]) || '';
+          u.tasks[dk][sid] = [{ id: 't_' + sid + '_legacy', text: clean, st: st === 'P' || st === 'A' ? st : '', ts: Date.now() }];
         }
       });
     });
-    return out;
+    return u;
   }
 
   function makeSafetyCopy(p) {
@@ -468,258 +272,217 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     try {
       const raw = localStorage.getItem(profileKey(p));
       if (!raw) return false;
-      localStorage.setItem(safetyKey(p), JSON.stringify({
-        app: 'doozy-safety',
-        schemaVersion: DATA_SCHEMA_VERSION,
-        savedAt: new Date().toISOString(),
-        raw
-      }));
+      localStorage.setItem(safetyKey(p), JSON.stringify({ app: 'doozy-safety', schemaVersion: DATA_SCHEMA_VERSION, savedAt: new Date().toISOString(), raw }));
       return true;
     } catch (e) {
       return false;
     }
   }
 
-  /* --- INITIAL LOAD --- */
-  {
-    const savedPhone = LS('doozy-cur') || LS('mbbs-cur');
-    if (savedPhone) {
-      const rawU = LS(profileKey(savedPhone)) || LS(legacyKey(savedPhone));
-      if (rawU) {
-        U = migrateUser(rawU);
-        P = savedPhone;
-        LS('doozy-cur', P);
-        LS(profileKey(P), U);
-      }
-    }
-  }
+  // Silent Delta + Most-Advanced-State Cloud Sync
+  const FB_CFG = {
+    apiKey: "AIzaSyDwodSSW9-n4lg8LqCepiclq6qPLxBSOPI",
+    authDomain: "doozy-f4e35.firebaseapp.com",
+    projectId: "doozy-f4e35",
+    storageBucket: "doozy-f4e35.firebasestorage.app",
+    messagingSenderId: "17811722988",
+    appId: "1:17811722988:web:83cd26336e54306be70bc9"
+  };
 
-  /* --- SILENT BACKGROUND CLOUD SYNC (DELTA + MOST-ADVANCED STATE) --- */
-  let db = null;
-  let syncTimer = null;
-  let unsubSnap = null;
-  let lastSyncedHash = '';
+  let fbDb = null;
+  let unsubSync = null;
+  let pushTimer = null;
+  let syncPaused = false;
+  let lastSnapshotJson = '';
+  const STATUS_RANK = { '': 0, 'C': 1, 'A': 2, 'P': 3 };
 
-  const STATUS_RANK = { P: 3, A: 2, C: 2 };
-  const rankOf = v => STATUS_RANK[v] || 0;
-
-  function computeStateHash(u) {
-    if (!u) return '';
+  function buildComparableSnapshot(u) {
     return JSON.stringify({
-      name: u.name, cb: u.cb, pg: u.pg, done: u.done,
-      tT: u.tT, tP: u.tP, rec: u.rec, slotTasks: u.slotTasks, customSlots: u.customSlots,
+      cb: u.cb, pg: u.pg, tT: u.tT, tP: u.tP,
+      rec: u.rec, tasks: u.tasks, customSlots: u.customSlots,
       examModeEnabled: u.examModeEnabled, prepDaysI: u.prepDaysI, prepDaysII: u.prepDaysII,
       round2Enabled: u.round2Enabled, round2DaysPerRotation: u.round2DaysPerRotation
     });
   }
 
-  function mergeMostAdvanced(localU, remoteU) {
-    if (!remoteU || typeof remoteU !== 'object') return { merged: localU, changed: false };
-    const L = migrateUser(localU);
-    const R = migrateUser(remoteU);
+  function mergeAdvancedState(localU, remoteU) {
+    const merged = hydrateUser(localU);
+    const rem = hydrateUser(remoteU);
     let changed = false;
 
-    const allDates = new Set([
-      ...Object.keys(L.rec), ...Object.keys(R.rec),
-      ...Object.keys(L.slotTasks), ...Object.keys(R.slotTasks),
-      ...Object.keys(L.customSlots), ...Object.keys(R.customSlots)
-    ]);
+    const allDates = new Set([...Object.keys(merged.rec), ...Object.keys(rem.rec), ...Object.keys(merged.tasks), ...Object.keys(rem.tasks), ...Object.keys(merged.customSlots), ...Object.keys(rem.customSlots)]);
 
-    allDates.forEach(dt => {
-      // Merge rec statuses (keep highest advancement rank: Done > Didn't finish/Off > Unmarked)
-      const lRec = L.rec[dt] || {};
-      const rRec = R.rec[dt] || {};
+    allDates.forEach(dk => {
+      if (Array.isArray(rem.customSlots[dk])) {
+        if (!Array.isArray(merged.customSlots[dk])) merged.customSlots[dk] = [];
+        const existingIds = new Set(merged.customSlots[dk].map(x => x.id));
+        rem.customSlots[dk].forEach(cs => {
+          if (cs && cs.id && !existingIds.has(cs.id)) {
+            merged.customSlots[dk].push(cs);
+            changed = true;
+          }
+        });
+      }
+
+      const lRec = merged.rec[dk] || {};
+      const rRec = rem.rec[dk] || {};
       const sids = new Set([...Object.keys(lRec), ...Object.keys(rRec)]);
       sids.forEach(sid => {
-        const lv = lRec[sid];
-        const rv = rRec[sid];
-        if (!lv && rv) {
-          if (!L.rec[dt]) L.rec[dt] = {};
-          L.rec[dt][sid] = rv;
-          changed = true;
-        } else if (lv && rv && lv !== rv && rankOf(rv) > rankOf(lv)) {
-          L.rec[dt][sid] = rv;
+        const mk = `${dk}|${sid}`;
+        const lv = lRec[sid] || '';
+        const rv = rRec[sid] || '';
+        const lTs = (merged.meta[mk] && merged.meta[mk].ts) || 0;
+        const rTs = (rem.meta[mk] && rem.meta[mk].ts) || 0;
+        const lRank = STATUS_RANK[lv] || 0;
+        const rRank = STATUS_RANK[rv] || 0;
+        if (rRank > lRank || (rRank === lRank && rTs > lTs && rv !== lv)) {
+          if (!merged.rec[dk]) merged.rec[dk] = {};
+          merged.rec[dk][sid] = rv;
+          merged.meta[mk] = { ts: Math.max(lTs, rTs, Date.now()) };
           changed = true;
         }
       });
 
-      // Merge customSlots by id
-      const lCust = Array.isArray(L.customSlots[dt]) ? L.customSlots[dt] : [];
-      const rCust = Array.isArray(R.customSlots[dt]) ? R.customSlots[dt] : [];
-      if (rCust.length) {
-        const map = new Map(lCust.map(c => [c.id, c]));
-        rCust.forEach(rc => {
-          if (rc && rc.id && !map.has(rc.id)) {
-            map.set(rc.id, rc);
-            changed = true;
-          }
-        });
-        L.customSlots[dt] = Array.from(map.values());
-      }
-
-      // Merge slotTasks per slot and task id
-      const lTasksObj = L.slotTasks[dt] || {};
-      const rTasksObj = R.slotTasks[dt] || {};
-      const tSids = new Set([...Object.keys(lTasksObj), ...Object.keys(rTasksObj)]);
+      const lTasksDay = merged.tasks[dk] || {};
+      const rTasksDay = rem.tasks[dk] || {};
+      const tSids = new Set([...Object.keys(lTasksDay), ...Object.keys(rTasksDay)]);
       tSids.forEach(sid => {
-        const lList = Array.isArray(lTasksObj[sid]) ? lTasksObj[sid] : [];
-        const rList = Array.isArray(rTasksObj[sid]) ? rTasksObj[sid] : [];
-        if (!rList.length) return;
-        const tMap = new Map(lList.map(t => [t.id, { ...t }]));
+        const lList = Array.isArray(lTasksDay[sid]) ? lTasksDay[sid] : [];
+        const rList = Array.isArray(rTasksDay[sid]) ? rTasksDay[sid] : [];
+        const byId = new Map();
+        lList.forEach(t => { if (t && t.id) byId.set(t.id, { ...t }); });
         rList.forEach(rt => {
           if (!rt || !rt.id) return;
-          const lt = tMap.get(rt.id);
+          if (merged.deletedMeta[rt.id]) return;
+          const lt = byId.get(rt.id);
           if (!lt) {
-            tMap.set(rt.id, { ...rt });
+            byId.set(rt.id, { ...rt });
             changed = true;
           } else {
-            const bestRank = Math.max(rankOf(lt.status), rankOf(rt.status));
-            const bestStatus = bestRank === 3 ? 'P' : (rankOf(rt.status) > rankOf(lt.status) ? rt.status : lt.status);
-            const rNewer = (rt.updatedAt || 0) > (lt.updatedAt || 0);
-            const bestText = rNewer && rt.text ? rt.text : (lt.text || rt.text || '');
-            if (bestStatus !== lt.status || bestText !== lt.text) {
-              tMap.set(rt.id, {
-                id: rt.id,
-                text: bestText,
-                status: bestStatus,
-                updatedAt: Math.max(lt.updatedAt || 0, rt.updatedAt || 0)
-              });
+            const lr = STATUS_RANK[lt.st || ''] || 0;
+            const rr = STATUS_RANK[rt.st || ''] || 0;
+            const betterSt = rr > lr ? (rt.st || '') : (lt.st || '');
+            const betterText = (rt.ts || 0) > (lt.ts || 0) && rt.text ? rt.text : (lt.text || rt.text || '');
+            const maxTs = Math.max(lt.ts || 0, rt.ts || 0);
+            if (betterSt !== (lt.st || '') || betterText !== (lt.text || '')) {
+              byId.set(rt.id, { id: rt.id, text: betterText, st: betterSt, ts: maxTs });
               changed = true;
             }
           }
         });
-        if (!L.slotTasks[dt]) L.slotTasks[dt] = {};
-        L.slotTasks[dt][sid] = Array.from(tMap.values());
+        if (byId.size > 0) {
+          if (!merged.tasks[dk]) merged.tasks[dk] = {};
+          merged.tasks[dk][sid] = Array.from(byId.values());
+        }
       });
     });
 
-    if ((R.updatedAt || 0) > (L.updatedAt || 0)) {
-      ['cb', 'pg', 'tT', 'tP', 'examModeEnabled', 'prepDaysI', 'prepDaysII', 'round2Enabled', 'round2DaysPerRotation'].forEach(k => {
-        if (R[k] !== undefined && L[k] !== R[k]) {
-          L[k] = R[k];
-          changed = true;
-        }
-      });
-      if (R.done && !L.done) {
-        L.done = true;
-        changed = true;
-      }
-    }
-
-    return { merged: L, changed };
+    return { merged, changed };
   }
 
-  function pushCloudDelta() {
-    if (!db || !U || !P || !navigator.onLine) return;
-    const currentHash = computeStateHash(U);
-    if (currentHash === lastSyncedHash) return;
-    const payload = {
-      name: U.name,
-      cb: U.cb,
-      pg: U.pg,
-      done: U.done,
-      tT: U.tT,
-      tP: U.tP,
-      rec: U.rec,
-      topics: U.topics,
-      slotTasks: U.slotTasks,
-      customSlots: U.customSlots,
-      examModeEnabled: U.examModeEnabled,
-      prepDaysI: U.prepDaysI,
-      prepDaysII: U.prepDaysII,
-      round2Enabled: U.round2Enabled,
-      round2DaysPerRotation: U.round2DaysPerRotation,
-      updatedAt: U.updatedAt || Date.now()
-    };
-    db.collection('doozy_users').doc(P).set(payload, { merge: true })
-      .then(() => { lastSyncedHash = currentHash; })
-      .catch(() => {});
+  function scheduleCloudPush() {
+    if (!U || !P || syncPaused || !fbDb) return;
+    const snap = buildComparableSnapshot(U);
+    if (snap === lastSnapshotJson) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => pushDeltaToCloud(), 800);
   }
 
-  function startCloudListener() {
-    if (!db || !P) return;
-    if (unsubSnap) { try { unsubSnap(); } catch (e) {} }
+  async function pushDeltaToCloud() {
+    if (!U || !P || !fbDb) return;
     try {
-      unsubSnap = db.collection('doozy_users').doc(P).onSnapshot(doc => {
-        if (!doc.exists || !U) return;
-        const remote = doc.data();
-        const { merged, changed } = mergeMostAdvanced(U, remote);
+      const snap = buildComparableSnapshot(U);
+      if (snap === lastSnapshotJson) return;
+      const docRef = fbDb.collection('doozy_users').doc(P);
+      const docSnap = await docRef.get();
+      let payload = U;
+      if (docSnap.exists) {
+        const { merged, changed } = mergeAdvancedState(U, docSnap.data());
         if (changed) {
           U = merged;
           LS(profileKey(P), U);
-          lastSyncedHash = computeStateHash(U);
+        }
+        payload = U;
+      }
+      await docRef.set(JSON.parse(JSON.stringify(payload)), { merge: true });
+      lastSnapshotJson = buildComparableSnapshot(U);
+    } catch (e) {
+      // Silent background sync fallback
+    }
+  }
+
+  function startCloudSync() {
+    if (unsubSync) { try { unsubSync(); } catch (e) {} unsubSync = null; }
+    if (!U || !P || !fbDb) return;
+    lastSnapshotJson = buildComparableSnapshot(U);
+    try {
+      const docRef = fbDb.collection('doozy_users').doc(P);
+      unsubSync = docRef.onSnapshot(snap => {
+        if (!snap.exists) {
+          pushDeltaToCloud();
+          return;
+        }
+        const { merged, changed } = mergeAdvancedState(U, snap.data());
+        if (changed) {
+          syncPaused = true;
+          U = merged;
+          LS(profileKey(P), U);
+          lastSnapshotJson = buildComparableSnapshot(U);
+          syncPaused = false;
           refresh();
-        } else {
-          lastSyncedHash = computeStateHash(U);
         }
       }, () => {});
     } catch (e) {}
   }
 
-  function initFirebaseQuietly() {
-    if (db) return;
-    const loadScript = src => new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = src;
-      s.async = true;
-      s.onload = res;
-      s.onerror = rej;
-      document.head.appendChild(s);
-    });
-    loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
-      .then(() => loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'))
-      .then(() => {
-        if (!window.firebase) return;
-        if (!window.firebase.apps.length) {
-          window.firebase.initializeApp(FIREBASE_CONFIG);
-        }
-        db = window.firebase.firestore();
-        if (P && U) {
-          startCloudListener();
-          pushCloudDelta();
-        }
-      })
-      .catch(() => {});
-  }
-
-  function save(skipCloud) {
-    if (!U || !P) return;
-    U.updatedAt = Date.now();
-    makeSafetyCopy(P);
-    LS(profileKey(P), U);
-    if (!skipCloud) {
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(pushCloudDelta, 600);
-    }
-  }
-
-  function manualSyncNow() {
-    if (!U || !P) return;
-    if (!db) {
-      initFirebaseQuietly();
-      showToast('Sync check started in background');
+  function loadFirebaseSafely() {
+    if (window.firebase && window.firebase.firestore) {
+      try {
+        if (!window.firebase.apps.length) window.firebase.initializeApp(FB_CFG);
+        fbDb = window.firebase.firestore();
+        if (U && P) startCloudSync();
+      } catch (e) {}
       return;
     }
-    db.collection('doozy_users').doc(P).get()
-      .then(doc => {
-        if (doc.exists) {
-          const { merged, changed } = mergeMostAdvanced(U, doc.data());
-          if (changed) {
-            U = merged;
-            LS(profileKey(P), U);
-            refresh();
-          }
-        }
-        lastSyncedHash = '';
-        pushCloudDelta();
-        showToast('Cloud sync complete');
-      })
-      .catch(() => showToast('Saved locally on this device'));
+    const s1 = document.createElement('script');
+    s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+    s1.async = true;
+    s1.onload = () => {
+      const s2 = document.createElement('script');
+      s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s2.async = true;
+      s2.onload = () => {
+        try {
+          if (!window.firebase.apps.length) window.firebase.initializeApp(FB_CFG);
+          fbDb = window.firebase.firestore();
+          if (U && P) startCloudSync();
+        } catch (e) {}
+      };
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
   }
 
-  /* --- SCHEDULE & ROTATION LOGIC --- */
-  const targetClassDate = () => addDays(cur, 1);
-  const bi = () => Math.max(0, BATCHES.indexOf(U.cb)) % 7;
+  const save = () => {
+    if (U && P) {
+      makeSafetyCopy(P);
+      LS(profileKey(P), U);
+      scheduleCloudPush();
+    }
+  };
+
+  {
+    const p = LS('mbbs-cur');
+    if (p) {
+      const u = LS(profileKey(p));
+      if (u) {
+        U = hydrateUser(u);
+        P = p;
+      }
+    }
+  }
+
+  const bi = () => BATCHES.indexOf(U.cb) % 7;
 
   function getRound2Ranges() {
     if (!U || !U.round2Enabled) return [];
@@ -757,25 +520,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     if (!U || !U.examModeEnabled) return false;
     const checkPrep = (startDate, days) => {
       if (!days || days <= 0) return false;
-      const end = addDays(startDate, -1);
-      const start = addDays(end, -(days - 1));
+      const end = new Date(startDate);
+      end.setDate(end.getDate() - 1);
+      const start = new Date(end);
+      start.setDate(start.getDate() - (days - 1));
       return d >= start && d <= end;
     };
     return checkPrep(INT_I_START, U.prepDaysI) || checkPrep(INT_II_START, U.prepDaysII);
   }
 
-  function applyTheme() {
+  function theme() {
     const t = U ? U.theme : 'auto';
-    if (t === 'auto') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.dataset.theme = t;
-    }
+    if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme = t;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === 'oled' ? '#000000' : t === 'dark' ? '#090f1d' : '#1e88e5';
+    if (meta) meta.content = t === 'oled' ? '#000000' : t === 'dark' ? '#080e1b' : t === 'light' ? '#f3f6fc' : '#12b8b8';
   }
 
-  function slots(d) {
+  // Returns base timetable + custom subjects for a given CLASS date
+  function slotsForClassDate(d) {
+    const dk = iso(d);
     const w = d.getDay();
     const r = [];
     if (w !== 0) {
@@ -788,183 +552,88 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           morningSub = ['', 'Pharmacology', 'Microbiology', 'Pathology', 'Pharmacology', 'Pathology', odd ? 'Ophthalmology' : 'ENT'][w];
           if (w === 6) morningSub = 'Microbiology';
         }
-        r.push({
-          id: 's1',
-          t: '9 to 10 AM',
-          sub: morningSub,
-          ty: 'T',
-          n: isPostJan ? (w === 6 ? 'Lecture' : 'Core theory lecture') : (w >= 5 ? 'Lecture, alternates by week of the month' : 'Lecture')
-        });
+        r.push({ id: 's1', t: '9 to 10 AM', sub: morningSub, ty: 'T', n: isPostJan ? (w === 6 ? 'Lecture' : 'Core theory lecture') : (w >= 5 ? 'Lecture, alternates by week of the month' : 'Lecture') });
       }
       if (w >= 1 && w <= 5) {
         const p = perOf(d);
         const isR2 = d > ROUND1_END;
-        r.push(p < 0
-          ? { t: '10 AM to 1 PM', info: 'No clinical posting is scheduled on this date.' }
-          : { id: 's2', t: '10 AM to 1 PM', sub: deptFor(p), ty: 'C', n: `Clinical posting (${isR2 ? 'Round 2' : 'Round 1'}), rotation ${p + 1} of 7` }
-        );
+        r.push(p < 0 ? { t: '10 AM to 1 PM', info: 'No clinical posting is scheduled on this date.' } : { id: 's2', t: '10 AM to 1 PM', sub: deptFor(p), ty: 'C', n: `Clinical posting (${isR2 ? 'Round 2' : 'Round 1'}), rotation ${p + 1} of 7` });
       } else if (lec) {
-        [['Pathology', '10 to 11 AM'], ['Microbiology', '11 AM to 12 PM'], ['Pharmacology', '12 to 1 PM']].forEach((a, i) =>
-          r.push({ id: 'f' + i, t: a[1], sub: a[0], ty: 'P', n: 'FAP, remaining students', grp: 'fap' })
-        );
+        [['Pathology', '10 to 11 AM'], ['Microbiology', '11 AM to 12 PM'], ['Pharmacology', '12 to 1 PM']].forEach((a, i) => r.push({ id: 'f' + i, t: a[1], sub: a[0], ty: 'P', n: 'FAP, remaining students', grp: 'fap' }));
         r.push({ id: 'fv', t: '10 AM to 1 PM', sub: 'Field Visit', ty: 'P', n: 'Field visit, remaining students', grp: 'fap' });
       }
       if (lec) {
         const PR = [0, ['Pharmacology', 'Microbiology'], ['Microbiology', 'Pathology'], ['Pathology', 'Pharmacology'], ['Pharmacology', 'Microbiology'], ['Pathology', 'Pharmacology'], ['Microbiology', 'Pathology']][w];
         let aftLecSub = ['', 'Microbiology', 'Pathology', 'Pharmacology', 'Community Medicine', 'Forensic Medicine', 'Surgery'][w];
         if (isPostJan && w === 6) aftLecSub = 'Pathology';
-        r.push(
-          { id: 's3', t: '2 to 4 PM', sub: PR[U.pg === 'A' ? 0 : 1], ty: 'P', n: 'Practical, SGT, DOAP (group ' + U.pg + ')' },
-          { id: 's4', t: '4 to 5 PM', sub: aftLecSub, ty: 'T', n: 'Lecture' }
-        );
+        r.push({ id: 's3', t: '2 to 4 PM', sub: PR[U.pg === 'A' ? 0 : 1], ty: 'P', n: 'Practical, SGT, DOAP (group ' + U.pg + ')' }, { id: 's4', t: '4 to 5 PM', sub: aftLecSub, ty: 'T', n: 'Lecture' });
       }
     }
-    if (U && U.customSlots) {
-      const customs = U.customSlots[iso(d)];
-      if (Array.isArray(customs)) {
-        customs.forEach(cs => {
-          if (cs && cs.id && cs.sub) {
-            r.push({
-              id: cs.id,
-              t: cs.t || 'Self Study',
-              sub: cs.sub,
-              ty: cs.ty || 'T',
-              n: cs.n || 'Custom study block',
-              custom: true
-            });
-          }
-        });
-      }
-    }
+    const customs = (U && U.customSlots && Array.isArray(U.customSlots[dk])) ? U.customSlots[dk] : [];
+    customs.forEach(cs => {
+      r.push({ id: cs.id, t: cs.t || 'Custom Slot', sub: cs.sub, ty: cs.ty || 'T', n: 'Custom study block', custom: true });
+    });
     return r;
   }
 
-  /* --- TASK HELPERS --- */
-  function getSlotTasks(classDateIso, slotId) {
-    if (!U) return [];
-    if (!U.slotTasks) U.slotTasks = {};
-    const list = U.slotTasks[classDateIso] && U.slotTasks[classDateIso][slotId];
-    return Array.isArray(list) ? list : [];
+  function getSlotTasks(dk, sid) {
+    return (U && U.tasks && U.tasks[dk] && Array.isArray(U.tasks[dk][sid])) ? U.tasks[dk][sid] : [];
   }
 
-  function syncSlotSummaryFromTasks(classDateIso, slotId) {
-    const tasks = getSlotTasks(classDateIso, slotId);
-    if (!U.topics) U.topics = {};
-    if (tasks.length === 0) {
-      if (U.topics[classDateIso]) {
-        delete U.topics[classDateIso][slotId];
-        if (!Object.keys(U.topics[classDateIso]).length) delete U.topics[classDateIso];
-      }
-      return;
+  function effectiveSlotStatus(dk, sid, isPrep) {
+    const tasks = getSlotTasks(dk, sid);
+    const manual = U && U.rec && U.rec[dk] && U.rec[dk][sid];
+    if (manual === 'C') return 'C';
+    if (tasks.length > 0) {
+      if (tasks.some(t => t.st === 'A')) return 'A';
+      if (tasks.every(t => t.st === 'P')) return 'P';
+      return manual || '';
     }
-    if (!U.topics[classDateIso]) U.topics[classDateIso] = {};
-    U.topics[classDateIso][slotId] = tasks.map(t => t.text).join(' • ');
-
-    const anyMarked = tasks.some(t => t.status === 'P' || t.status === 'A');
-    if (!anyMarked) return;
-    if (!U.rec) U.rec = {};
-    if (!U.rec[classDateIso]) U.rec[classDateIso] = {};
-    if (tasks.every(t => t.status === 'P')) {
-      U.rec[classDateIso][slotId] = 'P';
-    } else if (tasks.some(t => t.status === 'A')) {
-      U.rec[classDateIso][slotId] = 'A';
-    }
-  }
-
-  /* --- STATS & BACKLOG --- */
-  function stats() {
-    const m = {};
-    for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
-      const k = iso(d);
-      const rc = (U.rec && U.rec[k]) || {};
-      const isPrep = isExamPrepDay(d);
-      for (const s of slots(d)) {
-        if (!s.id) continue;
-        const key = s.sub + '|' + s.ty;
-        const o = m[key] || (m[key] = { sub: s.sub, ty: s.ty, tot: 0, p: 0, a: 0 });
-        let v = rc[s.id];
-        if (isPrep && v !== 'C') v = 'A';
-        if (v === 'C') continue;
-        o.tot++;
-        if (v === 'P') o.p++;
-        else if (v === 'A') o.a++;
-      }
-    }
-    return Object.values(m).map(o => {
-      const t = (o.ty === 'T' ? U.tT : U.tP) / 100;
-      const h = o.p + o.a;
-      const pct = h ? (o.p / h) * 100 : null;
-      return {
-        ...o,
-        h,
-        pct,
-        t: t * 100,
-        st: h === 0 ? 'new' : pct >= t * 100 + 5 ? 'safe' : pct >= t * 100 ? 'edge' : 'low'
-      };
-    });
-  }
-
-  function agg(L) {
-    const r = { T: [0, 0], P: [0, 0], C: [0, 0] };
-    L.forEach(o => {
-      if (r[o.ty]) {
-        r[o.ty][0] += o.p;
-        r[o.ty][1] += o.p + o.a;
-      }
-    });
-    const f = (a, b) => b ? (a / b) * 100 : null;
-    return {
-      T: f(...r.T),
-      P: f(...r.P),
-      C: f(...r.C),
-      all: f(r.T[0] + r.P[0] + r.C[0], r.T[1] + r.P[1] + r.C[1])
-    };
+    if (isPrep && manual !== 'C') return 'A';
+    return manual || '';
   }
 
   function getBacklogItems() {
-    if (!U) return [];
     const items = [];
-    const tp = U.topics || {};
     for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
-      const k = iso(d);
-      const rc = (U.rec && U.rec[k]) || {};
-      const sl = slots(d);
-      const prepDate = addDays(d, -1);
-      for (const s of sl) {
+      const dk = iso(d);
+      const sls = slotsForClassDate(d);
+      const rc = U.rec[dk] || {};
+      const dayTasks = U.tasks[dk] || {};
+      for (const s of sls) {
         if (!s.id) continue;
-        const tasks = getSlotTasks(k, s.id);
-        const missedTasks = tasks.filter(t => t.status === 'A');
-        if (missedTasks.length > 0) {
-          missedTasks.forEach(t => {
-            items.push({
-              classDate: new Date(d),
-              classDateIso: k,
-              prepDateIso: iso(prepDate),
-              monthKey: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`,
-              monthLabel: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
-              slotId: s.id,
-              taskId: t.id,
-              sub: s.sub,
-              ty: s.ty,
-              time: s.t,
-              note: s.n,
-              topic: t.text || ''
-            });
+        const tList = Array.isArray(dayTasks[s.id]) ? dayTasks[s.id] : [];
+        if (tList.length > 0) {
+          tList.forEach(tk => {
+            if (tk.st === 'A') {
+              items.push({
+                kind: 'task',
+                dateIso: dk,
+                prepDateIso: iso(addDays(d, -1)),
+                dateObj: new Date(d),
+                monthKey: monthKey(d),
+                slotId: s.id,
+                taskId: tk.id,
+                time: s.t,
+                sub: s.sub,
+                ty: s.ty,
+                note: tk.text || s.n
+              });
+            }
           });
-        } else if (tasks.length === 0 && rc[s.id] === 'A') {
+        } else if (rc[s.id] === 'A') {
           items.push({
-            classDate: new Date(d),
-            classDateIso: k,
-            prepDateIso: iso(prepDate),
-            monthKey: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`,
-            monthLabel: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
+            kind: 'slot',
+            dateIso: dk,
+            prepDateIso: iso(addDays(d, -1)),
+            dateObj: new Date(d),
+            monthKey: monthKey(d),
             slotId: s.id,
             taskId: '',
+            time: s.t,
             sub: s.sub,
             ty: s.ty,
-            time: s.t,
-            note: s.n,
-            topic: (tp[k] && tp[k][s.id]) || ''
+            note: s.n
           });
         }
       }
@@ -972,979 +641,866 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     return items;
   }
 
-  /* --- BRAND HEADER & VIEWS --- */
-  function brandHeader() {
-    return `
-      <header class="brand-bar">
-        <div class="brand-left">
-          <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Doozy Logo">
-            <defs>
-              <linearGradient id="doozy-grad" x1="12" y1="84" x2="88" y2="16" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1877f2"/>
-                <stop offset="52%" stop-color="#16b3b8"/>
-                <stop offset="100%" stop-color="#18c97e"/>
-              </linearGradient>
-            </defs>
-            <path d="M28 20h15M20 36v-8a8 8 0 0 1 8-8M20 62v12a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V48" fill="none" stroke="url(#doozy-grad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 44c7 10 14 10 21 2 5-5 9-5 14 1 5 6 9 6 15-1l14-17" fill="none" stroke="url(#doozy-grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M33 59l3.5 3.5 7-7M33 71l3.5 3.5 7-7M49 59h20M49 71h20" fill="none" stroke="url(#doozy-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M59 18l1.8 5.5 5.5 1.8-5.5 1.8-1.8 5.5-1.8-5.5-5.5-1.8 5.5-1.8 1.8-5.5zM73 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="url(#doozy-grad)"/>
-          </svg>
-          <div>
-            <div class="brand-title">Doozy</div>
-            <div class="brand-sub">Your Daily Productivity Partner</div>
-          </div>
+  function stats() {
+    const m = {};
+    for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
+      const dk = iso(d);
+      const isPrep = isExamPrepDay(d);
+      for (const s of slotsForClassDate(d)) {
+        if (!s.id) continue;
+        const key = s.sub + '|' + s.ty;
+        const o = m[key] || (m[key] = { sub: s.sub, ty: s.ty, tot: 0, p: 0, a: 0 });
+        const v = effectiveSlotStatus(dk, s.id, isPrep);
+        if (v === 'C') continue;
+        o.tot++;
+        if (v === 'P') o.p++;
+        else if (v === 'A') o.a++;
+      }
+    }
+    return Object.values(m).map(calc);
+  }
+
+  function calc(o) {
+    const t = (o.ty === 'T' ? U.tT : U.tP) / 100;
+    const h = o.p + o.a;
+    const pct = h ? o.p / h * 100 : null;
+    const need = Math.max(0, Math.ceil(t * o.tot - 1e-9) - o.p);
+    const left = o.tot - h;
+    const skip = left - need;
+    return { ...o, h, pct, t: t * 100, need, left, skip, st: h === 0 ? 'new' : pct >= t * 100 + 5 ? 'safe' : pct >= t * 100 ? 'edge' : 'low' };
+  }
+
+  function agg(L) {
+    const r = { T: [0, 0], P: [0, 0], C: [0, 0] };
+    L.forEach(o => { if (r[o.ty]) { r[o.ty][0] += o.p; r[o.ty][1] += o.p + o.a; } });
+    const f = (a, b) => b ? a / b * 100 : null;
+    return { T: f(...r.T), P: f(...r.P), C: f(...r.C), all: f(r.T[0] + r.P[0] + r.C[0], r.T[1] + r.P[1] + r.C[1]) };
+  }
+
+  const fp = v => v == null ? '-' : v.toFixed(1) + '%';
+  const LBL = { safe: 'On track', edge: 'Close to target', low: 'Needs catch-up', new: 'Not started' };
+
+  function brandHeader(showScan) {
+    return `<div class="brand-bar">
+      <div class="brand-left">
+        ${DOOZY_LOGO}
+        <div>
+          <div class="brand-name">Doozy</div>
+          <div class="brand-tag">1-Day Advance Class Prep</div>
         </div>
-        ${U && U.done ? `<span class="prep-badge">1-Day Prep</span>` : ''}
-      </header>
-    `;
-  }
-
-  function loginView() {
-    return `
-      ${brandHeader()}
-      <h1>Welcome to Doozy</h1>
-      <small>Sign in to sync your 1-day-advance MBBS prep agenda and backlog across devices.</small>
-      <div class="card">
-        <label for="ln">Your name</label>
-        <input id="ln" type="text" autocomplete="name" maxlength="40" placeholder="e.g., Rohan">
-        <label for="lp">Phone number</label>
-        <input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number">
-        <div class="err" id="le" role="alert"></div>
-        <button type="button" class="btn main" data-act="login">Continue</button>
       </div>
-      <p class="m">Use the same 10-digit phone number on your iPhone and iPad to keep your tasks synced.</p>
-    `;
+      ${showScan ? `<button type="button" class="btn-scan" data-act="open-importer">📥 Import Schedule</button>` : ''}
+    </div>`;
   }
 
-  const gridHtml = k => `<div class="grid">${BATCHES.map(l => `<button type="button" class="${U[k] === l ? 'on' : ''}" data-act="set-s" data-k="${k}" data-v="${l}">${l}</button>`).join('')}</div>`;
-  const pgSegHtml = () => `<div class="seg" style="margin-top:10px"><button type="button" class="${U.pg === 'A' ? 'on' : ''}" data-act="set-s" data-k="pg" data-v="A">Group A</button><button type="button" class="${U.pg === 'B' ? 'on' : ''}" data-act="set-s" data-k="pg" data-v="B">Group B</button></div>`;
-
-  function setupView() {
-    return `
-      ${brandHeader()}
-      <h1>Hey ${esc(U.name)}</h1>
-      <small>Pick your batch so Doozy loads tomorrow's classes one day in advance.</small>
-      <div class="card"><b>Clinical posting batch</b><br><small>Your letter from A to N</small>${gridHtml('cb')}</div>
-      <div class="card"><b>Practical group</b><br><small>Group (A) or (B) for 2 to 4 PM practicals</small>${pgSegHtml()}</div>
-      <button type="button" class="btn main" ${U.cb ? '' : 'disabled'} data-act="finish">Start planning</button>
-    `;
+  function login() {
+    return `${brandHeader(false)}<h1>Welcome to Doozy</h1><small>Sign in to keep your daily class prep tasks and backlog synced across devices.</small><div class="card"><label for="ln">Your name</label><input id="ln" type="text" autocomplete="name" maxlength="40"><label for="lp">Phone number (Sync ID)</label><input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="le" role="alert"></div><button type="button" class="btn main" data-act="login">Continue</button></div><p class="m">Use the same 10-digit number on your iPhone and iPad to sync your tasks and backlog.</p>`;
   }
 
-  function renderSlotCard(s, classIso, v, isFap) {
+  const grid = k => `<div class="grid">${BATCHES.map(l => `<button type="button" class="${U[k] === l ? 'on' : ''}" data-act="set-s" data-k="${k}" data-val="${l}">${l}</button>`).join('')}</div>`;
+  const pgSeg = () => `<div class="seg" style="margin-top:10px"><button type="button" class="${U.pg === 'A' ? 'on' : ''}" data-act="set-s" data-k="pg" data-val="A">Group A</button><button type="button" class="${U.pg === 'B' ? 'on' : ''}" data-act="set-s" data-k="pg" data-val="B">Group B</button></div>`;
+
+  function setup() {
+    return `${brandHeader(false)}<h1>Hey ${esc(U.name)}</h1><small>Pick your batch so Doozy loads tomorrow's classes automatically.</small><div class="card"><b>Clinical posting batch</b><br><small>Your letter from the batch list, A to N</small>${grid('cb')}</div><div class="card"><b>Practical group</b><br><small>The (A) or (B) shown at 2 to 4 PM in the timetable</small>${pgSeg()}</div><button type="button" class="btn main" ${U.cb ? '' : 'disabled'} data-act="finish">Start Planning</button>`;
+  }
+
+  function renderSlotCard(s, classIso, rc, isFap) {
     const tasks = getSlotTasks(classIso, s.id);
-    const doneCnt = tasks.filter(t => t.status === 'P').length;
-    const missCnt = tasks.filter(t => t.status === 'A').length;
+    const slotStatus = effectiveSlotStatus(classIso, s.id, false);
+    const doneTasks = tasks.filter(t => t.st === 'P').length;
 
-    const tasksMarkup = tasks.length ? `
-      <div class="task-list">
-        ${tasks.map(t => `
-          <div class="task-row ${t.status === 'P' ? 'st-done' : t.status === 'A' ? 'st-miss' : ''}">
-            <input class="task-txt" type="text" value="${esc(t.text)}" placeholder="Task or topic..." data-chg="edit-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}">
-            <div class="t-mini-acts">
-              <button type="button" class="t-btn done ${t.status === 'P' ? 'on' : ''}" title="Mark task Done" data-act="task-st" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}" data-st="P">✓</button>
-              <button type="button" class="t-btn miss ${t.status === 'A' ? 'on' : ''}" title="Didn't finish (send to Backlog)" data-act="task-st" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}" data-st="A">✕</button>
-              <button type="button" class="t-btn del" title="Delete task" data-act="del-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}">🗑</button>
-            </div>
+    const tasksMarkup = tasks.length
+      ? `<div class="task-list">${tasks.map(tk => `
+          <div class="task-item ${tk.st === 'P' ? 'st-done' : tk.st === 'A' ? 'st-miss' : ''}">
+            <input type="text" class="task-inp" value="${esc(tk.text)}" placeholder="Task description..." data-chg="edit-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}">
+            <button type="button" class="t-btn ${tk.st === 'P' ? 'on-p' : ''}" title="Mark Done" data-act="toggle-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}" data-st="P">✓</button>
+            <button type="button" class="t-btn ${tk.st === 'A' ? 'on-a' : ''}" title="Didn't finish (send to Backlog)" data-act="toggle-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}" data-st="A">✕</button>
+            <button type="button" class="t-btn del" title="Delete task" data-act="del-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}">🗑</button>
           </div>
-        `).join('')}
-      </div>
-    ` : '';
+        `).join('')}</div>`
+      : `<small style="display:block;margin-bottom:4px">No specific tasks added yet. Add topics below or mark the whole class slot.</small>`;
 
-    const addTaskMarkup = `
-      <div class="task-add-bar">
-        <input id="add-in-${s.id}" type="text" placeholder="Add a topic or task for ${esc(s.sub)}..." data-enter-sid="${s.id}" data-dt="${classIso}">
-        <button type="button" class="btn-add-task" data-act="add-task" data-dt="${classIso}" data-sid="${s.id}">+ Add Task</button>
-      </div>
-    `;
-
-    const summaryMarkup = tasks.length
-      ? `<div class="m" style="margin-top:6px;font-size:12px">${doneCnt} of ${tasks.length} tasks done${missCnt > 0 ? ` · <span style="color:var(--bad);font-weight:700">${missCnt} in backlog</span>` : ''}</div>`
-      : '';
-
-    const actsMarkup = `
-      <div class="acts">
-        <button type="button" class="p ${v === 'P' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="P">✓ Done</button>
-        <button type="button" class="a ${v === 'A' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="A">✕ Didn't finish</button>
-        <button type="button" class="c ${v === 'C' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="C">Off / Skip</button>
-      </div>
-    `;
-
-    if (isFap) {
-      return `
-        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-          <div class="tm">${esc(s.t)}</div>
-          <b>${esc(s.sub)}</b>
-          ${tasksMarkup}
-          ${addTaskMarkup}
-          ${summaryMarkup}
-          ${actsMarkup}
+    const inner = `
+      <div class="slot-hdr-row">
+        <div>
+          <div class="tm">${esc(s.t)} ${tasks.length ? `· ${doneTasks}/${tasks.length} tasks done` : ''}</div>
+          <h3>${esc(s.sub)}</h3>
+          <small>${esc(s.n)}</small>
         </div>
-      `;
-    }
-
-    return `
-      <div class="card slot" style="--c:${SC[s.sub] || '#1982e8'}">
-        <div class="slot-hdr-row">
-          <div>
-            <div class="tm">${esc(s.t)}</div>
-            <h3>${esc(s.sub)}</h3>
-            <small>${esc(s.n)}</small>
-          </div>
-          ${s.custom ? `
-            <div style="display:flex;align-items:center;gap:6px">
-              <span class="badge-custom">Custom</span>
-              <button type="button" class="t-btn del" title="Remove custom subject" data-act="del-custom" data-dt="${classIso}" data-sid="${s.id}">✕</button>
-            </div>
-          ` : ''}
-        </div>
+        ${s.custom ? `<button type="button" class="t-btn del" title="Remove custom subject" data-act="del-custom-slot" data-dt="${classIso}" data-sid="${s.id}">✕</button>` : ''}
+      </div>
+      <div class="agenda-box">
         ${tasksMarkup}
-        ${addTaskMarkup}
-        ${summaryMarkup}
-        ${actsMarkup}
-      </div>
-    `;
-  }
-
-  function renderCustomSubjectBox(classIso) {
-    const presets = Object.keys(SC);
-    if (!CustomSubForm.open) {
-      return `
-        <div class="custom-sub-banner">
-          <button type="button" class="btn-custom-sub" data-act="toggle-custom" data-open="1">+ Add Another Subject / Study Block for This Day</button>
-        </div>
-      `;
-    }
-    const isOther = CustomSubForm.preset === '__OTHER__';
-    return `
-      <div class="card custom-sub-card">
-        <div class="slot-hdr-row">
-          <div>
-            <b style="font-size:16px">➕ Add Custom Subject / Study Block</b><br>
-            <small>Add any extra subject, revision session, or self-study block to tomorrow's schedule.</small>
-          </div>
-          <button type="button" class="t-btn" data-act="toggle-custom" data-open="0">✕</button>
-        </div>
-        <div class="two-col" style="margin-top:8px">
-          <div>
-            <label for="cs-preset" style="margin-top:0">Subject</label>
-            <select id="cs-preset" data-chg="cs-preset">
-              ${presets.map(sub => `<option value="${esc(sub)}" ${CustomSubForm.preset === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
-              <option value="__OTHER__" ${isOther ? 'selected' : ''}>✏️ Type custom subject name...</option>
-            </select>
-          </div>
-          <div>
-            <label for="cs-time" style="margin-top:0">Time Slot / Label</label>
-            <input id="cs-time" type="text" value="${esc(CustomSubForm.timeLabel)}" placeholder="e.g., 6 to 7 PM or Revision">
-          </div>
-        </div>
-        ${isOther ? `
-          <div style="margin-top:8px">
-            <label for="cs-name" style="margin-top:0">Custom Subject Name</label>
-            <input id="cs-name" type="text" value="${esc(CustomSubForm.customName)}" placeholder="e.g., Anatomy Revision, Physiology, PYQs...">
-          </div>
-        ` : ''}
-        <div class="two-col" style="margin-top:8px">
-          <div>
-            <label for="cs-ty" style="margin-top:0">Category</label>
-            <select id="cs-ty">
-              <option value="T" ${CustomSubForm.ty === 'T' ? 'selected' : ''}>Theory / Revision</option>
-              <option value="P" ${CustomSubForm.ty === 'P' ? 'selected' : ''}>Practical / Lab</option>
-              <option value="C" ${CustomSubForm.ty === 'C' ? 'selected' : ''}>Clinical / Ward</option>
-            </select>
-          </div>
-          <div>
-            <label for="cs-task" style="margin-top:0">First Task (Optional)</label>
-            <input id="cs-task" type="text" value="${esc(CustomSubForm.firstTask)}" placeholder="e.g., Read Chapter 4 notes">
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button type="button" class="btn main" style="margin-top:0" data-act="save-custom" data-dt="${classIso}">Add Subject to Schedule</button>
-          <button type="button" class="btn" style="flex:none;padding:0 16px" data-act="toggle-custom" data-open="0">Cancel</button>
+        <div class="add-task-row">
+          <input type="text" id="new-task-${s.id}" placeholder="+ Add topic or prep task for ${esc(s.sub)}..." data-enter-sid="${s.id}" data-dt="${classIso}">
+          <button type="button" data-act="add-task" data-dt="${classIso}" data-sid="${s.id}">+ Add Task</button>
         </div>
       </div>
+      <div class="acts">
+        <button type="button" class="p ${slotStatus === 'P' ? 'on' : ''}" data-act="mark-slot" data-dt="${classIso}" data-sid="${s.id}" data-val="P">✓ Done</button>
+        <button type="button" class="a ${slotStatus === 'A' ? 'on' : ''}" data-act="mark-slot" data-dt="${classIso}" data-sid="${s.id}" data-val="A">✕ Didn't finish</button>
+        <button type="button" class="c ${slotStatus === 'C' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-dt="${classIso}" data-val="C">Off / Skip</button>
+      </div>
     `;
+
+    if (isFap) return `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">${inner}</div>`;
+    return `<div class="card slot" style="--c:${SC[s.sub] || '#14a8b8'}">${inner}</div>`;
   }
 
-  function todayView() {
-    const prepIso = iso(cur);
-    const classDay = targetClassDate();
-    const classIso = iso(classDay);
-    const rc = (U.rec && U.rec[classIso]) || {};
-    const sl = slots(classDay);
+  function today() {
+    const prepKey = iso(cur);
+    const classDate = addDays(cur, 1);
+    const classIso = iso(classDate);
+    const rc = U.rec[classIso] || {};
+    const sl = slotsForClassDate(classDate);
     const g = agg(stats());
-    const backlogCount = getBacklogItems().length;
-    const isPrep = isExamPrepDay(classDay);
+    const backlogCnt = getBacklogItems().length;
+    const isPrep = isExamPrepDay(classDate);
+    const isViewingToday = prepKey === iso(TOD);
 
-    let taskTotal = 0, taskDone = 0;
+    let doneSlots = 0;
+    let markedSlots = 0;
     sl.forEach(s => {
       if (!s.id) return;
-      const tList = getSlotTasks(classIso, s.id);
-      if (tList.length > 0) {
-        taskTotal += tList.length;
-        taskDone += tList.filter(t => t.status === 'P').length;
-      } else if (rc[s.id] !== 'C') {
-        taskTotal += 1;
-        if (rc[s.id] === 'P') taskDone += 1;
-      }
+      const v = effectiveSlotStatus(classIso, s.id, false);
+      if (v === 'P' || v === 'A') markedSlots++;
+      if (v === 'P') doneSlots++;
     });
 
-    let h = `
-      ${brandHeader()}
-      <h1>Hey ${esc(U.name)}</h1>
-      <small>Batch ${U.cb} · Group ${U.pg} · Preparing 1 day ahead</small>
-      <div class="nav">
-        <button type="button" class="ic" aria-label="Previous prep day" data-act="go-day" data-delta="-1">‹</button>
-        <div class="dt">
-          <span class="prep-badge">📅 Prep Date: ${cur.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</span><br>
-          <b style="font-size:19px">For ${classDay.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</b><br>
-          <small>Classes scheduled for ${classDay.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</small><br>
-          <input type="date" value="${prepIso}" min="2026-09-27" max="2027-08-30" aria-label="Jump to prep date" data-chg="jump-date">
-          ${prepIso !== iso(clampPrep(TOD)) ? `<br><button type="button" class="btn" style="margin-top:6px;padding:6px 12px;min-height:32px;font-size:12px" data-act="jump-today">Jump to Today</button>` : ''}
+    let h = `${brandHeader(true)}
+      <div class="row">
+        <div>
+          <h1>Hey ${esc(U.name)}</h1>
+          <small>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</small>
         </div>
-        <button type="button" class="ic" aria-label="Next prep day" data-act="go-day" data-delta="1">›</button>
+        ${!isViewingToday ? `<button type="button" class="btn" style="flex:none;padding:6px 12px;min-height:36px;font-size:12px" data-act="jump-today">Jump to Today</button>` : ''}
       </div>
 
-      <div class="scan-btn-bar">
-        <div>
-          <b style="font-size:14px">📷 Auto-Fill from Schedule Photo</b><br>
-          <small>Upload a photo or screenshot of your timetable or syllabus</small>
+      <div class="nav">
+        <button type="button" class="ic" aria-label="Previous day" data-act="go" data-n="-1">‹</button>
+        <div class="dt">
+          <div class="prep-badge">📅 Prep Date: ${cur.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</div>
+          <div style="margin-top:6px"><b style="font-size:19px">For Tomorrow: ${classDate.toLocaleDateString('en-IN', { weekday: 'long' })}</b></div>
+          <small>Classes on ${classDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</small><br>
+          <input type="date" value="${prepKey}" min="2026-09-28" max="2027-08-31" aria-label="Select prep date" data-chg="jump">
         </div>
-        <button type="button" class="btn-scan" data-act="open-scanner">Scan Photo</button>
-      </div>
-    `;
+        <button type="button" class="ic" aria-label="Next day" data-act="go" data-n="1">›</button>
+      </div>`;
 
     if (isPrep) {
-      h += `<div class="card" style="border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))"><b style="color:var(--warn)">📝 Exam Prep Leave Active</b><br><small>Exam mode is active around this date before your Internal assessment.</small></div>`;
+      h += `<div class="card" style="border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))"><b style="color:var(--warn)">📝 Exam Prep Leave Active</b><br><small>Tomorrow falls in your exam prep window.</small></div>`;
     }
 
-    h += `
-      <div class="tiles">
-        <div class="tile"><small>Tomorrow's Tasks</small><b>${taskDone}/${taskTotal}</b></div>
-        <div class="tile"><small>Backlog Items</small><b style="color:${backlogCount ? 'var(--bad)' : 'var(--ok)'}">${backlogCount}</b></div>
-        <div class="tile"><small>Overall Done</small><b>${fp(g.all)}</b></div>
-        <div class="tile"><small>Theory Done</small><b>${fp(g.T)}</b></div>
-      </div>
-    `;
+    h += `<div class="tiles">
+      <div class="tile"><small>Prep Score</small><b>${fp(g.all)}</b></div>
+      <div class="tile"><small>Theory</small><b>${fp(g.T)}</b></div>
+      <div class="tile"><small>Practical</small><b>${fp(g.P)}</b></div>
+      <div class="tile"><small>Backlog</small><b style="color:${backlogCnt ? 'var(--bad)' : 'var(--ok)'}">${backlogCnt}</b></div>
+    </div>`;
 
     if (!sl.length) {
-      h += `<div class="card"><h3>${classDay.getDay() ? 'No classes published for tomorrow' : 'Tomorrow is Sunday — No Scheduled Classes'}</h3><small>${classDay.getDay() ? 'The published lecture timetable runs until 31 Aug 2027.' : 'Enjoy your break, review your Backlog tab, or add a custom study block below.'}</small></div>`;
-      h += renderCustomSubjectBox(classIso);
-      return h;
+      h += `<div class="card">
+        <h3>${classDate.getDay() ? 'No scheduled classes tomorrow' : 'Tomorrow is Sunday — No regular classes'}</h3>
+        <small>Use the button below to add a custom revision subject or self-study block for ${classDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.</small>
+      </div>`;
+    } else {
+      const fapS = sl.filter(s => s.grp === 'fap');
+      const rest = sl.filter(s => s.grp !== 'fap');
+      h += rest.map(s => {
+        if (!s.id) return `<div class="card"><div class="tm">${esc(s.t)}</div><h3>Clinical posting</h3><small>${esc(s.info)}</small></div>`;
+        return renderSlotCard(s, classIso, rc, false);
+      }).join('');
+
+      if (fapS.length) {
+        h += `<div class="card" style="border:1.5px dashed var(--acc)"><h3>FAP, remaining students</h3><small>Add agenda items or mark status if applicable for tomorrow.</small>` + fapS.map(s => renderSlotCard(s, classIso, rc, true)).join('') + `</div>`;
+      }
     }
 
-    const fapS = sl.filter(s => s.grp === 'fap');
-    const rest = sl.filter(s => s.grp !== 'fap');
-
-    h += rest.map(s => {
-      if (!s.id) return `<div class="card"><div class="tm">${s.t}</div><h3>Clinical posting</h3><small>${s.info}</small></div>`;
-      return renderSlotCard(s, classIso, rc[s.id], false);
-    }).join('');
-
-    if (fapS.length) {
-      h += `<div class="card" style="border:1.5px dashed var(--acc)"><h3>FAP, remaining students</h3><small>Add multiple tasks or mark completion if applicable for tomorrow.</small>` +
-        fapS.map(s => renderSlotCard(s, classIso, rc[s.id], true)).join('') + `</div>`;
+    if (CustomSubForm.open) {
+      const subOpts = Object.keys(SC).concat(['Custom Subject...']).map(sub => `<option value="${esc(sub)}" ${CustomSubForm.sub === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('');
+      h += `<div class="card" style="border:1.5px solid var(--acc)">
+        <div class="slot-hdr-row">
+          <h3>➕ Add Extra Subject / Study Block</h3>
+          <button type="button" class="t-btn" data-act="close-custom-sub">✕</button>
+        </div>
+        <small>Adds a custom subject card to tomorrow's schedule (${classDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}).</small>
+        <label>Subject</label>
+        <select data-chg="cs-sub">${subOpts}</select>
+        ${CustomSubForm.sub === 'Custom Subject...' ? `<input type="text" placeholder="Enter custom subject name..." value="${esc(CustomSubForm.customName)}" style="margin-top:8px" data-chg="cs-name">` : ''}
+        <div class="two-col">
+          <div>
+            <label>Time / Label</label>
+            <input type="text" value="${esc(CustomSubForm.time)}" placeholder="e.g. 6 to 7 PM" data-chg="cs-time">
+          </div>
+          <div>
+            <label>First Task (Optional)</label>
+            <input type="text" value="${esc(CustomSubForm.firstTask)}" placeholder="e.g. Marrow QBank" data-chg="cs-task">
+          </div>
+        </div>
+        <button type="button" class="btn main" data-act="save-custom-sub" data-dt="${classIso}">Add Subject Card</button>
+      </div>`;
+    } else {
+      h += `<button type="button" class="btn" style="width:100%;margin:8px 0;border:1.5px dashed var(--acc);color:var(--acc)" data-act="open-custom-sub">+ Add Another Subject / Study Block for Tomorrow</button>`;
     }
 
-    h += renderCustomSubjectBox(classIso);
-
-    h += `
-      <div class="tools">
-        <button type="button" class="btn" data-act="day-all" data-st="P">All Done</button>
-        <button type="button" class="btn" data-act="day-all" data-st="A">All Didn't finish</button>
-        <button type="button" class="btn" data-act="day-all" data-st="C">Day off</button>
-        <button type="button" class="btn" data-act="day-all" data-st="">Clear day</button>
-      </div>
-    `;
-    if (taskTotal > 0) {
-      h += `<p class="m" style="text-align:center">You completed ${taskDone} of ${taskTotal} tasks for ${classDay.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}.</p>`;
+    if (sl.some(s => s.id)) {
+      h += `<div class="tools">
+        <button type="button" class="btn" data-act="day-all" data-dt="${classIso}" data-val="P">✓ All Done</button>
+        <button type="button" class="btn" data-act="day-all" data-dt="${classIso}" data-val="A">✕ All Didn't Finish</button>
+        <button type="button" class="btn" data-act="day-all" data-dt="${classIso}" data-val="C">Day Off</button>
+        <button type="button" class="btn" data-act="day-all" data-dt="${classIso}" data-val="">Clear Day</button>
+      </div>`;
     }
+
+    if (markedSlots) {
+      h += `<p class="m" style="text-align:center">Completed ${doneSlots} of ${markedSlots} marked slots for tomorrow's schedule.</p>`;
+    }
+    return h;
+  }
+
+  function card(o) {
+    const msg = o.h === 0
+      ? `${o.tot} scheduled classes in timetable.`
+      : o.skip < 0
+      ? `Target is tight. Maximum achievable is ${(100 * (o.p + o.left) / o.tot).toFixed(0)}%.`
+      : o.need > 0
+      ? `Complete prep for at least ${o.need} of the remaining ${o.left} classes.`
+      : `Great pace! You have a buffer of ${o.skip} classes.`;
+    return `<div class="card"><div class="row"><div><h3>${esc(o.sub)}</h3><span class="chip ${o.st}">${LBL[o.st]}</span></div><div class="pc ${o.st}">${fp(o.pct)}</div></div><div class="bar" style="--c:${SC[o.sub] || '#14a8b8'}"><i style="width:${o.pct == null ? 0 : o.pct}%"></i><b style="left:calc(${o.t}% - 1px)"></b></div><div class="m">${o.p} done, ${o.a} unfinished, ${o.tot} total. Target line: ${o.t}%.</div><div style="font-size:14px;margin-top:6px">${msg}</div></div>`;
+  }
+
+  function rot() {
+    const cp = perOf(TOD);
+    let h = `<div class="card"><b>Round 1 Clinical Rotations · Batch ${esc(U.cb)}</b>` + ROT1.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD <= ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD <= ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
+    if (U.round2Enabled) {
+      const r2Ranges = getRound2Ranges();
+      h += `<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--acc)"><b>Round 2 Clinical Rotations (Starts 29 May 2027)</b><br><small>${U.round2DaysPerRotation} days per department</small></div>` + r2Ranges.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD > ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD > ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
+    }
+    h += '</div>';
     return h;
   }
 
   function backlogView() {
     const allItems = getBacklogItems();
-    const monthsMap = new Map();
-    const subsSet = new Set();
-    allItems.forEach(it => {
-      if (!monthsMap.has(it.monthKey)) monthsMap.set(it.monthKey, it.monthLabel);
-      subsSet.add(it.sub);
-    });
+    const months = Array.from(new Set(allItems.map(x => x.monthKey))).sort();
+    const subs = Array.from(new Set(allItems.map(x => x.sub))).sort();
 
-    const months = Array.from(monthsMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-    const subs = Array.from(subsSet).sort();
+    const selMonth = (U.backlogMonth && (U.backlogMonth === 'ALL' || months.includes(U.backlogMonth))) ? U.backlogMonth : 'ALL';
+    const selSub = (U.backlogSub && (U.backlogSub === 'ALL' || subs.includes(U.backlogSub))) ? U.backlogSub : 'ALL';
 
-    if (U.backlogMonth !== 'ALL' && !monthsMap.has(U.backlogMonth)) U.backlogMonth = 'ALL';
-    if (U.backlogSub !== 'ALL' && !subsSet.has(U.backlogSub)) U.backlogSub = 'ALL';
+    const filtered = allItems.filter(it => (selMonth === 'ALL' || it.monthKey === selMonth) && (selSub === 'ALL' || it.sub === selSub));
 
-    const filtered = allItems.filter(it =>
-      (U.backlogMonth === 'ALL' || it.monthKey === U.backlogMonth) &&
-      (U.backlogSub === 'ALL' || it.sub === U.backlogSub)
-    );
-
-    let h = `
-      ${brandHeader()}
+    let h = `${brandHeader(false)}
       <h1>Backlog</h1>
-      <small>Topics and tasks marked "Didn't finish" appear here. Filter by month and mark them Done right from this screen.</small>
-      <div class="card">
+      <small>Every task or class marked <b>Didn't finish</b> appears here so you can clear it anytime.</small>
+
+      <div class="card" style="border:1.5px solid var(--acc)">
         <div class="two-col">
           <div>
             <label for="bl-month" style="margin-top:0">Filter by Month</label>
             <select id="bl-month" data-chg="set-s" data-k="backlogMonth">
-              <option value="ALL" ${U.backlogMonth === 'ALL' ? 'selected' : ''}>All Months (${allItems.length})</option>
-              ${months.map(([mk, ml]) => {
-                const cnt = allItems.filter(x => x.monthKey === mk).length;
-                return `<option value="${mk}" ${U.backlogMonth === mk ? 'selected' : ''}>${esc(ml)} (${cnt})</option>`;
+              <option value="ALL" ${selMonth === 'ALL' ? 'selected' : ''}>All Months (${allItems.length})</option>
+              ${months.map(m => {
+                const cnt = allItems.filter(x => x.monthKey === m).length;
+                return `<option value="${m}" ${selMonth === m ? 'selected' : ''}>${monthLabel(m)} (${cnt})</option>`;
               }).join('')}
             </select>
           </div>
           <div>
             <label for="bl-sub" style="margin-top:0">Filter by Subject</label>
             <select id="bl-sub" data-chg="set-s" data-k="backlogSub">
-              <option value="ALL" ${U.backlogSub === 'ALL' ? 'selected' : ''}>All Subjects</option>
-              ${subs.map(s => `<option value="${esc(s)}" ${U.backlogSub === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+              <option value="ALL" ${selSub === 'ALL' ? 'selected' : ''}>All Subjects</option>
+              ${subs.map(s => `<option value="${esc(s)}" ${selSub === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
             </select>
           </div>
         </div>
-      </div>
-    `;
+      </div>`;
 
-    if (allItems.length === 0) {
-      return h + `<div class="card"><h3>🎉 Zero Backlog!</h3><small>You have no unfinished topics right now. Anything you mark "Didn't finish" on the Today tab will automatically collect here.</small></div>`;
+    if (!allItems.length) {
+      return h + `<div class="card" style="text-align:center;padding:28px 18px">
+        <div style="font-size:32px;margin-bottom:6px">🎉</div>
+        <h3>Zero Backlog!</h3>
+        <small>You don't have any unfinished topics or tasks right now.</small>
+      </div>`;
     }
 
-    if (filtered.length === 0) {
-      return h + `<div class="card"><h3>No backlog items in this filter</h3><small>Try switching the Month or Subject dropdown above to view your ${allItems.length} backlog item(s).</small></div>`;
+    if (!filtered.length) {
+      return h + `<div class="card"><h3>No backlog items in this filter</h3><small>Choose "All Months" or another subject above to view your ${allItems.length} pending item${allItems.length === 1 ? '' : 's'}.</small></div>`;
     }
 
-    h += `<div style="display:flex;flex-direction:column;gap:10px">` + filtered.map(item => `
-      <div class="card slot" style="--c:${SC[item.sub] || '#c83742'};margin:0">
-        <div class="tm">${item.classDate.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · ${esc(item.time)}</div>
-        <h3>${esc(item.sub)} <span class="chip low" style="vertical-align:middle;margin-left:4px">${item.ty === 'T' ? 'Theory' : item.ty === 'P' ? 'Practical' : 'Clinical'}</span></h3>
-        <small>${esc(item.note)}</small>
-        <input type="text" value="${esc(item.topic)}" placeholder="Add or edit topic note..." data-chg="bl-topic" data-dt="${item.classDateIso}" data-sid="${item.slotId}" data-tid="${item.taskId}">
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button type="button" class="btn" style="background:var(--ok);border-color:var(--ok);color:#04180f;font-weight:800" data-act="bl-done" data-dt="${item.classDateIso}" data-sid="${item.slotId}" data-tid="${item.taskId}">✓ Mark Done</button>
-          <button type="button" class="btn" style="flex:none;padding:0 14px" data-act="open-prep" data-prep="${item.prepDateIso}">Open Day →</button>
+    h += `<div class="m" style="margin:8px 0">Showing <b>${filtered.length}</b> unfinished item${filtered.length === 1 ? '' : 's'}:</div>`;
+
+    h += filtered.map(it => {
+      const dLabel = it.dateObj.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const tyLabel = it.ty === 'T' ? 'Theory' : it.ty === 'P' ? 'Practical' : 'Clinical';
+      return `<div class="card slot" style="--c:${SC[it.sub] || '#c43c45'}">
+        <div class="row">
+          <div>
+            <div class="tm">Class: ${dLabel} · ${esc(it.time)}</div>
+            <h3>${esc(it.sub)} <span class="chip low" style="margin-left:6px">${tyLabel}</span></h3>
+          </div>
         </div>
-      </div>
-    `).join('') + `</div>`;
+        ${it.kind === 'task'
+          ? `<input type="text" value="${esc(it.note)}" style="margin-top:8px" data-chg="edit-task" data-dt="${it.dateIso}" data-sid="${it.slotId}" data-tid="${it.taskId}">`
+          : `<div class="m" style="margin-top:6px">${esc(it.note)}</div>`
+        }
+        <div class="tools" style="margin:10px 0 0">
+          <button type="button" class="btn" style="background:var(--ok);border-color:var(--ok);color:#04180f" data-act="resolve-backlog" data-kind="${it.kind}" data-dt="${it.dateIso}" data-sid="${it.slotId}" data-tid="${it.taskId}">✓ Mark Done</button>
+          <button type="button" class="btn" data-act="jump-prep" data-prep="${it.prepDateIso}">Open Prep Day →</button>
+        </div>
+      </div>`;
+    }).join('');
 
     return h;
   }
 
-  function overviewCard(o) {
-    const LBL = { safe: 'On track', edge: 'Close to goal', low: 'Needs review', new: 'Not started' };
-    return `
-      <div class="card">
-        <div class="row">
-          <div><h3>${esc(o.sub)}</h3><span class="chip ${o.st}">${LBL[o.st]}</span></div>
-          <div class="pc ${o.st}">${fp(o.pct)}</div>
-        </div>
-        <div class="bar" style="--c:${SC[o.sub] || '#1982e8'}"><i style="width:${o.pct == null ? 0 : o.pct}%"></i></div>
-        <div class="m">${o.p} done, ${o.a} didn't finish (backlog), ${o.tot} scheduled.</div>
-      </div>
-    `;
-  }
-
-  function rotationBlock() {
-    const cp = perOf(TOD);
-    let h = `<div class="card"><b>Round 1 Clinical Rotation · Batch ${U.cb}</b>` +
-      ROT1.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD <= ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD <= ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
-    if (U.round2Enabled) {
-      const r2Ranges = getRound2Ranges();
-      h += `<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--acc)"><b>Round 2 Rotation (Starting 29 May 2027)</b><br><small>${U.round2DaysPerRotation} days per department</small></div>` +
-        r2Ranges.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD > ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD > ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
-    }
-    return h + '</div>';
-  }
-
-  function overviewView() {
+  function over() {
     const L = stats();
     const g = agg(L);
-    const R = 50;
+    const R = 54;
     const C = 2 * Math.PI * R;
     const mn = Math.min(U.tT, U.tP);
     const col = g.all == null ? 'var(--mut)' : g.all >= mn + 5 ? 'var(--ok)' : g.all >= mn ? 'var(--warn)' : 'var(--bad)';
 
-    let h = `
-      ${brandHeader()}
-      <h1>Prep Overview</h1>
-      <small>Completion breakdown across Theory, Practicals, Clinical Postings, and Custom Blocks.</small>
-      <div class="card ring">
-        <svg width="124" height="124" viewBox="0 0 124 124" role="img" aria-label="Overall completion">
-          <circle cx="62" cy="62" r="${R}" fill="none" stroke="var(--line)" stroke-width="13"/>
-          <circle cx="62" cy="62" r="${R}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${((g.all || 0) / 100) * C} ${C}" transform="rotate(-90 62 62)"/>
-          <text x="62" y="69" text-anchor="middle" font-size="23" font-weight="800" fill="var(--ink)" font-family="inherit">${g.all == null ? '-' : Math.round(g.all) + '%'}</text>
-        </svg>
-        <div>
-          <div class="m">Theory</div><b style="font-size:18px">${fp(g.T)}</b>
-          <div class="m" style="margin-top:6px">Practical</div><b style="font-size:18px">${fp(g.P)}</b>
-          <div class="m" style="margin-top:6px">Clinical postings</div><b style="font-size:18px">${fp(g.C)}</b>
-        </div>
-      </div>
-    `;
+    let h = `${brandHeader(false)}<h1>Prep Progress</h1><small>Completion rate across your scheduled lectures, practicals, clinical postings, and custom study blocks.</small>`;
 
-    [['T', 'Theory & Revision'], ['P', 'Practicals'], ['C', 'Clinical Postings']].forEach(([ty, name]) => {
-      const list = L.filter(o => o.ty === ty);
-      if (!list.length && ty !== 'C') return;
-      h += `<h2>${name}</h2>` + (ty === 'C' ? rotationBlock() : '');
-      h += list.sort((a, b) => ty === 'C' ? rotIdx(a.sub) - rotIdx(b.sub) : a.sub.localeCompare(b.sub)).map(overviewCard).join('');
+    h += `<div class="card ring"><svg width="132" height="132" viewBox="0 0 140 140" role="img" aria-label="Overall prep score"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(g.all || 0) / 100 * C} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="25" font-weight="800" fill="var(--ink)" font-family="inherit">${g.all == null ? '-' : Math.round(g.all) + '%'}</text></svg><div><div class="m">Theory</div><b style="font-size:19px">${fp(g.T)}</b><div class="m" style="margin-top:6px">Practical</div><b style="font-size:19px">${fp(g.P)}</b><div class="m" style="margin-top:6px">Clinical postings</div><b style="font-size:19px">${fp(g.C)}</b></div></div>`;
+
+    [['T', 'Theory lectures & custom blocks', U.tT], ['P', 'Practicals & FAP', U.tP], ['C', 'Clinical postings', U.tP]].forEach(([ty, name, t]) => {
+      h += `<h2>${name}</h2><small>Target goal: ${t}%</small>` + (ty === 'C' ? rot() : '');
+      h += L.filter(o => o.ty === ty).sort((a, b) => ty === 'C' ? rotIdx(a.sub) - rotIdx(b.sub) : a.sub.localeCompare(b.sub)).map(card).join('');
     });
     return h;
   }
 
-  function settingsView() {
-    return `
-      ${brandHeader()}
-      <h1>Settings</h1>
+  function sett() {
+    return `${brandHeader(false)}<h1>Settings</h1>
       <div class="card">
-        <div class="set">
-          <div><b>${esc(U.name)}</b><br><small>Phone ending ${P.slice(-4)}</small></div>
-          <button type="button" class="btn" style="flex:none;padding:9px 15px" data-act="logout">Log out</button>
+        <div class="set"><div><b>${esc(U.name)}</b><br><small>Sync ID ending ${P.slice(-4)}</small></div><button type="button" class="btn" style="flex:none;padding:10px 16px" data-act="logout">Log out</button></div>
+        <div class="set" style="display:block"><b>Clinical posting batch</b>${grid('cb')}</div>
+        <div class="set" style="display:block"><b>Practical group</b>${pgSeg()}<small style="display:block;margin-top:8px">Determines which practical batch (Group A or B) loads for 2–4 PM.</small></div>
+        <div class="set"><b>Theory prep goal</b><div><input type="number" min="1" max="100" value="${U.tT}" data-chg="set-t" data-k="tT"> %</div></div>
+        <div class="set"><div><b>Practical &amp; clinical prep goal</b></div><div><input type="number" min="1" max="100" value="${U.tP}" data-chg="set-t" data-k="tP"> %</div></div>
+      </div>
+
+      <div class="card" style="border:1.5px solid var(--acc)">
+        <div class="set" style="display:block;border-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <b style="font-size:15px">🔄 Round 2 Clinical Postings</b><br>
+              <small>Enable Round 2 postings starting from 29 May 2027</small>
+            </div>
+            <input type="checkbox" ${U.round2Enabled ? 'checked' : ''} data-chg="set-chk" data-k="round2Enabled">
+          </div>
+          ${U.round2Enabled ? `
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+              <div><small style="display:block">Days per rotation</small><span class="m">Cycles in same order as Round 1</span></div>
+              <div><input type="number" min="1" max="60" value="${U.round2DaysPerRotation}" data-chg="set-t" data-k="round2DaysPerRotation"> days</div>
+            </div>
+          ` : ''}
         </div>
-        <div class="set" style="display:block"><b>Clinical posting batch</b>${gridHtml('cb')}</div>
-        <div class="set" style="display:block"><b>Practical group</b>${pgSegHtml()}</div>
-        <div class="set"><b>Theory target</b><div><input type="number" min="1" max="100" value="${U.tT}" data-chg="set-n" data-k="tT"> %</div></div>
-        <div class="set"><b>Practical & clinical target</b><div><input type="number" min="1" max="100" value="${U.tP}" data-chg="set-n" data-k="tP"> %</div></div>
+      </div>
+
+      <div class="card" style="border:1.5px solid var(--acc)">
+        <div class="set" style="display:block;border-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <b style="font-size:15px">📚 Exam Mode</b><br>
+              <small>Marks prep days before Internal I &amp; II in your schedule</small>
+            </div>
+            <input type="checkbox" ${U.examModeEnabled ? 'checked' : ''} data-chg="set-chk" data-k="examModeEnabled">
+          </div>
+          ${U.examModeEnabled ? `
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><small style="display:block;margin-bottom:4px">Days before Internal I<br>(1 Mar 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysI}" style="width:100%" data-chg="set-t" data-k="prepDaysI"></div>
+              <div><small style="display:block;margin-bottom:4px">Days before Internal II<br>(28 Jun 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysII}" style="width:100%" data-chg="set-t" data-k="prepDaysII"></div>
+            </div>
+          ` : ''}
+        </div>
       </div>
 
       <div class="card">
-        <b>☁️ iPhone & iPad Cloud Sync</b><br>
+        <div class="set" style="display:block;border-bottom:0"><b>Theme</b><div class="seg" style="margin-top:8px">${['auto', 'light', 'dark', 'oled'].map(t => `<button type="button" class="${U.theme === t ? 'on' : ''}" data-act="set-s" data-k="theme" data-val="${t}">${t === 'oled' ? 'OLED' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+      </div>
+
+      <div class="card">
+        <b>☁️ iPhone &amp; iPad Cloud Sync</b><br>
         <small>Changes sync automatically in the background using the most advanced state for phone ${P.slice(-4)}.</small>
         <div class="tools"><button type="button" class="btn" data-act="sync-now">Sync Now</button></div>
       </div>
 
       <div class="card">
-        <b>🤖 Optional OpenAI Key (Smart Photo Scanner)</b><br>
-        <small>Leave blank to use the free built-in offline OCR scanner, or paste an OpenAI API key for AI table vision extraction.</small>
-        <input type="password" value="${esc(U.openaiKey || '')}" placeholder="sk-... (optional)" data-chg="set-s" data-k="openaiKey">
-      </div>
-
-      <div class="card">
-        <div class="set" style="display:block;border-bottom:0">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div><b style="font-size:15px">🔄 Round 2 Clinical Postings</b><br><small>Enable Round 2 postings starting from 29 May 2027</small></div>
-            <input type="checkbox" ${U.round2Enabled ? 'checked' : ''} data-chg="set-b" data-k="round2Enabled">
-          </div>
-          ${U.round2Enabled ? `
-            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
-              <small>Days per rotation</small>
-              <div><input type="number" min="1" max="60" value="${U.round2DaysPerRotation}" data-chg="set-n" data-k="round2DaysPerRotation"> days</div>
-            </div>
-          ` : ''}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="set" style="display:block;border-bottom:0">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div><b style="font-size:15px">📚 Exam Mode</b><br><small>Highlights prep leave before Internal I & II</small></div>
-            <input type="checkbox" ${U.examModeEnabled ? 'checked' : ''} data-chg="set-b" data-k="examModeEnabled">
-          </div>
-          ${U.examModeEnabled ? `
-            <div class="two-col" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-              <div><small>Days before Internal I (1 Mar 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysI}" style="width:100%" data-chg="set-n" data-k="prepDaysI"></div>
-              <div><small>Days before Internal II (28 Jun 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysII}" style="width:100%" data-chg="set-n" data-k="prepDaysII"></div>
-            </div>
-          ` : ''}
-        </div>
-      </div>
-
-      <div class="card">
-        <b>Theme</b>
-        <div class="seg" style="margin-top:8px">
-          ${['auto', 'light', 'dark', 'oled'].map(t => `<button type="button" class="${U.theme === t ? 'on' : ''}" data-act="set-s" data-k="theme" data-v="${t}">${t === 'oled' ? 'OLED' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
-        </div>
+        <b>🤖 Optional OpenAI API Key (For In-App AI Extractor)</b><br>
+        <small>Leave blank to use Doozy's built-in AI photo/PDF extractor with zero setup, or paste your own OpenAI key (<code>sk-...</code>) stored locally on this device.</small>
+        <input type="password" value="${esc(U.openaiKey || '')}" placeholder="sk-..." data-chg="set-s" data-k="openaiKey">
       </div>
 
       <div class="card">
         <b>Backup and transfer</b><br>
-        <small>Export or import a JSON backup file anytime.</small>
-        <div class="tools">
-          <button type="button" class="btn" data-act="export">Export data</button>
-          <button type="button" class="btn" data-act="trigger-import">Import data</button>
-        </div>
+        <small>Export a JSON backup or import one from another device.</small>
+        <div class="tools"><button type="button" class="btn" data-act="export">Export data</button><button type="button" class="btn" data-act="trigger-import">Import data</button></div>
         <input id="import-file" type="file" accept=".json,application/json" style="display:none" data-chg="import-file">
-        <div class="tools"><button type="button" class="btn" data-act="restore-safe">Restore previous local copy</button></div>
+        <div class="tools"><button type="button" class="btn" data-act="restore">Restore previous local copy</button></div>
         <small id="backup-msg" role="status"></small>
       </div>
 
       <div class="card">
-        <b>Reset progress</b><br>
-        <small>Clears saved tasks and status marks on this device.</small>
+        <b>Reset all data</b><br>
+        <small>Clears every task, topic, and mark saved for this account on this device.</small>
         <div class="tools"><button type="button" class="btn" data-act="reset">${armed ? 'Tap again to erase everything' : 'Reset all data'}</button></div>
-      </div>
-    `;
+      </div>`;
   }
 
-  /* --- SMART SCHEDULE PHOTO SCANNER --- */
-  function renderScannerModal() {
-    const root = $('#modal-root');
-    if (!root) return;
-    if (!Scanner.open) {
-      root.innerHTML = '';
-      return;
+  // --- SMART SCHEDULE IMPORTER (IN-APP AI PHOTO/PDF + CHATGPT JSON) ---
+  function buildChatGptPrompt() {
+    const pg = (U && U.pg) || 'A';
+    const cb = (U && U.cb) || 'A';
+    return `Extract the class schedule from this timetable image or PDF into a pure JSON array (no markdown fences, no commentary).
+My student details: Clinical Batch ${cb}, Practical Group ${pg}.
+Rules:
+1. Return an array of objects with exact keys: "date" (YYYY-MM-DD), "subject" (e.g. "Microbiology", "Pharmacology", "Pathology", "Medicine", "Community Medicine", "Forensic Medicine", "Surgery", "Obs & Gynae", "Paediatrics", "Ophthalmology", "ENT", or "Field Visit"), "time" (column time header like "9:00-10:00 am", "11:00-12:00 pm", "2:00-4:00 pm", "4:00-5:00 pm"), and "topic" (concise topic + competency code/faculty).
+2. If the department/subject name is written once in the top banner/title (e.g. "Department of Microbiology"), apply that subject to all rows unless a cell specifies another subject.
+3. Ignore notice issue dates in the header (like "Date: 24/11/2026"); only extract scheduled class dates.
+4. For practical/demonstration cells that specify "Batch A" or "Batch B" (or "Group A" / "Group B"), ONLY include cells matching Group ${pg} (or cells with no batch restriction) and skip the other batch.
+5. Watch column headers carefully even if columns are not in chronological order (e.g. 4:00-5:00 pm before 2:00-4:00 pm).`;
+  }
+
+  function matchSlotForImport(classDate, timeStr, subjectName) {
+    const daySlots = slotsForClassDate(classDate);
+    const tl = String(timeStr || '').toLowerCase();
+    const sl = String(subjectName || '').toLowerCase();
+
+    const bySub = daySlots.find(s => s.id && s.sub.toLowerCase() === sl);
+    if (bySub) return { slotId: bySub.id, slotLabel: `${bySub.t} (${bySub.sub})`, isNewSlot: false };
+
+    let slotId = '';
+    if (/9\s*[:.-]?\s*00|morning|9\s*to\s*10/.test(tl)) slotId = 's1';
+    else if (/2\s*[:.-]?\s*00|14\s*[:.-]?\s*00|practical|demo|sgt|doap|2\s*to\s*4/.test(tl)) slotId = 's3';
+    else if (/4\s*[:.-]?\s*00|16\s*[:.-]?\s*00|4\s*to\s*5/.test(tl)) slotId = 's4';
+    else if (/10\s*[:.-]?\s*00|11\s*[:.-]?\s*00|12\s*[:.-]?\s*00/.test(tl)) slotId = daySlots.some(s => s.id === 's2') ? 's2' : 'f0';
+
+    const matched = daySlots.find(s => s.id === slotId);
+    if (matched) {
+      return { slotId: matched.id, slotLabel: `${matched.t} (${matched.sub})`, isNewSlot: false };
     }
-    const allSubs = Object.keys(SC);
-    root.innerHTML = `
-      <div class="modal-backdrop" data-act="close-scanner-bg">
-        <div class="modal-box">
-          <div class="slot-hdr-row">
-            <div>
-              <h3 style="font-size:19px">📷 Smart Schedule Photo Scanner</h3>
-              <small>Upload a photo or screenshot of your schedule. Doozy extracts subjects & topics and assigns them 1 day ahead.</small>
-            </div>
-            <button type="button" class="t-btn" data-act="close-scanner">✕</button>
-          </div>
-          <div style="margin-top:14px">
-            <label for="scan-photo-in" style="margin-top:0">Choose Schedule Photo / Screenshot</label>
-            <input id="scan-photo-in" type="file" accept="image/*" style="margin-top:6px;width:100%" data-chg="scan-file">
-          </div>
-          ${Scanner.previewUrl ? `<img src="${Scanner.previewUrl}" alt="Schedule preview" style="max-height:160px;width:100%;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin-top:10px;background:var(--bg)">` : ''}
-          ${Scanner.status ? `<div class="m" style="margin-top:10px;font-weight:600;color:var(--acc)">${esc(Scanner.status)}</div>` : ''}
-          ${Scanner.items.length > 0 ? `
-            <div style="margin-top:14px">
-              <b>Extracted Schedule Items (${Scanner.items.filter(x => x.checked).length} selected)</b>
-              ${Scanner.items.map((it, idx) => `
-                <div class="scan-item">
-                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                    <input type="checkbox" ${it.checked ? 'checked' : ''} data-chg="scan-chk" data-idx="${idx}">
-                    <span class="prep-badge">Prep: ${esc(it.prepDateIso)}</span>
-                    <small>Class: ${esc(it.classDateIso)}</small>
-                  </div>
-                  <div class="two-col">
-                    <div>
-                      <small>Class Date</small>
-                      <input type="date" value="${esc(it.classDateIso)}" style="width:100%;margin-top:3px" data-chg="scan-dt" data-idx="${idx}">
-                    </div>
-                    <div>
-                      <small>Subject</small>
-                      <select style="margin-top:3px" data-chg="scan-sub" data-idx="${idx}">
-                        ${allSubs.map(sub => `<option value="${esc(sub)}" ${it.sub === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
-                      </select>
-                    </div>
-                  </div>
-                  <div style="margin-top:6px">
-                    <small>Topic / Agenda</small>
-                    <input type="text" value="${esc(it.topic)}" style="margin-top:3px" data-chg="scan-topic" data-idx="${idx}">
-                  </div>
-                </div>
-              `).join('')}
-              <button type="button" class="btn main" data-act="apply-scan">Add Selected to To-Do List</button>
-            </div>
-          ` : ''}
-        </div>
-      </div>
-    `;
+    return { slotId: 'NEW_CUSTOM', slotLabel: `Extra Block · ${timeStr || 'Scheduled'}`, isNewSlot: true };
   }
 
-  function matchSubjectKeyword(text) {
-    const low = text.toLowerCase();
-    const aliases = [
-      ['Pharmacology', ['pharma', 'pharmacology']],
-      ['Microbiology', ['micro', 'microbiology', 'bacteriology', 'virology']],
-      ['Pathology', ['patho', 'pathology', 'hematology']],
-      ['Medicine', ['medicine', 'gen med']],
-      ['Surgery', ['surgery', 'gen surg']],
-      ['Obs & Gynae', ['obs', 'gynae', 'obg', 'obstetrics']],
-      ['Paediatrics', ['paed', 'peds', 'paediatrics', 'pediatrics']],
-      ['Community Medicine', ['psm', 'community', 'cm', 'epidemiology']],
-      ['Forensic Medicine', ['fmt', 'forensic', 'toxicology']],
-      ['Ophthalmology', ['ophtha', 'ophthalmology', 'eye']],
-      ['ENT', ['ent', 'otorhinolaryngology', 'ear']]
-    ];
-    for (const [sub, keys] of aliases) {
-      if (keys.some(k => new RegExp('\\b' + k + '\\b', 'i').test(low))) return sub;
+  function normalizeImportedEntries(rawList) {
+    const items = [];
+    for (const row of rawList) {
+      if (!row || typeof row !== 'object') continue;
+      let dtStr = String(row.date || row.classDate || '').trim();
+      const dmy = dtStr.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+      if (dmy) dtStr = `${dmy[3]}-${pad(dmy[2])}-${pad(dmy[1])}`;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dtStr)) continue;
+
+      const sub = String(row.subject || row.sub || '').trim() || 'Microbiology';
+      const time = String(row.time || row.slot || '').trim();
+      const topic = String(row.topic || row.agenda || row.task || '').trim();
+      if (!topic) continue;
+
+      const classDt = parseIso(dtStr);
+      if (isNaN(classDt.getTime())) continue;
+      const prepDt = addDays(classDt, -1);
+      const slotInfo = matchSlotForImport(classDt, time, sub);
+
+      items.push({
+        checked: true,
+        classDateIso: dtStr,
+        prepDateIso: iso(prepDt),
+        sub,
+        time: time || 'Scheduled',
+        slotId: slotInfo.slotId,
+        slotLabel: slotInfo.slotLabel,
+        isNewSlot: slotInfo.isNewSlot,
+        topic
+      });
     }
-    return null;
+    return items;
   }
 
-  function parseOcrLinesToItems(rawText) {
-    const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 3);
-    const months = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-    let activeDate = targetClassDate();
-    const results = [];
+  function parseChatGptJsonInput(rawText) {
+    let cleaned = String(rawText || '').trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const firstBracket = cleaned.indexOf('[');
+    const lastBracket = cleaned.lastIndexOf(']');
+    if (firstBracket >= 0 && lastBracket > firstBracket) {
+      cleaned = cleaned.slice(firstBracket, lastBracket + 1);
+    }
+    const parsed = JSON.parse(cleaned);
+    const rawEntries = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.classes) ? parsed.classes : (parsed && Array.isArray(parsed.schedule) ? parsed.schedule : null));
+    if (!rawEntries) throw new Error('Expected a JSON array of class objects.');
+    return normalizeImportedEntries(rawEntries);
+  }
 
-    lines.forEach(line => {
-      // Check for date like 12/10/2026 or 12 Oct 2026 or Oct 12
-      const numMatch = line.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-      const txtMatch = line.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:\s+(\d{4}))?\b/i);
-      if (txtMatch) {
-        const day = parseInt(txtMatch[1], 10);
-        const mon = months[txtMatch[2].toLowerCase().slice(0, 3)];
-        const yr = txtMatch[3] ? parseInt(txtMatch[3], 10) : (mon >= 8 ? 2026 : 2027);
-        const cand = new Date(yr, mon, day);
-        if (!isNaN(cand.getTime())) activeDate = cand;
-      } else if (numMatch) {
-        const d1 = parseInt(numMatch[1], 10);
-        const d2 = parseInt(numMatch[2], 10) - 1;
-        const yr = numMatch[3] ? (numMatch[3].length === 2 ? 2000 + parseInt(numMatch[3], 10) : parseInt(numMatch[3], 10)) : (d2 >= 8 ? 2026 : 2027);
-        const cand = new Date(yr, d2, d1);
-        if (!isNaN(cand.getTime())) activeDate = cand;
-      }
-
-      const sub = matchSubjectKeyword(line);
-      if (sub) {
-        const daySlots = slots(activeDate);
-        const matchedSlot = daySlots.find(s => s.id && s.sub === sub) || daySlots.find(s => s.id) || { id: 's1' };
-        const classIso = iso(activeDate);
-        const prepIso = iso(addDays(activeDate, -1));
-        results.push({
-          checked: true,
-          classDateIso: classIso,
-          prepDateIso: prepIso,
-          sub,
-          slotId: matchedSlot.id,
-          topic: line
-        });
-      }
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const commaIdx = res.indexOf(',');
+        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
-    return results;
   }
 
-  async function handleSchedulePhoto(file) {
+  async function extractScheduleWithAI(file) {
     if (!file) return;
-    Scanner.previewUrl = URL.createObjectURL(file);
-    Scanner.busy = true;
-    Scanner.items = [];
-    Scanner.status = 'Reading schedule image...';
-    renderScannerModal();
+    Importer.busy = true;
+    Importer.items = [];
+    Importer.status = `Reading "${file.name}" and generating schedule JSON...`;
+    renderImporterModal();
 
     try {
-      const apiKey = (U && U.openaiKey || '').trim();
-      if (apiKey) {
-        Scanner.status = 'Analyzing schedule with OpenAI Vision...';
-        renderScannerModal();
-        const base64 = await new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.onerror = rej;
-          r.readAsDataURL(file);
-        });
+      const base64Data = await fileToBase64(file);
+      const mimeType = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/png');
+      const promptText = buildChatGptPrompt();
+      const userOpenAiKey = (U && U.openaiKey || '').trim();
+
+      let rawJsonText = '';
+
+      if (userOpenAiKey && userOpenAiKey.startsWith('sk-')) {
+        if (!mimeType.startsWith('image/')) {
+          throw new Error('OpenAI key mode supports image screenshots (PNG/JPG). For PDFs, leave the OpenAI key blank in Settings to use built-in multimodal extraction or use the ChatGPT JSON tab.');
+        }
         const resp = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${userOpenAiKey}`
+          },
           body: JSON.stringify({
             model: 'gpt-4o-mini',
             messages: [{
               role: 'user',
               content: [
-                { type: 'text', text: 'Extract all scheduled classes/topics from this MBBS timetable image. Return ONLY a JSON array of objects with keys: date (YYYY-MM-DD, assume academic year Sep 2026 to Aug 2027 if year omitted), subject (one of Pharmacology, Microbiology, Pathology, Medicine, Surgery, Obs & Gynae, Paediatrics, Community Medicine, Forensic Medicine, ENT, Ophthalmology), and topic (concise lecture/practical topic).' },
-                { type: 'image_url', image_url: { url: base64 } }
+                { type: 'text', text: promptText },
+                { type: 'image_url', image_url: { url: `data:${mimeType};base64,${base64Data}` } }
               ]
             }],
-            max_tokens: 1000
+            temperature: 0.1
           })
         });
-        const data = await resp.json();
-        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '[]';
-        const jsonStr = content.replace(/```json|```/g, '').trim();
-        const parsed = JSON.parse(jsonStr);
-        Scanner.items = (Array.isArray(parsed) ? parsed : []).map(it => {
-          const dt = /^\d{4}-\d{2}-\d{2}$/.test(it.date) ? it.date : iso(targetClassDate());
-          const p = dt.split('-');
-          const dObj = new Date(+p[0], +p[1] - 1, +p[2]);
-          const sub = SC[it.subject] ? it.subject : (matchSubjectKeyword(it.subject || '') || 'Pharmacology');
-          const daySlots = slots(dObj);
-          const matchedSlot = daySlots.find(s => s.id && s.sub === sub) || daySlots.find(s => s.id) || { id: 's1' };
-          return {
-            checked: true,
-            classDateIso: dt,
-            prepDateIso: iso(addDays(dObj, -1)),
-            sub,
-            slotId: matchedSlot.id,
-            topic: String(it.topic || '').trim()
-          };
-        });
-        Scanner.status = Scanner.items.length ? `Extracted ${Scanner.items.length} schedule item(s). Review below:` : 'No classes detected in photo.';
-      } else {
-        Scanner.status = 'Loading offline OCR scanner...';
-        renderScannerModal();
-        if (!window.Tesseract) {
-          await new Promise((res, rej) => {
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-            s.onload = res;
-            s.onerror = rej;
-            document.head.appendChild(s);
-          });
+        if (!resp.ok) {
+          const errData = await resp.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `OpenAI API error (${resp.status})`);
         }
-        Scanner.status = 'Scanning text from photo...';
-        renderScannerModal();
-        const ocr = await window.Tesseract.recognize(file, 'eng');
-        const extracted = parseOcrLinesToItems(ocr && ocr.data && ocr.data.text);
-        Scanner.items = extracted;
-        Scanner.status = extracted.length
-          ? `Found ${extracted.length} matching class topic(s). Review and confirm below:`
-          : 'Could not auto-match subject names. Try a clearer crop or add an OpenAI key in Settings.';
+        const data = await resp.json();
+        rawJsonText = data?.choices?.[0]?.message?.content || '';
+      } else {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: promptText },
+              { inlineData: { mimeType, data: base64Data } }
+            ]
+          }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  date: { type: 'STRING' },
+                  subject: { type: 'STRING' },
+                  time: { type: 'STRING' },
+                  topic: { type: 'STRING' }
+                },
+                required: ['date', 'subject', 'time', 'topic']
+              }
+            }
+          }
+        };
+
+        let resp = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          resp = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok || (resp.status !== 429 && resp.status < 500)) break;
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+        if (!resp || !resp.ok) {
+          throw new Error('Could not reach the built-in AI extractor right now. You can use the ChatGPT JSON tab anytime.');
+        }
+        const result = await resp.json();
+        rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       }
+
+      Importer.jsonText = rawJsonText;
+      const matched = parseChatGptJsonInput(rawJsonText);
+      Importer.items = matched;
+      Importer.status = matched.length
+        ? `✨ AI generated JSON & matched ${matched.length} class item${matched.length === 1 ? '' : 's'} for Group ${U.pg}:`
+        : 'No valid class entries found for your batch/group in that file.';
     } catch (err) {
-      Scanner.status = 'Could not scan photo right now. Check connection or try another image.';
+      Importer.items = [];
+      Importer.status = err && err.message ? err.message : 'Extraction failed. Please try again or paste JSON in the ChatGPT JSON tab.';
     }
-    Scanner.busy = false;
-    renderScannerModal();
+
+    Importer.busy = false;
+    renderImporterModal();
   }
 
-  /* --- MAIN RENDER --- */
-  function render(scrollPos) {
-    const loggedIn = Boolean(U && U.done);
-    const navEl = $('nav');
-    if (navEl) navEl.hidden = !loggedIn;
-
-    const container = $('#v');
-    if (!container) return;
-
-    if (!U) {
-      container.innerHTML = loginView();
-    } else if (!U.done) {
-      container.innerHTML = setupView();
-    } else if (view === 'today') {
-      container.innerHTML = todayView();
-    } else if (view === 'over') {
-      container.innerHTML = overviewView();
-    } else if (view === 'backlog') {
-      container.innerHTML = backlogView();
-    } else {
-      container.innerHTML = settingsView();
+  function renderImporterModal() {
+    const root = $('#modal-root');
+    if (!root) return;
+    if (!Importer.open) {
+      root.innerHTML = '';
+      return;
     }
+    const allSubs = Object.keys(SC);
+    const isAi = Importer.tab === 'ai-scan';
 
+    root.innerHTML = `
+      <div class="modal-backdrop" data-act="close-importer-bg">
+        <div class="modal-box">
+          <div class="slot-hdr-row">
+            <div>
+              <h3 style="font-size:19px">📥 Smart Schedule Importer</h3>
+              <small>Generate JSON automatically from a Photo/PDF in-app, or paste JSON from ChatGPT.</small>
+            </div>
+            <button type="button" class="t-btn" data-act="close-importer">✕</button>
+          </div>
+
+          <div class="seg" style="margin-top:12px">
+            <button type="button" class="${isAi ? 'on' : ''}" data-act="imp-tab" data-tab="ai-scan">🤖 In-App AI (Photo/PDF)</button>
+            <button type="button" class="${!isAi ? 'on' : ''}" data-act="imp-tab" data-tab="chatgpt">✨ ChatGPT JSON</button>
+          </div>
+
+          ${isAi ? `
+            <div style="margin-top:12px">
+              <label for="imp-ai-in" style="margin-top:0">Upload Schedule Photo or PDF</label>
+              <small>Automatically reads your timetable image or PDF, generates the JSON internally for <b>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</b>, and populates your 1-day-ahead checklist.</small>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button type="button" class="btn main" style="margin-top:0" ${Importer.busy ? 'disabled' : ''} data-act="trigger-ai-file">${Importer.busy ? '⏳ Analyzing Schedule...' : '📷 Choose Photo or PDF'}</button>
+              </div>
+              <input id="imp-ai-in" type="file" accept="image/*,application/pdf,.pdf" style="display:none" data-chg="imp-ai-file">
+              <div class="prompt-preview" style="margin-top:10px">
+                ${(U && U.openaiKey) ? '🔑 Using your custom OpenAI API key from Settings (supports image screenshots).' : '✨ Built-in AI JSON generator active (supports both photos and PDFs). Optional: add an OpenAI API key in Settings if you prefer using your own key.'}
+              </div>
+            </div>
+          ` : `
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <b style="font-size:13px">Step 1: Copy prompt &amp; send with photo/PDF to ChatGPT</b>
+                <button type="button" class="btn-scan" data-act="copy-gpt-prompt">📋 Copy Prompt for ChatGPT</button>
+              </div>
+              <div class="prompt-preview">
+                Tailored for <b>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</b> — automatically filters your practical group, handles out-of-order columns, and ignores notice issue dates.
+              </div>
+
+              <label for="imp-json-box" style="margin-top:12px">Step 2: Paste ChatGPT's JSON reply (or upload .json)</label>
+              <textarea id="imp-json-box" class="imp-textarea" placeholder='[{"date":"2026-12-01","subject":"Microbiology","time":"9:00-10:00 am","topic":"MI 1.1 Hypersensitivity I & II"}]' data-chg="imp-json-text">${esc(Importer.jsonText)}</textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button type="button" class="btn main" style="margin-top:0" data-act="parse-json">Parse &amp; Preview</button>
+                <button type="button" class="btn" style="flex:none;padding:0 14px" data-act="trigger-json-file">📂 .json file</button>
+              </div>
+              <input id="imp-json-file" type="file" accept=".json,application/json" style="display:none" data-chg="imp-json-file">
+            </div>
+          `}
+
+          ${Importer.status ? `<div class="m" style="margin-top:12px;font-weight:700;color:var(--acc)">${esc(Importer.status)}</div>` : ''}
+
+          ${Importer.items.length > 0 ? `
+            <div style="margin-top:14px">
+              <b>Preview (${Importer.items.filter(x => x.checked).length} of ${Importer.items.length} selected)</b>
+              ${Importer.items.map((it, idx) => `
+                <div class="scan-item">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                    <label style="display:inline-flex;align-items:center;gap:7px;margin:0;cursor:pointer">
+                      <input type="checkbox" ${it.checked ? 'checked' : ''} data-chg="imp-chk" data-idx="${idx}">
+                      <span class="prep-badge">Prep: ${esc(it.prepDateIso)}</span>
+                    </label>
+                    <small style="font-weight:700">${esc(it.slotLabel)}</small>
+                  </div>
+                  <div class="two-col">
+                    <div>
+                      <small>Class Date</small>
+                      <input type="date" value="${esc(it.classDateIso)}" style="width:100%;margin-top:3px" data-chg="imp-dt" data-idx="${idx}">
+                    </div>
+                    <div>
+                      <small>Subject</small>
+                      <select style="margin-top:3px" data-chg="imp-sub" data-idx="${idx}">
+                        ${allSubs.map(sub => `<option value="${esc(sub)}" ${it.sub === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
+                        ${!allSubs.includes(it.sub) ? `<option value="${esc(it.sub)}" selected>${esc(it.sub)}</option>` : ''}
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top:6px">
+                    <small>Topic / Agenda</small>
+                    <input type="text" value="${esc(it.topic)}" style="margin-top:3px" data-chg="imp-topic" data-idx="${idx}">
+                  </div>
+                </div>
+              `).join('')}
+              <button type="button" class="btn main" data-act="apply-import">✅ Add Selected Tasks to To-Do List</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function render(sc) {
+    const on = U && U.done;
+    const nav = $('nav');
+    if (nav) nav.hidden = !on;
+    const v = $('#v');
+    if (v) {
+      v.innerHTML = !U ? login() : !U.done ? setup() : view === 'today' ? today() : view === 'over' ? over() : view === 'backlog' ? backlogView() : sett();
+    }
+    const blCount = on ? getBacklogItems().length : 0;
     document.querySelectorAll('nav button').forEach(b => {
       b.classList.toggle('on', b.dataset.v === view);
+      if (b.dataset.v === 'backlog') {
+        b.innerHTML = `Backlog${blCount > 0 ? `<span class="nav-badge">${blCount}</span>` : ''}`;
+      }
     });
-
-    const badge = $('#nav-bl-badge');
-    if (badge && loggedIn) {
-      const cnt = getBacklogItems().length;
-      badge.hidden = cnt === 0;
-      badge.textContent = cnt > 99 ? '99+' : String(cnt);
-    }
-
-    if (typeof scrollPos === 'number') {
-      window.scrollTo(0, scrollPos);
-    }
+    window.scrollTo(0, sc || 0);
   }
 
   const refresh = () => render(window.scrollY);
 
-  /* --- EVENT DELEGATION (ZERO INLINE QUOTE BUGS) --- */
+  function addTaskToSlot(dk, sid, text) {
+    const clean = String(text || '').trim();
+    if (!clean) return false;
+    if (!U.tasks[dk]) U.tasks[dk] = {};
+    if (!Array.isArray(U.tasks[dk][sid])) U.tasks[dk][sid] = [];
+    U.tasks[dk][sid].push({
+      id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      text: clean,
+      st: '',
+      ts: Date.now()
+    });
+    return true;
+  }
+
+  // Event delegation for clicks
   document.addEventListener('click', e => {
     const btn = e.target.closest('[data-act]');
     if (!btn) return;
     const act = btn.dataset.act;
 
-    if (act === 'close-scanner-bg' && e.target !== btn) return;
-
     switch (act) {
+      case 'nav':
+        view = btn.dataset.v;
+        armed = false;
+        render();
+        break;
       case 'login': {
         const n = ($('#ln')?.value || '').trim();
         const p = ($('#lp')?.value || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
-        if (!n) { $('#le').textContent = 'Enter your name.'; return; }
-        if (p.length !== 10) { $('#le').textContent = 'Enter a 10-digit phone number.'; return; }
-        const existing = LS(profileKey(p)) || LS(legacyKey(p));
-        U = migrateUser(existing || {});
+        if (!n) { const le = $('#le'); if (le) le.textContent = 'Enter your name.'; return; }
+        if (p.length !== 10) { const le = $('#le'); if (le) le.textContent = 'Enter a 10-digit phone number.'; return; }
+        U = hydrateUser(LS(profileKey(p)) || {});
         U.name = n;
         P = p;
-        LS('doozy-cur', P);
+        LS('mbbs-cur', p);
         save();
-        applyTheme();
-        initFirebaseQuietly();
-        render(0);
+        theme();
+        startCloudSync();
+        render();
         break;
       }
-      case 'set-s': {
-        U[btn.dataset.k] = btn.dataset.v;
-        save();
-        applyTheme();
-        refresh();
-        break;
-      }
-      case 'finish': {
+      case 'finish':
         U.done = true;
         save();
-        render(0);
+        render();
+        break;
+      case 'go': {
+        const d = new Date(cur);
+        d.setDate(d.getDate() + (parseInt(btn.dataset.n, 10) || 0));
+        cur = clamp(d);
+        render();
         break;
       }
-      case 'nav': {
-        view = btn.dataset.tab;
-        armed = false;
-        render(0);
+      case 'jump-today':
+        cur = clamp(TOD);
+        render();
         break;
-      }
-      case 'go-day': {
-        const delta = parseInt(btn.dataset.delta, 10) || 0;
-        cur = clampPrep(addDays(cur, delta));
-        render(0);
-        break;
-      }
-      case 'jump-today': {
-        cur = clampPrep(TOD);
-        render(0);
-        break;
-      }
-      case 'mark-slot': {
-        const classIso = iso(targetClassDate());
-        const sid = btn.dataset.sid;
-        const st = btn.dataset.st;
-        const r = U.rec[classIso] || (U.rec[classIso] = {});
-        if (r[sid] === st) delete r[sid];
-        else r[sid] = st;
-
-        const tasks = getSlotTasks(classIso, sid);
-        if (tasks.length > 0) {
-          const nextTaskSt = (r[sid] === 'P' || r[sid] === 'A') ? r[sid] : '';
-          U.slotTasks[classIso][sid] = tasks.map(t => ({ ...t, status: nextTaskSt, updatedAt: Date.now() }));
-        }
+      case 'set-s':
+        U[btn.dataset.k] = btn.dataset.val;
         save();
+        theme();
         refresh();
         break;
-      }
       case 'add-task': {
-        const classIso = btn.dataset.dt;
+        const dk = btn.dataset.dt;
         const sid = btn.dataset.sid;
-        const inp = document.getElementById('add-in-' + sid);
-        const val = (inp?.value || '').trim();
-        if (!val) return;
-        if (!U.slotTasks) U.slotTasks = {};
-        if (!U.slotTasks[classIso]) U.slotTasks[classIso] = {};
-        const list = getSlotTasks(classIso, sid).slice();
-        list.push({
-          id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-          text: val,
-          status: '',
-          updatedAt: Date.now()
-        });
-        U.slotTasks[classIso][sid] = list;
-        syncSlotSummaryFromTasks(classIso, sid);
-        save();
-        refresh();
-        setTimeout(() => {
-          const nextInp = document.getElementById('add-in-' + sid);
-          if (nextInp) nextInp.focus();
-        }, 10);
+        const inp = document.getElementById('new-task-' + sid);
+        if (inp && addTaskToSlot(dk, sid, inp.value)) {
+          save();
+          refresh();
+        }
         break;
       }
-      case 'task-st': {
+      case 'toggle-task': {
         const { dt, sid, tid, st } = btn.dataset;
-        const list = getSlotTasks(dt, sid).map(t => {
-          if (t.id !== tid) return t;
-          const next = t.status === st ? '' : st;
-          return { ...t, status: next, updatedAt: Date.now() };
-        });
-        if (!U.slotTasks) U.slotTasks = {};
-        if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
-        U.slotTasks[dt][sid] = list;
-        syncSlotSummaryFromTasks(dt, sid);
-        save();
-        refresh();
-        if (st === 'A') {
-          const updated = list.find(t => t.id === tid);
-          if (updated && updated.status === 'A') showToast('Added task to Backlog');
+        const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+        const item = list.find(x => x.id === tid);
+        if (item) {
+          item.st = item.st === st ? '' : st;
+          item.ts = Date.now();
+          save();
+          refresh();
         }
         break;
       }
       case 'del-task': {
         const { dt, sid, tid } = btn.dataset;
-        const list = getSlotTasks(dt, sid).filter(t => t.id !== tid);
-        if (!U.slotTasks) U.slotTasks = {};
-        if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
-        if (list.length === 0) {
-          delete U.slotTasks[dt][sid];
-          if (!Object.keys(U.slotTasks[dt]).length) delete U.slotTasks[dt];
-        } else {
-          U.slotTasks[dt][sid] = list;
+        if (U.tasks[dt] && Array.isArray(U.tasks[dt][sid])) {
+          U.tasks[dt][sid] = U.tasks[dt][sid].filter(x => x.id !== tid);
+          U.deletedMeta[tid] = Date.now();
+          save();
+          refresh();
         }
-        syncSlotSummaryFromTasks(dt, sid);
-        save();
-        refresh();
         break;
       }
-      case 'toggle-custom': {
-        CustomSubForm.open = btn.dataset.open === '1';
-        refresh();
-        break;
-      }
-      case 'save-custom': {
-        const dt = btn.dataset.dt;
-        const preset = $('#cs-preset')?.value || CustomSubForm.preset;
-        const customName = ($('#cs-name')?.value || CustomSubForm.customName || '').trim();
-        const timeLabel = ($('#cs-time')?.value || CustomSubForm.timeLabel || 'Self Study').trim();
-        const ty = $('#cs-ty')?.value || CustomSubForm.ty || 'T';
-        const firstTask = ($('#cs-task')?.value || CustomSubForm.firstTask || '').trim();
-
-        const subName = preset === '__OTHER__' ? customName : preset;
-        if (!subName) {
-          showToast('Please enter a subject name');
-          return;
-        }
-        const slotId = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
-        if (!U.customSlots) U.customSlots = {};
-        if (!Array.isArray(U.customSlots[dt])) U.customSlots[dt] = [];
-        U.customSlots[dt].push({
-          id: slotId,
-          sub: subName,
-          t: timeLabel || 'Self Study',
-          ty,
-          n: 'Custom study block',
-          updatedAt: Date.now()
-        });
-        if (firstTask) {
-          if (!U.slotTasks) U.slotTasks = {};
-          if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
-          U.slotTasks[dt][slotId] = [{
-            id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-            text: firstTask,
-            status: '',
-            updatedAt: Date.now()
-          }];
-          syncSlotSummaryFromTasks(dt, slotId);
-        }
-        CustomSubForm.open = false;
-        CustomSubForm.customName = '';
-        CustomSubForm.firstTask = '';
-        save();
-        refresh();
-        showToast(`Added ${subName} to schedule`);
-        break;
-      }
-      case 'del-custom': {
-        const { dt, sid } = btn.dataset;
-        if (U.customSlots && Array.isArray(U.customSlots[dt])) {
-          U.customSlots[dt] = U.customSlots[dt].filter(cs => cs.id !== sid);
-          if (!U.customSlots[dt].length) delete U.customSlots[dt];
-        }
-        if (U.slotTasks && U.slotTasks[dt]) {
-          delete U.slotTasks[dt][sid];
-          if (!Object.keys(U.slotTasks[dt]).length) delete U.slotTasks[dt];
-        }
-        if (U.rec && U.rec[dt]) {
-          delete U.rec[dt][sid];
-          if (!Object.keys(U.rec[dt]).length) delete U.rec[dt];
+      case 'mark-slot': {
+        const { dt, sid, val } = btn.dataset;
+        const r = U.rec[dt] || (U.rec[dt] = {});
+        const curEff = effectiveSlotStatus(dt, sid, false);
+        const nextVal = curEff === val ? '' : val;
+        if (!nextVal) delete r[sid];
+        else r[sid] = nextVal;
+        U.meta[`${dt}|${sid}`] = { ts: Date.now() };
+        const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+        if (nextVal === 'P' || nextVal === 'A') {
+          list.forEach(t => { t.st = nextVal; t.ts = Date.now(); });
+        } else if (!nextVal) {
+          list.forEach(t => { t.st = ''; t.ts = Date.now(); });
         }
         save();
         refresh();
-        showToast('Removed custom subject');
         break;
       }
       case 'day-all': {
-        const classIso = iso(targetClassDate());
-        const st = btn.dataset.st;
-        const eligible = slots(targetClassDate()).filter(s => s.id);
-        if (!st) {
-          delete U.rec[classIso];
-          if (U.slotTasks && U.slotTasks[classIso]) {
-            Object.keys(U.slotTasks[classIso]).forEach(sid => {
-              U.slotTasks[classIso][sid] = getSlotTasks(classIso, sid).map(t => ({ ...t, status: '', updatedAt: Date.now() }));
-            });
-          }
-        } else {
-          const r = U.rec[classIso] = {};
-          const nextTaskSt = (st === 'P' || st === 'A') ? st : '';
+        const { dt, val } = btn.dataset;
+        const eligible = slotsForClassDate(parseIso(dt)).filter(s => s.id);
+        if (!val) {
+          delete U.rec[dt];
           eligible.forEach(s => {
-            r[s.id] = st;
-            const tasks = getSlotTasks(classIso, s.id);
-            if (tasks.length > 0) {
-              U.slotTasks[classIso][s.id] = tasks.map(t => ({ ...t, status: nextTaskSt, updatedAt: Date.now() }));
+            U.meta[`${dt}|${s.id}`] = { ts: Date.now() };
+            const list = (U.tasks[dt] && U.tasks[dt][s.id]) || [];
+            list.forEach(t => { t.st = ''; t.ts = Date.now(); });
+          });
+        } else {
+          const r = U.rec[dt] = {};
+          eligible.forEach(s => {
+            r[s.id] = val;
+            U.meta[`${dt}|${s.id}`] = { ts: Date.now() };
+            if (val === 'P' || val === 'A') {
+              const list = (U.tasks[dt] && U.tasks[dt][s.id]) || [];
+              list.forEach(t => { t.st = val; t.ts = Date.now(); });
             }
           });
         }
@@ -1952,87 +1508,161 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         refresh();
         break;
       }
-      case 'bl-done': {
-        const { dt, sid, tid } = btn.dataset;
-        if (tid) {
-          const list = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, status: 'P', updatedAt: Date.now() } : t);
-          if (!U.slotTasks) U.slotTasks = {};
-          if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
-          U.slotTasks[dt][sid] = list;
-          syncSlotSummaryFromTasks(dt, sid);
+      case 'open-custom-sub':
+        CustomSubForm.open = true;
+        refresh();
+        break;
+      case 'close-custom-sub':
+        CustomSubForm.open = false;
+        refresh();
+        break;
+      case 'save-custom-sub': {
+        const dk = btn.dataset.dt;
+        const subName = CustomSubForm.sub === 'Custom Subject...'
+          ? (CustomSubForm.customName.trim() || 'Self Study')
+          : CustomSubForm.sub;
+        const cid = 'c_' + Date.now().toString(36);
+        if (!U.customSlots[dk]) U.customSlots[dk] = [];
+        U.customSlots[dk].push({ id: cid, sub: subName, t: CustomSubForm.time.trim() || 'Extra Study', ty: 'T' });
+        if (CustomSubForm.firstTask.trim()) {
+          addTaskToSlot(dk, cid, CustomSubForm.firstTask.trim());
+        }
+        CustomSubForm.open = false;
+        CustomSubForm.customName = '';
+        CustomSubForm.firstTask = '';
+        save();
+        refresh();
+        toast('Added ' + subName);
+        break;
+      }
+      case 'del-custom-slot': {
+        const { dt, sid } = btn.dataset;
+        if (Array.isArray(U.customSlots[dt])) {
+          U.customSlots[dt] = U.customSlots[dt].filter(x => x.id !== sid);
+        }
+        if (U.tasks[dt]) delete U.tasks[dt][sid];
+        if (U.rec[dt]) delete U.rec[dt][sid];
+        save();
+        refresh();
+        break;
+      }
+      case 'resolve-backlog': {
+        const { kind, dt, sid, tid } = btn.dataset;
+        if (kind === 'task') {
+          const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+          const item = list.find(x => x.id === tid);
+          if (item) { item.st = 'P'; item.ts = Date.now(); }
         } else {
           const r = U.rec[dt] || (U.rec[dt] = {});
           r[sid] = 'P';
+          U.meta[`${dt}|${sid}`] = { ts: Date.now() };
         }
         save();
         refresh();
-        showToast('Marked Done & removed from Backlog!');
+        toast('Marked Done!');
         break;
       }
-      case 'open-prep': {
-        const p = btn.dataset.prep.split('-');
-        cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
+      case 'jump-prep':
+        cur = clamp(parseIso(btn.dataset.prep));
         view = 'today';
-        render(0);
+        render();
         break;
-      }
-      case 'open-scanner': {
-        Scanner.open = true;
-        Scanner.status = '';
-        renderScannerModal();
+      case 'open-importer':
+        Importer.open = true;
+        Importer.status = '';
+        Importer.items = [];
+        renderImporterModal();
         break;
-      }
-      case 'close-scanner':
-      case 'close-scanner-bg': {
-        Scanner.open = false;
-        renderScannerModal();
+      case 'close-importer':
+        Importer.open = false;
+        renderImporterModal();
         break;
-      }
-      case 'apply-scan': {
-        const selected = Scanner.items.filter(it => it.checked);
-        if (!selected.length) {
-          showToast('Select at least one row to add');
-          return;
+      case 'close-importer-bg':
+        if (e.target === btn) {
+          Importer.open = false;
+          renderImporterModal();
         }
-        let count = 0;
+        break;
+      case 'imp-tab':
+        Importer.tab = btn.dataset.tab;
+        Importer.status = '';
+        Importer.items = [];
+        renderImporterModal();
+        break;
+      case 'copy-gpt-prompt': {
+        const prompt = buildChatGptPrompt();
+        const ta = document.createElement('textarea');
+        ta.value = prompt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        ta.remove();
+        toast('Prompt copied! Paste it in ChatGPT with your schedule.');
+        break;
+      }
+      case 'parse-json': {
+        try {
+          const matched = parseChatGptJsonInput(Importer.jsonText);
+          Importer.items = matched;
+          Importer.status = matched.length
+            ? `Matched ${matched.length} class item${matched.length === 1 ? '' : 's'}. Review and tap Add:`
+            : 'No valid class entries found in that JSON.';
+        } catch (err) {
+          Importer.items = [];
+          Importer.status = 'Invalid JSON format. Make sure you copied the full JSON array from ChatGPT.';
+        }
+        renderImporterModal();
+        break;
+      }
+      case 'trigger-json-file': {
+        const inp = $('#imp-json-file');
+        if (inp) inp.click();
+        break;
+      }
+      case 'trigger-ai-file': {
+        const inp = $('#imp-ai-in');
+        if (inp) inp.click();
+        break;
+      }
+      case 'apply-import': {
+        const selected = Importer.items.filter(it => it.checked);
+        let addedCount = 0;
         selected.forEach(it => {
-          const classIso = it.classDateIso;
-          const sid = it.slotId || 's1';
-          const txt = (it.topic || it.sub || '').trim();
-          if (!txt) return;
-          if (!U.slotTasks) U.slotTasks = {};
-          if (!U.slotTasks[classIso]) U.slotTasks[classIso] = {};
-          const list = getSlotTasks(classIso, sid).slice();
-          if (!list.some(t => t.text.toLowerCase() === txt.toLowerCase())) {
-            list.push({
-              id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-              text: txt,
-              status: '',
-              updatedAt: Date.now()
-            });
+          const dk = it.classDateIso;
+          let targetSid = it.slotId;
+          if (targetSid === 'NEW_CUSTOM') {
+            const existingCustom = (U.customSlots[dk] || []).find(c => c.sub.toLowerCase() === it.sub.toLowerCase());
+            if (existingCustom) {
+              targetSid = existingCustom.id;
+            } else {
+              targetSid = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+              if (!U.customSlots[dk]) U.customSlots[dk] = [];
+              U.customSlots[dk].push({ id: targetSid, sub: it.sub, t: it.time || 'Scheduled', ty: 'T' });
+            }
           }
-          U.slotTasks[classIso][sid] = list;
-          syncSlotSummaryFromTasks(classIso, sid);
-          count++;
+          if (addTaskToSlot(dk, targetSid, it.topic)) {
+            addedCount++;
+          }
         });
-        if (selected[0]?.prepDateIso) {
-          const p = selected[0].prepDateIso.split('-');
-          cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
-        }
-        Scanner.open = false;
         save();
-        renderScannerModal();
-        refresh();
-        showToast(`Added ${count} task${count === 1 ? '' : 's'} to schedule!`);
+        if (selected.length > 0) {
+          cur = clamp(parseIso(selected[0].prepDateIso));
+        }
+        Importer.open = false;
+        renderImporterModal();
+        render();
+        toast(`Added ${addedCount} task${addedCount === 1 ? '' : 's'} to your 1-day-ahead schedule!`);
         break;
       }
-      case 'sync-now': {
-        manualSyncNow();
+      case 'sync-now':
+        pushDeltaToCloud();
+        toast('Sync checked');
         break;
-      }
       case 'export': {
         if (!U) return;
-        const backup = { app: 'doozy', schemaVersion: DATA_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data: U };
+        const backup = { app: 'doozy-study', formatVersion: 3, schemaVersion: DATA_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data: U };
         const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2043,7 +1673,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         const m = $('#backup-msg');
-        if (m) m.textContent = 'Backup file downloaded.';
+        if (m) m.textContent = 'Backup file created.';
         break;
       }
       case 'trigger-import': {
@@ -2051,150 +1681,166 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         if (inp) inp.click();
         break;
       }
-      case 'restore-safe': {
+      case 'restore': {
         const msg = $('#backup-msg');
-        const snap = LS(safetyKey(P));
+        let snap = null;
+        try { snap = JSON.parse(localStorage.getItem(safetyKey(P)) || 'null'); } catch (err) {}
         if (!snap || typeof snap.raw !== 'string') {
           if (msg) msg.textContent = 'No local safety copy available yet.';
           return;
         }
         try {
-          const parsed = JSON.parse(snap.raw);
-          U = migrateUser(parsed);
+          const prev = JSON.parse(snap.raw);
+          makeSafetyCopy(P);
+          U = hydrateUser(prev);
           LS(profileKey(P), U);
-          applyTheme();
-          refresh();
-          if (msg) msg.textContent = 'Previous local copy restored.';
+          theme();
+          armed = false;
+          render();
+          toast('Local copy restored');
         } catch (err) {
-          if (msg) msg.textContent = 'Could not read safety copy.';
+          if (msg) msg.textContent = 'Could not restore safety copy.';
         }
         break;
       }
-      case 'reset': {
-        if (!armed) {
-          armed = true;
-          refresh();
-          return;
-        }
+      case 'reset':
+        if (!armed) { armed = true; refresh(); return; }
         U.rec = {};
-        U.topics = {};
-        U.slotTasks = {};
+        U.notes = {};
+        U.tasks = {};
         U.customSlots = {};
+        U.meta = {};
         armed = false;
         save();
         refresh();
-        showToast('All progress cleared');
+        toast('All data cleared');
         break;
-      }
-      case 'logout': {
-        if (unsubSnap) { try { unsubSnap(); } catch (err) {} }
-        LS('doozy-cur', null);
+      case 'logout':
+        if (unsubSync) { try { unsubSync(); } catch (err) {} unsubSync = null; }
         LS('mbbs-cur', null);
         U = null;
         P = '';
         view = 'today';
-        applyTheme();
-        render(0);
+        theme();
+        render();
         break;
-      }
     }
   });
 
+  // Event delegation for inputs & selects
   document.addEventListener('change', e => {
     const el = e.target;
     const chg = el.dataset.chg;
     if (!chg) return;
 
     switch (chg) {
-      case 'jump-date': {
-        if (!el.value) return;
-        const p = el.value.split('-');
-        cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
-        render(0);
+      case 'jump':
+        if (el.value) {
+          cur = clamp(parseIso(el.value));
+          render();
+        }
         break;
-      }
       case 'edit-task': {
         const { dt, sid, tid } = el.dataset;
-        const clean = el.value.trim();
-        if (!clean) {
-          const list = getSlotTasks(dt, sid).filter(t => t.id !== tid);
-          if (list.length === 0) delete U.slotTasks[dt][sid];
-          else U.slotTasks[dt][sid] = list;
-        } else {
-          U.slotTasks[dt][sid] = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, text: clean, updatedAt: Date.now() } : t);
+        const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+        const item = list.find(x => x.id === tid);
+        if (item) {
+          item.text = el.value.trim() || item.text;
+          item.ts = Date.now();
+          save();
         }
-        syncSlotSummaryFromTasks(dt, sid);
-        save();
-        refresh();
         break;
       }
-      case 'cs-preset': {
-        CustomSubForm.preset = el.value;
-        CustomSubForm.timeLabel = $('#cs-time')?.value || CustomSubForm.timeLabel;
-        CustomSubForm.ty = $('#cs-ty')?.value || CustomSubForm.ty;
-        CustomSubForm.firstTask = $('#cs-task')?.value || CustomSubForm.firstTask;
-        refresh();
-        break;
-      }
-      case 'set-s': {
+      case 'set-s':
         U[el.dataset.k] = el.value;
         save();
-        refresh();
+        if (view === 'backlog') refresh();
         break;
-      }
-      case 'set-n': {
-        U[el.dataset.k] = Math.max(0, parseInt(el.value, 10) || 0);
+      case 'set-t':
+        U[el.dataset.k] = Math.max(0, +el.value || 0);
         save();
         refresh();
         break;
-      }
-      case 'set-b': {
-        U[el.dataset.k] = el.checked;
+      case 'set-chk':
+        U[el.dataset.k] = !!el.checked;
         save();
         refresh();
         break;
+      case 'cs-sub':
+        CustomSubForm.sub = el.value;
+        refresh();
+        break;
+      case 'cs-name':
+        CustomSubForm.customName = el.value;
+        break;
+      case 'cs-time':
+        CustomSubForm.time = el.value;
+        break;
+      case 'cs-task':
+        CustomSubForm.firstTask = el.value;
+        break;
+      case 'imp-json-text':
+        Importer.jsonText = el.value;
+        break;
+      case 'imp-json-file': {
+        const f = el.files && el.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          Importer.jsonText = String(r.result || '');
+          try {
+            const matched = parseChatGptJsonInput(Importer.jsonText);
+            Importer.items = matched;
+            Importer.status = matched.length ? `Matched ${matched.length} class items:` : 'No valid class entries found.';
+          } catch (err) {
+            Importer.items = [];
+            Importer.status = 'Invalid JSON file.';
+          }
+          renderImporterModal();
+        };
+        r.readAsText(f);
+        el.value = '';
+        break;
       }
-      case 'bl-topic': {
-        const { dt, sid, tid } = el.dataset;
-        const val = el.value.trim();
-        if (tid) {
-          U.slotTasks[dt][sid] = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, text: val, updatedAt: Date.now() } : t);
-          syncSlotSummaryFromTasks(dt, sid);
-        } else {
-          if (!U.topics[dt]) U.topics[dt] = {};
-          U.topics[dt][sid] = val;
+      case 'imp-ai-file':
+        if (el.files && el.files[0]) extractScheduleWithAI(el.files[0]);
+        el.value = '';
+        break;
+      case 'imp-chk': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Importer.items[idx]) Importer.items[idx].checked = !!el.checked;
+        renderImporterModal();
+        break;
+      }
+      case 'imp-dt': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Importer.items[idx] && el.value) {
+          Importer.items[idx].classDateIso = el.value;
+          const cdt = parseIso(el.value);
+          Importer.items[idx].prepDateIso = iso(addDays(cdt, -1));
+          const info = matchSlotForImport(cdt, Importer.items[idx].time, Importer.items[idx].sub);
+          Importer.items[idx].slotId = info.slotId;
+          Importer.items[idx].slotLabel = info.slotLabel;
+          Importer.items[idx].isNewSlot = info.isNewSlot;
+          renderImporterModal();
         }
-        save();
         break;
       }
-      case 'scan-file': {
-        if (el.files && el.files[0]) handleSchedulePhoto(el.files[0]);
-        break;
-      }
-      case 'scan-chk': {
+      case 'imp-sub': {
         const idx = parseInt(el.dataset.idx, 10);
-        if (Scanner.items[idx]) Scanner.items[idx].checked = el.checked;
-        renderScannerModal();
-        break;
-      }
-      case 'scan-dt': {
-        const idx = parseInt(el.dataset.idx, 10);
-        if (Scanner.items[idx] && el.value) {
-          Scanner.items[idx].classDateIso = el.value;
-          const p = el.value.split('-');
-          Scanner.items[idx].prepDateIso = iso(addDays(new Date(+p[0], +p[1] - 1, +p[2]), -1));
-          renderScannerModal();
+        if (Importer.items[idx]) {
+          Importer.items[idx].sub = el.value;
+          const info = matchSlotForImport(parseIso(Importer.items[idx].classDateIso), Importer.items[idx].time, el.value);
+          Importer.items[idx].slotId = info.slotId;
+          Importer.items[idx].slotLabel = info.slotLabel;
+          Importer.items[idx].isNewSlot = info.isNewSlot;
+          renderImporterModal();
         }
         break;
       }
-      case 'scan-sub': {
+      case 'imp-topic': {
         const idx = parseInt(el.dataset.idx, 10);
-        if (Scanner.items[idx]) Scanner.items[idx].sub = el.value;
-        break;
-      }
-      case 'scan-topic': {
-        const idx = parseInt(el.dataset.idx, 10);
-        if (Scanner.items[idx]) Scanner.items[idx].topic = el.value;
+        if (Importer.items[idx]) Importer.items[idx].topic = el.value;
         break;
       }
       case 'import-file': {
@@ -2204,20 +1850,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            const payload = parsed && parsed.data ? parsed.data : parsed;
-            if (!payload || typeof payload !== 'object' || !payload.rec) {
+            const backup = JSON.parse(reader.result);
+            const d = backup && backup.data;
+            if (!d || typeof d !== 'object') {
               if (msg) msg.textContent = 'Invalid backup file.';
               return;
             }
             makeSafetyCopy(P);
-            U = migrateUser(payload);
-            save();
-            applyTheme();
-            refresh();
-            if (msg) msg.textContent = 'Backup imported successfully.';
+            U = hydrateUser(d);
+            LS(profileKey(P), U);
+            theme();
+            render();
+            toast('Backup imported successfully');
           } catch (err) {
-            if (msg) msg.textContent = 'Could not parse JSON backup.';
+            if (msg) msg.textContent = 'Could not read backup JSON.';
           }
         };
         reader.readAsText(file);
@@ -2227,21 +1873,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     }
   });
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.enterSid) {
-      e.preventDefault();
-      const sid = e.target.dataset.enterSid;
-      const btn = document.querySelector(`[data-act="add-task"][data-sid="${sid}"]`);
-      if (btn) btn.click();
+  document.addEventListener('input', e => {
+    if (e.target && e.target.dataset.chg === 'imp-json-text') {
+      Importer.jsonText = e.target.value;
     }
   });
 
-  /* --- BOOT --- */
-  applyTheme();
-  render(0);
-  if (U && P) {
-    setTimeout(initFirebaseQuietly, 500);
-  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target && e.target.dataset.enterSid) {
+      e.preventDefault();
+      const sid = e.target.dataset.enterSid;
+      const dk = e.target.dataset.dt;
+      if (addTaskToSlot(dk, sid, e.target.value)) {
+        save();
+        refresh();
+      }
+    }
+  });
+
+  theme();
+  render();
+  setTimeout(loadFirebaseSafely, 300);
 })();
 </script>
 </body>
