@@ -1,1048 +1,2248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='85%25' x2='85%25' y2='15%25'%3E%3Cstop offset='0%25' stop-color='%231d8cf8'/%3E%3Cstop offset='52%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23f8fafc'/%3E%3Cg transform='translate(28, 28) scale(1.24)'%3E%3Cpath d='M52 16 H32 C20 16 14 22 14 34 V46' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M14 58 V70 C14 82 20 88 32 88 H68 C80 88 86 82 86 70 V48' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M14 46 C22 57 32 57 40 47 C46 40 53 40 59 47 L65 53 L89 26' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 63 L29 67 L36 60' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='43' y1='64' x2='73' y2='64' stroke='url(%23g)' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M25 75 L29 79 L36 72' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='43' y1='76' x2='73' y2='76' stroke='url(%23g)' stroke-width='4.8' stroke-linecap='round'/%3E%3Cline x1='43' y1='53' x2='53' y2='53' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M67 11 Q67 21 77 21 Q67 21 67 31 Q67 21 57 21 Q67 21 67 11 Z' fill='url(%23g)'/%3E%3Cpath d='M79 9 Q79 13 83 13 Q79 13 79 17 Q79 13 75 13 Q79 13 79 9 Z' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doozy — Class Prep To-Do & Backlog</title>
-<meta name="description" content="Doozy: Your daily productivity partner to prepare 1 day ahead for MBBS lectures, practicals, and clinical postings with customizable agendas and backlog tracking.">
-<meta name="theme-color" content="#2f4bd8">
+<title>Doozy — Your Daily Productivity Partner</title>
+<meta name="description" content="Prepare 1 day in advance for Phase II MBBS lectures, practicals, and clinical postings with multi-task lists, custom subjects, backlog tracking, and schedule photo scanning.">
+<meta name="theme-color" content="#1e88e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Doozy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='85%25' x2='85%25' y2='15%25'%3E%3Cstop offset='0%25' stop-color='%231d8cf8'/%3E%3Cstop offset='52%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23ffffff'/%3E%3Cpath d='M52 16 H32 C20 16 14 22 14 34 V46' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M14 58 V70 C14 82 20 88 32 88 H68 C80 88 86 82 86 70 V48' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M14 46 C22 57 32 57 40 47 C46 40 53 40 59 47 L65 53 L89 26' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 63 L29 67 L36 60' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='43' y1='64' x2='73' y2='64' stroke='url(%23g)' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M25 75 L29 79 L36 72' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='43' y1='76' x2='73' y2='76' stroke='url(%23g)' stroke-width='4.8' stroke-linecap='round'/%3E%3Cline x1='43' y1='53' x2='53' y2='53' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M67 11 Q67 21 77 21 Q67 21 67 31 Q67 21 57 21 Q67 21 67 11 Z' fill='url(%23g)'/%3E%3Cpath d='M79 9 Q79 13 83 13 Q79 13 79 17 Q79 13 75 13 Q79 13 79 9 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23f5f8fc'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='24' y1='144' x2='156' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231877f2'/%3E%3Cstop offset='52%25' stop-color='%2316b3b8'/%3E%3Cstop offset='100%25' stop-color='%2318c97e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M52 38h26M38 66V52a14 14 0 0 1 14-14M38 112v22a14 14 0 0 0 14 14h76a14 14 0 0 0 14-14V88' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 80c12 18 24 18 36 4 8-9 16-9 24 2 8 11 16 10 26-2l24-30' fill='none' stroke='url(%23g)' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 106l6 6 12-12M60 128l6 6 12-12M88 106h34M88 128h34' fill='none' stroke='url(%23g)' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M106 34l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10zM130 24l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f5f8fc'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='84' x2='88' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231877f2'/%3E%3Cstop offset='52%25' stop-color='%2316b3b8'/%3E%3Cstop offset='100%25' stop-color='%2318c97e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M28 20h15M20 36v-8a8 8 0 0 1 8-8M20 62v12a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V48' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 44c7 10 14 10 21 2 5-5 9-5 14 1 5 6 9 6 15-1l14-17' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 59l3.5 3.5 7-7M33 71l3.5 3.5 7-7M49 59h20M49 71h20' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59 18l1.8 5.5 5.5 1.8-5.5 1.8-1.8 5.5-1.8-5.5-5.5-1.8 5.5-1.8 1.8-5.5z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eaf0f6;--card:#fff;--ink:#12203a;--mut:#5d6b82;--line:#d9e1ec;--acc:#2f4bd8;--ok:#0f8a5f;--warn:#b7791f;--bad:#c2362f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="oled"]){--bg:#0d1424;--card:#152038;--ink:#e6ecf7;--mut:#93a1bb;--line:#24314d;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}}
-:root[data-theme="dark"]{--bg:#0d1424;--card:#152038;--ink:#e6ecf7;--mut:#93a1bb;--line:#24314d;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}
-:root[data-theme="oled"]{--bg:#000000;--card:#050505;--ink:#f2f5fb;--mut:#9aa8bb;--line:#252525;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+:root{
+  --bg:#f3f6fc;--card:#ffffff;--ink:#17243b;--mut:#62728b;--line:#dce4f0;
+  --acc:#1982e8;--acc2:#16b998;--ok:#0a8f61;--warn:#b37214;--bad:#c83742;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="oled"]){
+    --bg:#090f1d;--card:#121c30;--ink:#edf2fc;--mut:#95a5bf;--line:#253550;
+    --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fc;--card:#ffffff;--ink:#17243b;--mut:#62728b;--line:#dce4f0;
+  --acc:#1982e8;--acc2:#16b998;--ok:#0a8f61;--warn:#b37214;--bad:#c83742;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#090f1d;--card:#121c30;--ink:#edf2fc;--mut:#95a5bf;--line:#253550;
+  --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
+  color-scheme:dark;
+}
+:root[data-theme="oled"]{
+  --bg:#000000;--card:#070707;--ink:#f5f7fc;--mut:#9aa8bc;--line:#232323;
+  --acc:#4da6ff;--acc2:#2ed3a7;--ok:#3ed69e;--warn:#f0bd5a;--bad:#ff7b82;
+  color-scheme:dark;
+}
+html{min-height:100%;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0 auto;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;padding:16px 16px 120px;max-width:560px;line-height:1.35}
-h1{font-size:30px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
-h2{font-size:18px;font-weight:800;margin:22px 0 2px}
-h3{font-size:17px;font-weight:600;margin:2px 0}
-small,.m{color:var(--mut);font-size:13px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+body{
+  margin:0 auto;max-width:720px;min-height:100vh;
+  padding:20px 18px calc(130px + env(safe-area-inset-bottom,0px));
+  color:var(--ink);font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.4;letter-spacing:-0.012em;
+  background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 48%),var(--bg);
+}
+#v{min-height:72vh}
+.brand-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:2px 0 20px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+}
+.brand-left{display:flex;align-items:center;gap:10px}
+.brand-logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--acc) 25%,transparent))}
+.brand-title{
+  font-size:18px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;
+  background:linear-gradient(120deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand-sub{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0.01em}
+
+h1{font-size:clamp(27px,5.5vw,36px);line-height:1.08;letter-spacing:-0.045em;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;letter-spacing:-0.025em;margin:26px 0 5px;font-weight:800}
+h3{font-size:17px;letter-spacing:-0.02em;font-weight:700;margin:2px 0}
+small,.m{font-size:13px;line-height:1.45;color:var(--mut)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
 .nav .dt{flex:1;text-align:center}
-.ic{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-family:inherit}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
-.slot{border-left:6px solid var(--c)}
-.tm{font-size:13px;color:var(--mut);font-weight:600}
-.acts{display:grid;grid-template-columns:1.05fr 1.2fr .95fr;gap:8px;margin-top:12px}
-.acts button,.seg button,.grid button,.btn{padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:600;font-size:13px}
-.acts .p.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.prep-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;
+  background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);
+  font-size:11px;font-weight:700;letter-spacing:0.02em;margin-bottom:5px;
+}
+.ic{
+  width:46px;height:46px;border-radius:15px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:24px;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .15s,background .15s;
+}
+.ic:active,button:active{transform:scale(.97)}
+
+.card{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--card) 96%,white 4%),var(--card));
+  border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:12px 0;
+  box-shadow:0 8px 26px #00000010;
+}
+.slot{border-left:4px solid var(--c);padding-left:16px}
+.tm{text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:800;color:var(--mut);margin-bottom:4px}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 16px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tile small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;font-weight:700}
+.tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.03em;margin-top:2px}
+
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+.acts button,.seg button,.grid button,.btn{
+  min-height:42px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 60%,var(--card));color:var(--ink);
+  font-family:inherit;font-size:13px;font-weight:700;padding:8px 10px;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.acts .p.on{background:var(--ok);border-color:var(--ok);color:#04180f}
 .acts .a.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .acts .c.on{background:var(--mut);border-color:var(--mut);color:var(--card)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
-.tile b{display:block;font-size:18px;font-weight:800}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pc{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.bar{height:9px;background:var(--line);border-radius:6px;position:relative;overflow:hidden;margin:10px 0 8px}
-.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
-.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
-.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
-.safe{color:var(--ok)}.edge{color:var(--warn)}.low{color:var(--bad)}.new{color:var(--mut)}
-.msg{font-size:14px}
-.ring{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
-.ring svg{flex:none}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tools .btn{flex:1 1 calc(50% - 4px)}
-.btn{flex:1;padding:10px 8px}
-.seg{display:flex;gap:6px}.seg button{flex:1}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--bg);padding:14px;font-size:16px;margin-top:12px}
-.main:disabled{opacity:.4}
-.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
-label{display:block;font-weight:600;font-size:14px;margin-top:12px}
-input[type=text],input[type=tel],select,textarea{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
-.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border:0}
-.set input[type=number],input[type=date]{width:84px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
-input[type=date]{width:auto;margin-top:6px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:40}
-nav[hidden]{display:none}
-nav button{flex:1;max-width:180px;padding:10px 0;border:0;border-radius:12px;background:transparent;color:var(--mut);font-family:inherit;font-weight:600;font-size:14px;position:relative}
-nav button.on{background:var(--acc);color:var(--bg)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-/* Doozy Visual Polish */
-:root{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#385be8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="oled"]){--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}}
-:root[data-theme="light"]{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#385be8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
-:root[data-theme="dark"]{--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
-:root[data-theme="oled"]{--bg:#000;--card:#080808;--ink:#f5f7fc;--mut:#9ca9bc;--line:#242424;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
-html{min-height:100%;background:var(--bg)}
-body{max-width:720px;padding:24px 20px calc(130px + env(safe-area-inset-bottom,0px));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 46%),var(--bg);}
-#v{min-height:75vh}
-.brand-bar{display:flex;align-items:center;gap:9px;margin:2px 0 20px}
-.brand-mark{width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 3px 10px #00000018;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:2px}
-.brand-name{font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
-.brand-tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-left:auto}
-h1{font-size:clamp(29px,6vw,38px);line-height:1.08;letter-spacing:-.055em;margin:0 0 7px;font-weight:850}
-h2{font-size:18px;letter-spacing:-.025em;margin:27px 0 5px}
-h3{font-size:17px;letter-spacing:-.025em;font-weight:750}
-small,.m{font-size:13px;line-height:1.5;color:var(--mut)}
-.card{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 96%,white 4%),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 8px 28px #00000012}
-.slot{border-left:4px solid var(--c);padding-left:16px}
-.tm{text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:800;margin-bottom:7px}
-.nav{margin:23px 0 14px;gap:12px}
-.ic{width:46px;height:46px;border-radius:16px;background:var(--card);border-color:var(--line);font-size:25px;transition:transform .15s,background .15s}
-.ic:active,button:active{transform:scale(.97)}
-.nav .dt b{letter-spacing:-.03em}
-input[type=date],input[type=text],input[type=tel],select,textarea,.set input[type=number]{background:color-mix(in srgb,var(--bg) 80%,var(--card));border:1px solid var(--line);border-radius:13px;color:var(--ink);min-height:42px}
-.agenda-box{margin-top:10px;position:relative}
-.agenda-input{width:100%;margin-top:0;padding:10px 12px;font-size:14px;font-weight:500;border-radius:12px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,var(--card));color:var(--ink);transition:border-color .15s,box-shadow .15s}
-.agenda-input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
-.agenda-input::placeholder{color:var(--mut);font-weight:400}
-.prep-pill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 18px}
-.tile{padding:13px 15px;border-radius:17px;background:var(--card);border:1px solid var(--line)}
-.tile small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750}
-.tile b{font-size:23px;letter-spacing:-.04em;margin-top:3px}
-.acts{gap:7px;margin-top:12px}
-.acts button,.seg button,.grid button,.btn{min-height:43px;border-radius:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--card));font-size:13px;font-weight:750;transition:background .15s,border-color .15s,transform .15s}
-.acts .p.on{background:var(--ok);border-color:var(--ok);color:#04180f}
-.acts .a.on{background:var(--bad);border-color:var(--bad);color:#230609}
-.acts .c.on{background:var(--mut);border-color:var(--mut);color:#111}
-.tools{gap:8px;margin:14px 0}
-.tools .btn{flex:1 1 calc(50% - 4px);padding:11px 10px}
-.btn.main,.main{background:var(--acc);border-color:var(--acc);color:#071022;font-weight:850;min-height:49px;border-radius:15px;box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 20%,transparent)}
-.btn:disabled{opacity:.4}
-.seg{padding:4px;border:1px solid var(--line);background:var(--bg);border-radius:15px}
-.seg button{border:0;background:transparent}
-.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:#071022}
-.grid{gap:7px}
-.grid button{border-radius:12px}
-.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,var(--bg));margin:13px 0 10px}
-.bar i{border-radius:99px}
-.pc{font-size:27px;letter-spacing:-.05em}
-.chip{padding:4px 9px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:8px}
-.ring{gap:20px;padding:20px}
-.ring svg{width:128px;height:128px}
-.set{padding:14px 0}
-label{font-size:13px;letter-spacing:.01em}
-.err{font-size:13px}
-nav{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,520px);padding:7px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);gap:4px}
-nav button{max-width:none;min-height:45px;border-radius:14px;font-size:12px}
-nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:3px}
+/* Multi-task list inside each slot */
+.task-list{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.task-row{
+  display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:12px;
+  background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--line);
+  transition:border-color .15s,background .15s;
+}
+.task-row.st-done{
+  border-color:color-mix(in srgb,var(--ok) 45%,var(--line));
+  background:color-mix(in srgb,var(--ok) 8%,var(--card));
+}
+.task-row.st-miss{
+  border-color:color-mix(in srgb,var(--bad) 45%,var(--line));
+  background:color-mix(in srgb,var(--bad) 8%,var(--card));
+}
+.task-txt{
+  flex:1;min-width:0;border:0!important;background:transparent!important;
+  padding:4px!important;margin:0!important;min-height:32px!important;
+  font-size:14px;font-weight:600;color:var(--ink);border-radius:7px!important;
+}
+.task-txt:focus{background:var(--card)!important;padding:4px 8px!important}
+.task-row.st-done .task-txt{text-decoration:line-through;opacity:0.72}
+.t-mini-acts{display:flex;align-items:center;gap:4px;flex:none}
+.t-btn{
+  width:32px;height:32px;min-height:32px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--mut);font-size:13px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.t-btn.done.on{background:var(--ok);border-color:var(--ok);color:#04180f}
+.t-btn.miss.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.t-btn.del:hover{border-color:var(--bad);color:var(--bad)}
+
+.task-add-bar{display:flex;gap:7px;margin-top:9px;align-items:center}
+.task-add-bar input{
+  flex:1;margin:0!important;padding:9px 12px!important;min-height:38px!important;font-size:13px!important;
+}
+.btn-add-task{
+  flex:none;padding:0 13px;min-height:38px;border-radius:11px;
+  border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));
+  background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);
+  font-weight:800;font-size:12px;white-space:nowrap;
+}
+
+/* Custom subject adder */
+.custom-sub-banner{margin:14px 0 8px}
+.btn-custom-sub{
+  width:100%;min-height:46px;border-radius:15px;
+  border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--line));
+  background:color-mix(in srgb,var(--acc) 7%,var(--card));
+  color:var(--acc);font-weight:800;font-size:14px;
+}
+.custom-sub-card{
+  border:1.5px solid var(--acc);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 7%,var(--card)),var(--card));
+}
+.slot-hdr-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.badge-custom{
+  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;padding:2px 8px;border-radius:99px;
+  background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);
+}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tools .btn{flex:1 1 calc(50% - 4px)}
+.btn.main,.main{
+  width:100%;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border-color:transparent;color:#fff;font-weight:800;min-height:48px;
+  border-radius:14px;font-size:15px;margin-top:12px;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 22%,transparent);
+}
+.btn:disabled,.main:disabled{opacity:.4}
+.seg{display:flex;gap:5px;padding:4px;border:1px solid var(--line);background:var(--bg);border-radius:14px}
+.seg button{flex:1;border:0;background:transparent}
+.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc{font-size:25px;font-weight:800;letter-spacing:-0.04em}
+.bar{height:8px;background:color-mix(in srgb,var(--line) 75%,var(--bg));border-radius:99px;position:relative;overflow:hidden;margin:11px 0 8px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.chip{display:inline-block;padding:3px 9px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border:1px solid currentColor}
+.safe{color:var(--ok)}.edge{color:var(--warn)}.low{color:var(--bad)}.new{color:var(--mut)}
+.msg{font-size:13px}
+.ring{display:flex;align-items:center;gap:18px;padding:18px;margin:14px 0 6px}
+.ring svg{flex:none;width:124px;height:124px}
+
+label{display:block;font-weight:700;font-size:13px;margin-top:12px}
+input[type=text],input[type=tel],input[type=password],select,input[type=date],.set input[type=number]{
+  width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,var(--card));
+  color:var(--ink);font-family:inherit;font-size:15px;min-height:42px;
+}
+input[type=date]{width:auto}
+.set input[type=number]{width:84px;margin-top:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px;font-weight:600}
+
+/* Scan Photo Bar & Modal */
+.scan-btn-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:10px 0 12px;padding:12px 15px;border-radius:16px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--acc2) 10%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));
+}
+.btn-scan{
+  flex:none;padding:9px 14px;min-height:38px;border-radius:11px;border:0;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff;font-weight:800;font-size:13px;white-space:nowrap;
+}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(8,14,27,0.68);backdrop-filter:blur(6px);
+  z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));
+}
+@media(min-width:600px){.modal-backdrop{align-items:center}}
+.modal-box{
+  width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:20px;box-shadow:0 20px 50px #00000045;
+}
+.two-col{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.two-col{grid-template-columns:1fr 1fr}}
+.scan-item{
+  padding:11px;border-radius:13px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 70%,var(--card));margin-top:8px;
+}
+
+/* Toast */
+.toast{
+  position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px;
+  font-size:13px;font-weight:700;box-shadow:0 10px 25px #00000035;z-index:95;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1}
+
+/* Bottom Navigation */
+nav{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);width:min(96%,540px);padding:6px;
+  display:flex;justify-content:center;gap:4px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 12px 38px #00000028;backdrop-filter:blur(16px);z-index:50;
+}
+nav[hidden]{display:none}
+nav button{
+  flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;
+  color:var(--mut);font-family:inherit;font-weight:700;font-size:12px;
+  position:relative;padding:6px 4px;
+}
+nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:2px}
 nav button[data-v="today"]:before{content:"◷"}
 nav button[data-v="over"]:before{content:"▥"}
 nav button[data-v="backlog"]:before{content:"📌"}
 nav button[data-v="set"]:before{content:"⚙"}
-nav button.on{background:var(--acc);color:#071022}
-.nav-badge{position:absolute;top:5px;right:12px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;line-height:1.4}
-nav button.on .nav-badge{background:#071022;color:var(--acc)}
-.app-footer{text-align:center;margin-top:32px;padding:12px 0 8px;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.nav-badge{
+  position:absolute;top:4px;right:10px;background:var(--bad);color:#fff;
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;line-height:1.3;
+}
+.app-footer{text-align:center;margin-top:32px;padding:10px 0 6px;font-size:12px;font-weight:600;color:var(--mut)}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-/* Custom non-blocking modal dialog */
-.modal-backdrop{position:fixed;inset:0;background:#00000075;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
-.modal-backdrop[hidden]{display:none}
-.modal-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px #00000040}
-.modal-card h3{margin:0 0 8px;font-size:18px}
-.modal-card p{margin:0 0 18px;font-size:14px;color:var(--mut);white-space:pre-line;line-height:1.5}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end}
-.modal-actions .btn{flex:1}
-/* Toast notification */
-.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 10px 25px #00000030;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-@media(min-width:600px){body{padding-top:34px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px 22px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<header class="brand-bar" aria-label="Doozy">
- <span class="brand-mark">
-  <svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true">
-   <defs>
-    <linearGradient id="doozy-grad" x1="15%" y1="85%" x2="85%" y2="15%">
-     <stop offset="0%" stop-color="#1d8cf8"/>
-     <stop offset="52%" stop-color="#14b8a6"/>
-     <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
-   </defs>
-   <path d="M52 16 H32 C20 16 14 22 14 34 V46" fill="none" stroke="url(#doozy-grad)" stroke-width="7" stroke-linecap="round"/>
-   <path d="M14 58 V70 C14 82 20 88 32 88 H68 C80 88 86 82 86 70 V48" fill="none" stroke="url(#doozy-grad)" stroke-width="7" stroke-linecap="round"/>
-   <path d="M14 46 C22 57 32 57 40 47 C46 40 53 40 59 47 L65 53 L89 26" fill="none" stroke="url(#doozy-grad)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M25 63 L29 67 L36 60" fill="none" stroke="url(#doozy-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-   <line x1="43" y1="64" x2="73" y2="64" stroke="url(#doozy-grad)" stroke-width="4.8" stroke-linecap="round"/>
-   <path d="M25 75 L29 79 L36 72" fill="none" stroke="url(#doozy-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-   <line x1="43" y1="76" x2="73" y2="76" stroke="url(#doozy-grad)" stroke-width="4.8" stroke-linecap="round"/>
-   <line x1="43" y1="53" x2="53" y2="53" stroke="url(#doozy-grad)" stroke-width="4.5" stroke-linecap="round"/>
-   <path d="M67 11 Q67 21 77 21 Q67 21 67 31 Q67 21 57 21 Q67 21 67 11 Z" fill="url(#doozy-grad)"/>
-   <path d="M79 9 Q79 13 83 13 Q79 13 79 17 Q79 13 75 13 Q79 13 79 9 Z" fill="url(#doozy-grad)"/>
-  </svg>
- </span>
- <span class="brand-name">Doozy</span>
- <span class="brand-tag">Class Prep • 1-Day Ahead</span>
-</header>
 <main id="v"></main>
+<div id="modal-root"></div>
 <footer class="app-footer">Made with 💖 for students of ASIMSR by BR07</footer>
 <nav hidden>
- <button data-v="today" onclick="sv('today')">Today</button>
- <button data-v="over" onclick="sv('over')">Overview</button>
- <button data-v="backlog" onclick="sv('backlog')">Backlog<span id="nav-bl-cnt" class="nav-badge" hidden>0</span></button>
- <button data-v="set" onclick="sv('set')">Settings</button>
+  <button data-v="today" data-act="nav" data-tab="today">Today</button>
+  <button data-v="over" data-act="nav" data-tab="over">Overview</button>
+  <button data-v="backlog" data-act="nav" data-tab="backlog">Backlog<span id="nav-bl-badge" class="nav-badge" hidden>0</span></button>
+  <button data-v="set" data-act="nav" data-tab="set">Settings</button>
 </nav>
 
-<!-- Custom Non-blocking Confirmation Modal (Replaces native confirm/alert) -->
-<div id="modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
- <div class="modal-card">
-  <h3 id="modal-title">Confirm Action</h3>
-  <p id="modal-body"></p>
-  <div class="modal-actions">
-   <button id="modal-cancel" class="btn" type="button">Cancel</button>
-   <button id="modal-ok" class="btn main" style="margin-top:0;min-height:43px" type="button">Confirm</button>
-  </div>
- </div>
-</div>
-
 <script>
-// Core academic schedule dates
-const CLASS_START=new Date(2026,8,28);
-const PREP_START=new Date(2026,8,27); // 1 day before first class (28 Sep 2026)
-const LEC_END=new Date(2027,7,31);
-const CLINICAL_THEORY_END=new Date(2027,0,31);
-const CLASS_END=new Date(2027,7,31);
-const PREP_END=new Date(2027,7,30); // Prepares for 31 Aug 2027
+(function(){
+  'use strict';
 
-const ROUND1_END=new Date(2027,4,28); // 28 May 2027
-const INT_I_START=new Date(2027,2,1);   // 1 March 2027
-const INT_II_START=new Date(2027,5,28); // 28 June 2027
+  /* --- CONSTANTS & TIMETABLE DATA --- */
+  const START = new Date(2026, 8, 28);
+  const LEC_END = new Date(2027, 7, 31);
+  const CLINICAL_THEORY_END = new Date(2027, 0, 31);
+  const END = new Date(2027, 7, 31);
+  const ROUND1_END = new Date(2027, 4, 28);
+  const INT_I_START = new Date(2027, 2, 1);
+  const INT_II_START = new Date(2027, 5, 28);
 
-const SC={
- Pharmacology:'#7c5cd6',
- Microbiology:'#0f9d8a',
- Pathology:'#d9467a',
- Medicine:'#2f6fe0',
- 'Community Medicine':'#e08a1e',
- 'Forensic Medicine':'#6b7a90',
- ENT:'#c2562f',
- Ophthalmology:'#1a9ad6',
- 'Obs & Gynae':'#c23a9a',
- Paediatrics:'#4aa53a',
- Surgery:'#b8302f',
- 'Field Visit':'#0f8a5f'
-};
-
-const DEPT=['Medicine','Surgery','Obs & Gynae','Paediatrics','Community Medicine','Ophthalmology','ENT'];
-const ROT1=[
- {ranges:[[new Date(2026,8,28),new Date(2026,9,27)]],label:'28 Sep – 27 Oct 2026'},
- {ranges:[[new Date(2026,9,28),new Date(2026,10,5)],[new Date(2026,10,12),new Date(2026,11,1)]],label:'28 Oct – 5 Nov 2026; 12 Nov – 1 Dec 2026'},
- {ranges:[[new Date(2026,11,2),new Date(2026,11,24)],[new Date(2027,0,4),new Date(2027,0,11)]],label:'2 Dec – 24 Dec 2026; 4 Jan – 11 Jan 2027'},
- {ranges:[[new Date(2027,0,12),new Date(2027,1,9)]],label:'12 Jan – 9 Feb 2027'},
- {ranges:[[new Date(2027,1,10),new Date(2027,1,28)],[new Date(2027,2,18),new Date(2027,2,29)]],label:'10 Feb – 28 Feb 2027; 18 Mar – 29 Mar 2027'},
- {ranges:[[new Date(2027,2,30),new Date(2027,3,28)]],label:'30 Mar – 28 Apr 2027'},
- {ranges:[[new Date(2027,3,29),new Date(2027,4,28)]],label:'29 Apr – 28 May 2027'}
-];
-const BATCHES='ABCDEFGHIJKLMN'.split('');
-
-// Default user profile structure
-const def=()=>({
- name:'',cb:'',pg:'A',done:false,tT:75,tP:80,theme:'auto',
- rec:{},    // { 'YYYY-MM-DD': { s1: 'D'|'U'|'C', ... } }  D = Done, U = Didn't finish, C = Day Off/Skip
- topics:{}, // { 'YYYY-MM-DD': { s1: 'Pharmacokinetics notes...', ... } }
- examModeEnabled:false,prepDaysI:3,prepDaysII:3,
- round2Enabled:false,round2DaysPerRotation:14,
- backlogMonth:'ALL',
- backlogSub:'ALL'
-});
-
-const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const DATA_SCHEMA_VERSION=2;
-const profileKey=p=>'mbbs-todo-u-'+p, safetyKey=p=>'mbbs-todo-safe-'+p;
-
-function makeSafetyCopy(p){
- if(!p)return false;
- try{
-  const raw=localStorage.getItem(profileKey(p));
-  if(!raw)return false;
-  localStorage.setItem(safetyKey(p),JSON.stringify({app:'study-sarthi-safety',schemaVersion:DATA_SCHEMA_VERSION,savedAt:new Date().toISOString(),raw}));
-  return true;
- }catch(e){return false}
-}
-
-let U=null,P='',view='today',armed=false;
-const save=()=>{if(U&&P){makeSafetyCopy(P);LS(profileKey(P),U)}};
-{const p=LS('mbbs-todo-cur');if(p){const u=LS(profileKey(p));if(u){U=Object.assign(def(),u);P=p}}}
-
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const parseIso=str=>{const p=str.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
-const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const clamp=d=>d<PREP_START?new Date(PREP_START):d>PREP_END?new Date(PREP_END):d;
-const t0=new Date(),TOD=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
-let cur=clamp(TOD);
-const $=s=>document.querySelector(s);
-const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'});
-
-// Toast & Custom Modal helpers (never uses alert/confirm)
-let toastTimer=null;
-function showToast(msg){
- const el=$('#toast');
- if(!el)return;
- el.textContent=msg;
- el.classList.add('show');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
-}
-
-function askConfirm(title,body,okLabel='Confirm'){
- return new Promise(resolve=>{
-  const modal=$('#modal');
-  $('#modal-title').textContent=title;
-  $('#modal-body').textContent=body;
-  const okBtn=$('#modal-ok');
-  const cancelBtn=$('#modal-cancel');
-  okBtn.textContent=okLabel;
-  modal.hidden=false;
-  const cleanup=(res)=>{
-   modal.hidden=true;
-   okBtn.onclick=null;
-   cancelBtn.onclick=null;
-   resolve(res);
+  const SC = {
+    Pharmacology: '#7c5cd6',
+    Microbiology: '#0f9d8a',
+    Pathology: '#d9467a',
+    Medicine: '#2f6fe0',
+    'Community Medicine': '#e08a1e',
+    'Forensic Medicine': '#6b7a90',
+    ENT: '#c2562f',
+    Ophthalmology: '#1a9ad6',
+    'Obs & Gynae': '#c23a9a',
+    Paediatrics: '#4aa53a',
+    Surgery: '#b8302f',
+    'Field Visit': '#16b998',
+    'Revision / PYQs': '#1982e8'
   };
-  okBtn.onclick=()=>cleanup(true);
-  cancelBtn.onclick=()=>cleanup(false);
- });
-}
 
-const bi=()=>BATCHES.indexOf(U.cb)%7;
+  const DEPT = ['Medicine', 'Surgery', 'Obs & Gynae', 'Paediatrics', 'Community Medicine', 'Ophthalmology', 'ENT'];
+  const ROT1 = [
+    { ranges: [[new Date(2026, 8, 28), new Date(2026, 9, 27)]], label: '28 Sep – 27 Oct 2026' },
+    { ranges: [[new Date(2026, 9, 28), new Date(2026, 10, 5)], [new Date(2026, 10, 12), new Date(2026, 11, 1)]], label: '28 Oct – 5 Nov 2026; 12 Nov – 1 Dec 2026' },
+    { ranges: [[new Date(2026, 11, 2), new Date(2026, 11, 24)], [new Date(2027, 0, 4), new Date(2027, 0, 11)]], label: '2 Dec – 24 Dec 2026; 4 Jan – 11 Jan 2027' },
+    { ranges: [[new Date(2027, 0, 12), new Date(2027, 1, 9)]], label: '12 Jan – 9 Feb 2027' },
+    { ranges: [[new Date(2027, 1, 10), new Date(2027, 1, 28)], [new Date(2027, 2, 18), new Date(2027, 2, 29)]], label: '10 Feb – 28 Feb 2027; 18 Mar – 29 Mar 2027' },
+    { ranges: [[new Date(2027, 2, 30), new Date(2027, 3, 28)]], label: '30 Mar – 28 Apr 2027' },
+    { ranges: [[new Date(2027, 3, 29), new Date(2027, 4, 28)]], label: '29 Apr – 28 May 2027' }
+  ];
+  const BATCHES = 'ABCDEFGHIJKLMN'.split('');
 
-function getRound2Ranges(){
- if(!U||!U.round2Enabled)return[];
- const days=Math.max(1,parseInt(U.round2DaysPerRotation)||14);
- const ranges=[];
- let curr=new Date(2027,4,29); // 29 May 2027
- for(let i=0;i<7;i++){
-  const start=new Date(curr);
-  const end=new Date(curr);
-  end.setDate(end.getDate()+(days-1));
-  if(end>CLASS_END)end.setTime(CLASS_END.getTime());
-  ranges.push({
-   index:i,
-   ranges:[[start,end]],
-   label:`R2: ${fd(start)} – ${fd(end)}`
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDwodSSW9-n4lg8LqCepiclq6qPLxBSOPI",
+    authDomain: "doozy-f4e35.firebaseapp.com",
+    projectId: "doozy-f4e35",
+    storageBucket: "doozy-f4e35.firebasestorage.app",
+    messagingSenderId: "17811722988",
+    appId: "1:17811722988:web:83cd26336e54306be70bc9"
+  };
+
+  /* --- HELPERS --- */
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
+  const fd = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' });
+  const fp = v => v == null ? '-' : v.toFixed(1) + '%';
+
+  const PREP_MIN = addDays(START, -1);
+  const PREP_MAX = addDays(END, -1);
+  const clampPrep = d => d < PREP_MIN ? new Date(PREP_MIN) : d > PREP_MAX ? new Date(PREP_MAX) : d;
+
+  const t0 = new Date();
+  const TOD = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+  let cur = clampPrep(TOD);
+
+  const LS = (k, v) => {
+    try {
+      if (v === undefined) {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : null;
+      }
+      if (v === null) {
+        localStorage.removeItem(k);
+        return null;
+      }
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const DATA_SCHEMA_VERSION = 3;
+  const profileKey = p => 'doozy-u-' + p;
+  const legacyKey = p => 'mbbs-u-' + p;
+  const safetyKey = p => 'doozy-safe-' + p;
+
+  const def = () => ({
+    name: '',
+    cb: '',
+    pg: 'A',
+    done: false,
+    tT: 75,
+    tP: 80,
+    theme: 'auto',
+    rec: {},         // { [classDateIso]: { [slotId]: 'P'|'A'|'C' } }
+    topics: {},      // { [classDateIso]: { [slotId]: string } }
+    slotTasks: {},   // { [classDateIso]: { [slotId]: [ { id, text, status: ''|'P'|'A', updatedAt } ] } }
+    customSlots: {}, // { [classDateIso]: [ { id, sub, t, ty, n, updatedAt } ] }
+    examModeEnabled: false,
+    prepDaysI: 3,
+    prepDaysII: 3,
+    round2Enabled: false,
+    round2DaysPerRotation: 14,
+    backlogMonth: 'ALL',
+    backlogSub: 'ALL',
+    openaiKey: '',
+    updatedAt: 0
   });
-  curr=new Date(end);
-  curr.setDate(curr.getDate()+1);
-  if(curr>CLASS_END)break;
- }
- return ranges;
-}
 
-function perOf(classDate){
- const r1=ROT1.findIndex(r=>r.ranges.some(p=>classDate>=p[0]&&classDate<=p[1]));
- if(r1>=0)return r1;
- if(U&&U.round2Enabled&&classDate>ROUND1_END){
-  const r2Ranges=getRound2Ranges();
-  const r2Idx=r2Ranges.findIndex(r=>r.ranges.some(p=>classDate>=p[0]&&classDate<=p[1]));
-  if(r2Idx>=0)return r2Idx;
- }
- return -1;
-}
-
-const deptFor=p=>DEPT[(bi()+p)%7];
-const rotIdx=dep=>(DEPT.indexOf(dep)-bi()+7)%7;
-
-function isExamPrepDay(classDate){
- if(!U||!U.examModeEnabled)return false;
- const checkPrep=(startDate,days)=>{
-  if(!days||days<=0)return false;
-  const end=new Date(startDate);
-  end.setDate(end.getDate()-1);
-  const start=new Date(end);
-  start.setDate(start.getDate()-(days-1));
-  return classDate>=start&&classDate<=end;
- };
- return checkPrep(INT_I_START,U.prepDaysI)||checkPrep(INT_II_START,U.prepDaysII);
-}
-
-function theme(){
- const t=U?U.theme:'auto';
- if(t==='auto'){
-  document.documentElement.removeAttribute('data-theme');
- }else{
-  document.documentElement.dataset.theme=t;
- }
- const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.content=t==='oled'?'#000000':t==='dark'?'#0d1424':t==='light'?'#eaf0f6':'#2f4bd8';
-}
-
-/**
- * Computes the class slots for a given actual class date.
- * Note: When preparing on date `prepDate`, we pass `addDays(prepDate, 1)` into `slotsForClassDate`
- * so the user prepares 1 day in advance for tomorrow's schedule.
- */
-function slotsForClassDate(classDate){
- if(classDate<CLASS_START||classDate>CLASS_END)return[];
- const w=classDate.getDay();
- if(!w)return[]; // Sunday has no regular classes
- const lec=classDate<=LEC_END,r=[];
- const isPostJan=classDate>CLINICAL_THEORY_END;
- if(lec){
-  const odd=Math.ceil(classDate.getDate()/7)%2===1;
-  let morningSub = ['','Pharmacology','Microbiology','Pathology','Medicine',odd?'Ophthalmology':'ENT',odd?'Obs & Gynae':'Paediatrics'][w];
-  if(isPostJan){
-   morningSub = ['','Pharmacology','Microbiology','Pathology','Pharmacology','Pathology',odd?'Ophthalmology':'ENT'][w];
-   if(w===6)morningSub='Microbiology';
-  }
-  r.push({id:'s1',t:'9 to 10 AM',sub:morningSub,ty:'T',n:isPostJan?(w===6?'Lecture':'Core theory lecture'):(w>=5?'Lecture, alternates by week of the month':'Lecture')});
- }
- if(w>=1&&w<=5){
-  const p=perOf(classDate);
-  const isR2=classDate>ROUND1_END;
-  r.push(p<0?{t:'10 AM to 1 PM',info:'No clinical posting is scheduled on this date.'}:{id:'s2',t:'10 AM to 1 PM',sub:deptFor(p),ty:'C',n:`Clinical posting (${isR2?'Round 2':'Round 1'}), rotation ${p+1} of 7`});
- }
- else if(lec){
-  [['Pathology','10 to 11 AM'],['Microbiology','11 AM to 12 PM'],['Pharmacology','12 to 1 PM']].forEach((a,i)=>r.push({id:'f'+i,t:a[1],sub:a[0],ty:'P',n:'FAP, remaining students',grp:'fap'}));
-  r.push({id:'fv',t:'10 AM to 1 PM',sub:'Field Visit',ty:'P',n:'Field visit, remaining students',grp:'fap'});
- }
- if(lec){
-  const PR=[0,['Pharmacology','Microbiology'],['Microbiology','Pathology'],['Pathology','Pharmacology'],['Pharmacology','Microbiology'],['Pathology','Pharmacology'],['Microbiology','Pathology']][w];
-  let aftLecSub = ['','Microbiology','Pathology','Pharmacology','Community Medicine','Forensic Medicine','Surgery'][w];
-  if(isPostJan&&w===6)aftLecSub='Pathology';
-  r.push({id:'s3',t:'2 to 4 PM',sub:PR[U.pg==='A'?0:1],ty:'P',n:'Practical, SGT, DOAP (group '+U.pg+')'},{id:'s4',t:'4 to 5 PM',sub:aftLecSub,ty:'T',n:'Lecture'});
- }
- return r;
-}
-
-// Helper: returns the schedule to prepare on `prepDate` (which is `prepDate + 1 day`)
-const prepSlotsFor=(prepDate)=>slotsForClassDate(addDays(prepDate,1));
-
-/**
- * Calculates preparation completion statistics across the academic schedule.
- * 'D' = Done, 'U' = Didn't finish, 'C' = Off / No Prep
- */
-function stats(){
- const m={};
- for(let d=new Date(PREP_START);d<=PREP_END;d.setDate(d.getDate()+1)){
-  const k=iso(d);
-  const rc=U.rec[k]||{};
-  const classDate=addDays(d,1);
-
-  for(const s of slotsForClassDate(classDate)){
-   if(!s.id)continue;
-   const key=s.sub+'|'+s.ty,o=m[key]||(m[key]={sub:s.sub,ty:s.ty,tot:0,d:0,u:0});
-   let v=rc[s.id];
-   if(v==='C')continue;
-   o.tot++;
-   if(v==='D')o.d++;
-   else if(v==='U')o.u++;
-  }
- }
- return Object.values(m).map(calc);
-}
-
-function calc(o){
- const t=(o.ty==='T'?U.tT:U.tP)/100;
- const tracked=o.d+o.u;
- const pct=tracked?o.d/tracked*100:null;
- const left=o.tot-tracked;
- return{
-  ...o,
-  tracked,
-  pct,
-  t:t*100,
-  left,
-  st:tracked===0?'new':pct>=t*100+5?'safe':pct>=t*100?'edge':'low'
- };
-}
-
-function agg(L){
- const r={T:[0,0],P:[0,0],C:[0,0]};
- L.forEach(o=>{r[o.ty][0]+=o.d;r[o.ty][1]+=o.d+o.u});
- const f=(a,b)=>b?a/b*100:null;
- return{
-  T:f(...r.T),
-  P:f(...r.P),
-  C:f(...r.C),
-  all:f(r.T[0]+r.P[0]+r.C[0],r.T[1]+r.P[1]+r.C[1])
- };
-}
-
-/**
- * Scans all dates for slots marked 'U' ("Didn't finish") to build the Backlog list.
- */
-function getBacklogItems(){
- const items=[];
- const dates=Object.keys(U.rec).sort();
- for(const dateIso of dates){
-  const rc=U.rec[dateIso];
-  if(!rc)continue;
-  const prepDate=parseIso(dateIso);
-  if(prepDate<PREP_START||prepDate>PREP_END)continue;
-  const classDate=addDays(prepDate,1);
-  const sl=slotsForClassDate(classDate);
-  const dayTopics=(U.topics&&U.topics[dateIso])||{};
-
-  for(const s of sl){
-   if(!s.id)continue;
-   if(rc[s.id]==='U'){
-    const monthKey=dateIso.slice(0,7); // 'YYYY-MM'
-    items.push({
-     dateIso,
-     monthKey,
-     prepDate,
-     classDate,
-     slotId:s.id,
-     time:s.t,
-     sub:s.sub,
-     ty:s.ty,
-     note:s.n,
-     topic:dayTopics[s.id]||''
-    });
-   }
-  }
- }
- return items;
-}
-
-const fp=v=>v==null?'-':v.toFixed(1)+'%';
-const LBL={safe:'On track',edge:'Keep pushing',low:'Needs catch-up',new:'Not started'};
-
-function login(){
- return`<h1>Welcome to Doozy</h1><small>Your daily productivity partner — keep your class prep to-dos and backlog saved on this device.</small><div class="card"><label for="ln">Your name</label><input id="ln" type="text" autocomplete="name" maxlength="40"><label for="lp">Phone number</label><input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="le" role="alert"></div><button class="btn main" onclick="doLogin()">Continue</button></div><p class="m">No OTP required. Your schedule, agendas, and backlog are stored locally on your device.</p>`;
-}
-
-function doLogin(){
- const n=$('#ln').value.trim(),p=$('#lp').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
- if(!n){$('#le').textContent='Enter your name.';return}
- if(p.length!==10){$('#le').textContent='Enter a 10-digit phone number.';return}
- U=Object.assign(def(),LS(profileKey(p))||{});
- U.name=n;P=p;LS('mbbs-todo-cur',p);save();
- theme();render();
-}
-
-const grid=(k)=>`<div class="grid">${BATCHES.map(l=>`<button class="${U[k]===l?'on':''}" onclick="setS('${k}','${l}')">${l}</button>`).join('')}</div>`;
-const pgSeg=()=>`<div class="seg" style="margin-top:10px"><button class="${U.pg==='A'?'on':''}" onclick="setS('pg','A')">Group A</button><button class="${U.pg==='B'?'on':''}" onclick="setS('pg','B')">Group B</button></div>`;
-
-function setup(){
- return`<h1>Hey ${esc(U.name)}</h1><small>Pick your batch so your 1-day-advance prep schedule matches your postings.</small><div class="card"><b>Clinical posting batch</b><br><small>Your letter from the batch list, A to N</small>${grid('cb')}</div><div class="card"><b>Practical group</b><br><small>The (A) or (B) shown at 2 to 4 PM in the timetable</small>${pgSeg()}</div><button class="btn main" ${U.cb?'':'disabled'} onclick="finish()">Start planning</button>`;
-}
-
-function finish(){U.done=true;save();render()}
-
-function today(){
- const k=iso(cur);
- const rc=U.rec[k]||{};
- const tp=(U.topics&&U.topics[k])||{};
- const targetClassDate=addDays(cur,1);
- const sl=slotsForClassDate(targetClassDate);
- const g=agg(stats());
-
- const mk=sl.filter(s=>rc[s.id]==='D'||rc[s.id]==='U');
- const doneCnt=sl.filter(s=>rc[s.id]==='D').length;
- const unfinishedCnt=sl.filter(s=>rc[s.id]==='U').length;
- const isExamPeriod=isExamPrepDay(targetClassDate);
-
- const targetLabel=targetClassDate.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
-
- let h=`<h1>Hey ${esc(U.name)}</h1><small>Batch ${U.cb} • Group ${U.pg} • 1-Day Advance Prep</small>
- <div class="nav">
-  <button class="ic" aria-label="Previous prep day" onclick="go(-1)">‹</button>
-  <div class="dt">
-   <b style="font-size:20px">${cur.toLocaleDateString('en-IN',{weekday:'long'})}</b><br>
-   <small>Study Date: ${cur.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</small><br>
-   <div class="prep-pill">📅 Preparing for ${targetLabel}</div><br>
-   <input type="date" value="${k}" min="2026-09-27" max="2027-08-30" aria-label="Jump to prep date" onchange="jump(this.value)">
-  </div>
-  <button class="ic" aria-label="Next prep day" onclick="go(1)">›</button>
- </div>`;
-
- if(isExamPeriod){
-  h+=`<div class="card" style="border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))"><b style="color:var(--warn)">📝 Internal Exam Prep Window</b><br><small>Tomorrow falls within your pre-internal exam study window.</small></div>`;
- }
-
- h+=`<div class="tiles">
-  <div class="tile"><small>Overall Done</small><b>${fp(g.all)}</b></div>
-  <div class="tile"><small>Theory</small><b>${fp(g.T)}</b></div>
-  <div class="tile"><small>Practical</small><b>${fp(g.P)}</b></div>
-  <div class="tile"><small>Clinical</small><b>${fp(g.C)}</b></div>
- </div>`;
-
- if(!sl.length){
-  const isTargetSunday=targetClassDate.getDay()===0;
-  return h+`<div class="card"><h3>${isTargetSunday?'Tomorrow is Sunday — No classes!':'No classes scheduled tomorrow'}</h3><small>${isTargetSunday?'Enjoy a lighter evening or head to the Backlog tab to clear any unfinished topics from the week.':'Use the arrows to move to another prep day.'}</small></div>`;
- }
-
- const renderSlotCard=(s,isNested=false)=>{
-  if(!s.id)return`<div class="card"><div class="tm">${s.t}</div><h3>Clinical posting</h3><small>${s.info}</small></div>`;
-  const v=rc[s.id];
-  const topicVal=tp[s.id]||'';
-  const inputHtml=`
-   <div class="agenda-box">
-    <input
-     type="text"
-     class="agenda-input"
-     value="${esc(topicVal)}"
-     placeholder="Enter topic / agenda to prepare for tomorrow..."
-     aria-label="Agenda for ${esc(s.sub)}"
-     oninput="saveTopic('${k}','${s.id}',this.value)"
-    >
-   </div>`;
-  const btnsHtml=`
-   <div class="acts">
-    <button type="button" class="p ${v==='D'?'on':''}" onclick="mark('${s.id}','D')">✓ Done</button>
-    <button type="button" class="a ${v==='U'?'on':''}" onclick="mark('${s.id}','U')">✕ Didn't finish</button>
-    <button type="button" class="c ${v==='C'?'on':''}" onclick="mark('${s.id}','C')">Off / Skip</button>
-   </div>`;
-
-  if(isNested){
-   return`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-    <div class="tm">${s.t}</div>
-    <b>${esc(s.sub)}</b>
-    ${inputHtml}
-    ${btnsHtml}
-   </div>`;
-  }
-  return`<div class="card slot" style="--c:${SC[s.sub]||'#5d6b82'}">
-   <div class="tm">${s.t} • Tomorrow's Class</div>
-   <h3>${esc(s.sub)}</h3>
-   <small>${esc(s.n)}</small>
-   ${inputHtml}
-   ${btnsHtml}
-  </div>`;
- };
-
- const fapS=sl.filter(s=>s.grp==='fap'),rest=sl.filter(s=>s.grp!=='fap');
- h+=rest.map(s=>renderSlotCard(s,false)).join('');
-
- if(fapS.length){
-  h+=`<div class="card" style="border:1.5px dashed var(--acc)">
-   <h3>FAP, remaining students (Tomorrow)</h3>
-   <small>Prepare and track these only if your roll number is scheduled for FAP tomorrow.</small>
-   ${fapS.map(s=>renderSlotCard(s,true)).join('')}
-  </div>`;
- }
-
- h+=`<div class="tools">
-  <button type="button" class="btn" onclick="dayAll('D')">All Done</button>
-  <button type="button" class="btn" onclick="dayAll('U')">All Didn't finish</button>
-  <button type="button" class="btn" onclick="dayAll('C')">Day off</button>
-  <button type="button" class="btn" onclick="dayAll()">Clear day</button>
- </div>`;
-
- if(mk.length){
-  h+=`<p class="m" style="text-align:center">Prep summary: <b>${doneCnt}</b> done, <b>${unfinishedCnt}</b> sent to backlog out of ${mk.length} tracked slots.</p>`;
- }
- return h;
-}
-
-function card(o){
- let msg=o.tracked===0?`${o.tot} classes in the published schedule.`:`${o.d} prepped & done, ${o.u} didn't finish (${o.left} upcoming).`;
- return`<div class="card"><div class="row"><div><h3>${esc(o.sub)}</h3><span class="chip ${o.st}">${LBL[o.st]}</span></div><div class="pc ${o.st}">${fp(o.pct)}</div></div><div class="bar" style="--c:${SC[o.sub]||'#5d6b82'}"><i style="width:${o.pct==null?0:o.pct}%"></i><b style="left:calc(${o.t}% - 1px)"></b></div><div class="m">${o.d} completed out of ${o.tracked} tracked sessions. Goal benchmark: ${o.t}%.</div><div class="msg" style="margin-top:6px">${msg}</div></div>`;
-}
-
-function rot(){
- const tomorrow=addDays(TOD,1);
- const cp=perOf(tomorrow);
- let h=`<div class="card"><b>Your Round 1 Rotation, Batch ${U.cb}</b>`+ROT1.map((p,i)=>`<div class="set" style="padding:8px 0;${i===cp&&tomorrow<=ROUND1_END?'font-weight:800':''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i===cp&&tomorrow<=ROUND1_END?' (tomorrow)':''}</span></div>`).join('');
- 
- if(U.round2Enabled){
-  const r2Ranges=getRound2Ranges();
-  h+=`<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--acc)"><b>Your Round 2 Rotation (Starting 29 May 2027)</b><br><small>${U.round2DaysPerRotation} days per department</small></div>`+r2Ranges.map((p,i)=>`<div class="set" style="padding:8px 0;${i===cp&&tomorrow>ROUND1_END?'font-weight:800':''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i===cp&&tomorrow>ROUND1_END?' (tomorrow)':''}</span></div>`).join('');
- }
- h+='</div>';
- return h;
-}
-
-/**
- * Backlog Tab:
- * Lists all topics marked "Didn't finish" ('U'), filterable by Month dropdown and Subject,
- * allowing the student to edit the topic or mark it Done right then and there.
- */
-function backlogView(){
- const allBacklog=getBacklogItems();
-
- // Build unique list of YYYY-MM keys present in backlog + all academic months
- const monthMap=new Map();
- for(let m=0;m<12;m++){
-  const d=new Date(2026,8+m,1);
-  const mk=iso(d).slice(0,7);
-  const label=d.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-  monthMap.set(mk,{key:mk,label,count:0});
- }
- allBacklog.forEach(item=>{
-  if(monthMap.has(item.monthKey)){
-   monthMap.get(item.monthKey).count++;
-  }else{
-   const label=item.prepDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-   monthMap.set(item.monthKey,{key:item.monthKey,label,count:1});
-  }
- });
-
- const monthsList=Array.from(monthMap.values());
- const selectedMonth=U.backlogMonth||'ALL';
- const selectedSub=U.backlogSub||'ALL';
-
- // Unique subjects in backlog
- const subjectsInBacklog=Array.from(new Set(allBacklog.map(i=>i.sub))).sort();
-
- // Filter items
- const filtered=allBacklog.filter(item=>{
-  const matchMonth=selectedMonth==='ALL'||item.monthKey===selectedMonth;
-  const matchSub=selectedSub==='ALL'||item.sub===selectedSub;
-  return matchMonth&&matchSub;
- });
-
- let h=`<h1>Backlog</h1><small>Topics you marked as <b>Didn't finish</b>. Clear them right here whenever you catch up.</small>`;
-
- h+=`<div class="card" style="border:1.5px solid var(--acc)">
-  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px">
-   <div>
-    <label for="bl-month" style="margin-top:0">Filter by Month</label>
-    <select id="bl-month" onchange="setS('backlogMonth',this.value)">
-     <option value="ALL" ${selectedMonth==='ALL'?'selected':''}>All Months (${allBacklog.length})</option>
-     ${monthsList.map(m=>`<option value="${m.key}" ${selectedMonth===m.key?'selected':''}>${esc(m.label)} (${m.count})</option>`).join('')}
-    </select>
-   </div>
-   <div>
-    <label for="bl-sub" style="margin-top:0">Filter by Subject</label>
-    <select id="bl-sub" onchange="setS('backlogSub',this.value)">
-     <option value="ALL" ${selectedSub==='ALL'?'selected':''}>All Subjects</option>
-     ${subjectsInBacklog.map(sub=>`<option value="${esc(sub)}" ${selectedSub===sub?'selected':''}>${esc(sub)}</option>`).join('')}
-    </select>
-   </div>
-  </div>
-  <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-   <small class="m">Showing <b>${filtered.length}</b> unfinished topic${filtered.length===1?'':'s'}</small>
-   ${(selectedMonth!=='ALL'||selectedSub!=='ALL')?`<button type="button" class="btn" style="flex:none;padding:5px 12px;min-height:32px;font-size:12px" onclick="clearBacklogFilters()">Reset filters</button>`:''}
-  </div>
- </div>`;
-
- if(allBacklog.length===0){
-  h+=`<div class="card" style="text-align:center;padding:28px 18px">
-   <div style="font-size:34px;margin-bottom:8px">🎉</div>
-   <h3>Zero Backlog!</h3>
-   <small>You have no unfinished topics left. Any class prep marked "Didn't finish" in Today's schedule will automatically appear here.</small>
-  </div>`;
-  return h;
- }
-
- if(filtered.length===0){
-  h+=`<div class="card" style="text-align:center;padding:24px 18px">
-   <h3>No backlog in this filter</h3>
-   <small>Try switching the month dropdown to "All Months" to view your remaining ${allBacklog.length} unfinished item${allBacklog.length===1?'':'s'}.</small>
-  </div>`;
-  return h;
- }
-
- h+=filtered.map(item=>{
-  const typeLabel=item.ty==='T'?'Theory':item.ty==='P'?'Practical':'Clinical';
-  const prepDateStr=item.prepDate.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-  const classDateStr=item.classDate.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-  return`<div class="card slot" style="--c:${SC[item.sub]||'#5d6b82'}">
-   <div class="row" style="align-items:center">
-    <div>
-     <div class="tm" style="margin-bottom:2px">Prep: ${prepDateStr} • Class: ${classDateStr} (${item.time})</div>
-     <h3>${esc(item.sub)} <span class="chip" style="color:${SC[item.sub]||'var(--mut)'};margin-left:4px">${typeLabel}</span></h3>
-    </div>
-   </div>
-   <div class="agenda-box">
-    <input
-     type="text"
-     class="agenda-input"
-     value="${esc(item.topic)}"
-     placeholder="Add or update topic details..."
-     aria-label="Backlog topic for ${esc(item.sub)}"
-     oninput="saveTopic('${item.dateIso}','${item.slotId}',this.value)"
-    >
-   </div>
-   <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px">
-    <button type="button" class="btn" style="background:var(--ok);border-color:var(--ok);color:#fff" onclick="resolveBacklog('${item.dateIso}','${item.slotId}')">✓ Mark Done</button>
-    <button type="button" class="btn" onclick="openPrepDate('${item.dateIso}')">Open Day →</button>
-   </div>
-  </div>`;
- }).join('');
-
- return h;
-}
-
-function over(){
- const L=stats(),g=agg(L),R=54,C=2*Math.PI*R,mn=Math.min(U.tT,U.tP),col=g.all==null?'var(--mut)':g.all>=mn+5?'var(--ok)':g.all>=mn?'var(--warn)':'var(--bad)';
-
- let h=`<h1>Prep Overview</h1><small>Tracks your 1-day-advance preparation completion across Theory, Practicals, and Clinical Postings.</small>`;
-
- if(U.examModeEnabled){
-  h+=`<div class="card" style="border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))">
-    <b style="color:var(--acc)">🎯 Exam Mode Enabled</b><br>
-    <small>Highlighting <b>${U.prepDaysI} prep days</b> before Internal I (1 Mar 2027) and <b>${U.prepDaysII} prep days</b> before Internal II (28 Jun 2027).</small>
-  </div>`;
- }
-
- h+=`<div class="card ring"><svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Overall prep completion"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(g.all||0)/100*C} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)" font-family="inherit">${g.all==null?'-':Math.round(g.all)+'%'}</text></svg><div><div class="m">Theory Prep</div><b style="font-size:19px">${fp(g.T)}</b><div class="m" style="margin-top:6px">Practical Prep</div><b style="font-size:19px">${fp(g.P)}</b><div class="m" style="margin-top:6px">Clinical Prep</div><b style="font-size:19px">${fp(g.C)}</b></div></div>`;
-
- [['T','Theory lectures',U.tT],['P','Practicals',U.tP],['C','Clinical postings',U.tP]].forEach(([ty,name,t])=>{
-  h+=`<h2>${name}</h2><small>Completion goal: ${t}%</small>`+(ty==='C'?rot():'');
-  h+=L.filter(o=>o.ty===ty).sort((a,b)=>ty==='C'?rotIdx(a.sub)-rotIdx(b.sub):a.sub.localeCompare(b.sub)).map(card).join('');
- });
- return h;
-}
-
-function sett(){
- return`<h1>Settings</h1>
-<div class="card">
-<div class="set"><div><b>${esc(U.name)}</b><br><small>Phone ending ${P.slice(-4)}</small></div><button class="btn" style="flex:none;padding:10px 16px" onclick="logout()">Log out</button></div>
-<div class="set" style="display:block"><b>Clinical posting batch</b>${grid('cb')}</div>
-<div class="set" style="display:block"><b>Practical group</b>${pgSeg()}<small style="display:block;margin-top:8px">Determines which practical batch shows up on your 1-day-advance schedule.</small></div>
-<div class="set"><b>Theory prep goal</b><div><input type="number" min="1" max="100" value="${U.tT}" aria-label="Theory goal percent" onchange="setT('tT',this.value)"> %</div></div>
-<div class="set"><div><b>Practical & clinical prep goal</b></div><div><input type="number" min="1" max="100" value="${U.tP}" aria-label="Practical goal percent" onchange="setT('tP',this.value)"> %</div></div>
-</div>
-
-<div class="card" style="border:1.5px solid var(--acc)">
-<div class="set" style="display:block;border-bottom:0">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div>
-      <b style="font-size:15px">🔄 Round 2 Clinical Postings</b><br>
-      <small>Enable Round 2 postings starting from 29 May 2027</small>
-    </div>
-    <input type="checkbox" ${U.round2Enabled?'checked':''} onchange="setS('round2Enabled',this.checked)">
-  </div>
-  ${U.round2Enabled?`
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <small style="display:block">User-defined days per rotation</small>
-        <span class="m">Cycles in same order as Round 1</span>
-      </div>
-      <div>
-        <input type="number" min="1" max="60" value="${U.round2DaysPerRotation}" style="width:84px" onchange="setT('round2DaysPerRotation',this.value)"> days
-      </div>
-    </div>
-  `:''}
-</div>
-</div>
-
-<div class="card" style="border:1.5px solid var(--acc)">
-<div class="set" style="display:block;border-bottom:0">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div>
-      <b style="font-size:15px">📚 Exam Mode</b><br>
-      <small>Marks pre-internal revision days before Internal I & II</small>
-    </div>
-    <input type="checkbox" ${U.examModeEnabled?'checked':''} onchange="setS('examModeEnabled',this.checked)">
-  </div>
-  ${U.examModeEnabled?`
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div>
-        <small style="display:block;margin-bottom:4px">Days before Internal I<br>(Starts 1 Mar 2027)</small>
-        <input type="number" min="0" max="30" value="${U.prepDaysI}" style="width:100%" onchange="setT('prepDaysI',this.value)">
-      </div>
-      <div>
-        <small style="display:block;margin-bottom:4px">Days before Internal II<br>(Starts 28 Jun 2027)</small>
-        <input type="number" min="0" max="30" value="${U.prepDaysII}" style="width:100%" onchange="setT('prepDaysII',this.value)">
-      </div>
-    </div>
-  `:''}
-</div>
-</div>
-
-<div class="card">
-<div class="set" style="display:block;border-bottom:0"><b>Theme</b><div class="seg" style="margin-top:8px">${['auto','light','dark','oled'].map(t=>`<button class="${U.theme===t?'on':''}" onclick="setS('theme','${t}')">${t==='oled'?'OLED':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
-</div>
-
-<div class="card"><b>Backup and transfer</b><br><small>Export a JSON backup of your topics, to-dos, and backlog, or import from another device.</small><div class="tools"><button class="btn" onclick="exportData()">Export data</button><button class="btn" onclick="document.getElementById('import-file').click()">Import data</button></div><input id="import-file" type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"><div class="tools"><button class="btn" onclick="restoreSafetyCopy()">Restore previous local copy</button></div><small id="backup-msg" role="status"></small></div>
-
-<div class="card"><b>Reset all data</b><br><small>Clears every task, topic note, and backlog entry saved for this account.</small><div class="tools"><button class="btn" onclick="reset()">${armed?'Tap again to erase everything':'Reset all data'}</button></div></div>`;
-}
-
-function updateBacklogBadge(){
- const badge=$('#nav-bl-cnt');
- if(!badge)return;
- if(!U||!U.done){badge.hidden=true;return}
- const cnt=getBacklogItems().length;
- badge.textContent=cnt;
- badge.hidden=cnt===0;
-}
-
-function render(sc){
- const on=U&&U.done;
- $('nav').hidden=!on;
- $('#v').innerHTML=!U?login():!U.done?setup():view==='today'?today():view==='over'?over():view==='backlog'?backlogView():sett();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- updateBacklogBadge();
- window.scrollTo(0,sc||0);
-}
-
-const refresh=()=>render(window.scrollY);
-function sv(v){view=v;armed=false;render()}
-function go(n){const d=new Date(cur);d.setDate(d.getDate()+n);cur=clamp(d);render()}
-function jump(v){if(!v)return;cur=clamp(parseIso(v));render()}
-
-// Auto-saves the editable agenda/topic note without re-rendering (keeps typing focus smooth)
-function saveTopic(dateIso,slotId,val){
- if(!U.topics)U.topics={};
- const dayTopics=U.topics[dateIso]||(U.topics[dateIso]={});
- if(val.trim()===''){
-  delete dayTopics[slotId];
-  if(Object.keys(dayTopics).length===0)delete U.topics[dateIso];
- }else{
-  dayTopics[slotId]=val;
- }
- save();
-}
-
-function mark(id,v){
- const k=iso(cur),r=U.rec[k]||(U.rec[k]={});
- if(r[id]===v)delete r[id];
- else r[id]=v;
- save();
- if(v==='U'&&r[id]==='U')showToast('Added to Backlog');
- else if(v==='D'&&r[id]==='D')showToast('Marked Done ✓');
- refresh();
-}
-
-async function dayAll(v){
- const k=iso(cur),eligible=prepSlotsFor(cur).filter(s=>s.id);
- if(v==='U'){
-  const ok=await askConfirm('Mark All Didn\'t Finish?','Mark all '+eligible.length+' scheduled prep slots as "Didn\'t finish" for '+cur.toLocaleDateString('en-IN')+'? They will all be added to your Backlog.','Mark All');
-  if(!ok)return;
- }
- if(v==='D'){
-  const ok=await askConfirm('Mark All Done?','Mark all '+eligible.length+' scheduled prep slots as "Done" for '+cur.toLocaleDateString('en-IN')+'?','Mark All Done');
-  if(!ok)return;
- }
- if(!v)delete U.rec[k];
- else{
-  const r=U.rec[k]={};
-  eligible.forEach(s=>{r[s.id]=v});
- }
- save();
- refresh();
-}
-
-// Resolves a backlog item directly from the Backlog tab
-function resolveBacklog(dateIso,slotId){
- const r=U.rec[dateIso]||(U.rec[dateIso]={});
- r[slotId]='D';
- save();
- showToast('Backlog topic marked Done! 🎉');
- refresh();
-}
-
-function openPrepDate(dateIso){
- cur=clamp(parseIso(dateIso));
- view='today';
- render();
-}
-
-function clearBacklogFilters(){
- U.backlogMonth='ALL';
- U.backlogSub='ALL';
- save();
- refresh();
-}
-
-function setS(k,v){U[k]=v;save();theme();refresh()}
-function setT(k,v){U[k]=Math.max(0,+v||0);save();refresh()}
-function reset(){if(!armed){armed=true;refresh();return}U.rec={};U.topics={};armed=false;save();showToast('All data cleared');refresh()}
-function logout(){LS('mbbs-todo-cur',null);U=null;P='';view='today';theme();render()}
-
-function exportData(){
- if(!U)return;
- const backup={app:'doozy-study-sarthi',formatVersion:2,schemaVersion:DATA_SCHEMA_VERSION,exportedAt:new Date().toISOString(),data:U};
- const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='doozy-backup-'+iso(TOD)+'.json';
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- const m=$('#backup-msg');if(m)m.textContent='Backup file created. Check your Downloads or Files app.';
-}
-
-function importData(input){
- const file=input.files&&input.files[0];if(!file)return;
- const msg=$('#backup-msg');
- const fail=t=>{if(msg)msg.textContent=t;input.value=''};
- if(file.size>5*1024*1024){fail('File is too large. Choose a Doozy backup under 5 MB.');return}
- const reader=new FileReader();
- reader.onerror=()=>fail('Could not read that file. Please try again.');
- reader.onload=async ()=>{
-  let backup;
-  try{backup=JSON.parse(reader.result)}catch(e){fail('That file is not valid JSON.');return}
-  const d=backup&&backup.data;
-  const valid=backup&&['doozy-study-sarthi','study-sarthi'].includes(backup.app)&&[1,2].includes(backup.formatVersion)&&d&&typeof d==='object'&&!Array.isArray(d)&&d.rec&&typeof d.rec==='object'&&!Array.isArray(d.rec);
-  if(!valid){fail('This is not a recognised Doozy backup. Your current data is unchanged.');return}
-  const validMarks=Object.entries(d.rec).every(([date,marks])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&marks&&typeof marks==='object'&&!Array.isArray(marks)&&Object.entries(marks).every(([id,v])=>['s1','s2','s3','s4','f0','f1','f2','fv'].includes(id)&&['D','U','C'].includes(v)));
-  if(!validMarks){fail('The backup contains invalid task records. Your current data is unchanged.');return}
-  
-  let diffWarning = '';
-  if (d.name && U.name && d.name.trim().toLowerCase() !== U.name.trim().toLowerCase()) {
-    diffWarning += `\n\n⚠️ WARNING: This backup belongs to "${d.name}", but you are currently logged in as "${U.name}".`;
-  }
-  if (d.cb && U.cb && d.cb !== U.cb) {
-    diffWarning += `\n\n⚠️ WARNING: This backup is for batch "${d.cb}", but your current batch is "${U.cb}".`;
-  }
-
-  const confirmed=await askConfirm(
-   'Import Backup?',
-   'Import this backup into the currently signed-in profile?' + diffWarning + '\n\nA local safety copy of your current data will be saved first. Importing will replace your current tasks, agendas, and settings.',
-   'Import Data'
-  );
-  if(!confirmed){fail('Import cancelled. Your current data is unchanged.');return}
-  
-  makeSafetyCopy(P);
-  U=Object.assign(def(),d,{rec:d.rec,topics:d.topics||{}});
-  LS(profileKey(P),U);theme();input.value='';armed=false;view='set';render();
-  const m=$('#backup-msg');if(m)m.textContent='Backup imported successfully.';
- };
- reader.readAsText(file);
-}
-
-async function restoreSafetyCopy(){
- const msg=$('#backup-msg');
- let snap;
- try{snap=JSON.parse(localStorage.getItem(safetyKey(P))||'null')}catch(e){snap=null}
- if(!snap||snap.app!=='study-sarthi-safety'||typeof snap.raw!=='string'){
-  if(msg)msg.textContent='No local safety copy is available on this device yet.';
-  return;
- }
- let previous;
- try{previous=JSON.parse(snap.raw)}catch(e){
-  if(msg)msg.textContent='The saved safety copy could not be read. Current data has not been changed.';
-  return;
- }
- if(!previous||typeof previous!=='object'||Array.isArray(previous)||!previous.rec||typeof previous.rec!=='object'||Array.isArray(previous.rec)){
-  if(msg)msg.textContent='The saved safety copy failed validation. Current data has not been changed.';
-  return;
- }
- const confirmed=await askConfirm(
-  'Restore Local Safety Copy?',
-  'Restore the previous local copy saved on '+new Date(snap.savedAt).toLocaleString()+ '? This will replace the currently loaded profile.',
-  'Restore'
- );
- if(!confirmed)return;
- makeSafetyCopy(P);
- U=Object.assign(def(),previous);
- LS(profileKey(P),U);theme();armed=false;view='set';render();
- const m=$('#backup-msg');if(m)m.textContent='Previous local copy restored.';
-}
-
-// Upgrade apple-touch-icon to a 180x180 crisp PNG on load for maximum iOS Home Screen compatibility
-window.addEventListener('load',()=>{
- try{
-  const link=document.getElementById('apple-touch-icon');
-  if(!link)return;
-  const img=new Image();
-  img.onload=()=>{
-   const c=document.createElement('canvas');
-   c.width=180;c.height=180;
-   const ctx=c.getContext('2d');
-   ctx.drawImage(img,0,0,180,180);
-   link.href=c.toDataURL('image/png');
+  let U = null;
+  let P = '';
+  let view = 'today';
+  let armed = false;
+
+  const CustomSubForm = {
+    open: false,
+    preset: 'Pharmacology',
+    customName: '',
+    timeLabel: 'Self Study',
+    ty: 'T',
+    firstTask: ''
   };
-  img.src=link.href;
- }catch(e){}
-});
 
-theme();render();
+  const Scanner = {
+    open: false,
+    busy: false,
+    status: '',
+    previewUrl: '',
+    items: []
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function migrateUser(u) {
+    if (!u || typeof u !== 'object') return def();
+    const out = Object.assign(def(), u);
+    if (!out.rec || typeof out.rec !== 'object') out.rec = {};
+    if (!out.topics || typeof out.topics !== 'object') out.topics = {};
+    if (!out.slotTasks || typeof out.slotTasks !== 'object') out.slotTasks = {};
+    if (!out.customSlots || typeof out.customSlots !== 'object') out.customSlots = {};
+    // Migrate legacy single-line topics into slotTasks so everything uses the multi-task list
+    Object.keys(out.topics).forEach(dt => {
+      const tMap = out.topics[dt] || {};
+      const rMap = out.rec[dt] || {};
+      Object.keys(tMap).forEach(sid => {
+        const txt = String(tMap[sid] || '').trim();
+        if (!txt) return;
+        if (!out.slotTasks[dt]) out.slotTasks[dt] = {};
+        if (!Array.isArray(out.slotTasks[dt][sid]) || out.slotTasks[dt][sid].length === 0) {
+          const st = (rMap[sid] === 'P' || rMap[sid] === 'A') ? rMap[sid] : '';
+          out.slotTasks[dt][sid] = [{
+            id: 't_mig_' + sid,
+            text: txt,
+            status: st,
+            updatedAt: out.updatedAt || Date.now()
+          }];
+        }
+      });
+    });
+    return out;
+  }
+
+  function makeSafetyCopy(p) {
+    if (!p) return false;
+    try {
+      const raw = localStorage.getItem(profileKey(p));
+      if (!raw) return false;
+      localStorage.setItem(safetyKey(p), JSON.stringify({
+        app: 'doozy-safety',
+        schemaVersion: DATA_SCHEMA_VERSION,
+        savedAt: new Date().toISOString(),
+        raw
+      }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* --- INITIAL LOAD --- */
+  {
+    const savedPhone = LS('doozy-cur') || LS('mbbs-cur');
+    if (savedPhone) {
+      const rawU = LS(profileKey(savedPhone)) || LS(legacyKey(savedPhone));
+      if (rawU) {
+        U = migrateUser(rawU);
+        P = savedPhone;
+        LS('doozy-cur', P);
+        LS(profileKey(P), U);
+      }
+    }
+  }
+
+  /* --- SILENT BACKGROUND CLOUD SYNC (DELTA + MOST-ADVANCED STATE) --- */
+  let db = null;
+  let syncTimer = null;
+  let unsubSnap = null;
+  let lastSyncedHash = '';
+
+  const STATUS_RANK = { P: 3, A: 2, C: 2 };
+  const rankOf = v => STATUS_RANK[v] || 0;
+
+  function computeStateHash(u) {
+    if (!u) return '';
+    return JSON.stringify({
+      name: u.name, cb: u.cb, pg: u.pg, done: u.done,
+      tT: u.tT, tP: u.tP, rec: u.rec, slotTasks: u.slotTasks, customSlots: u.customSlots,
+      examModeEnabled: u.examModeEnabled, prepDaysI: u.prepDaysI, prepDaysII: u.prepDaysII,
+      round2Enabled: u.round2Enabled, round2DaysPerRotation: u.round2DaysPerRotation
+    });
+  }
+
+  function mergeMostAdvanced(localU, remoteU) {
+    if (!remoteU || typeof remoteU !== 'object') return { merged: localU, changed: false };
+    const L = migrateUser(localU);
+    const R = migrateUser(remoteU);
+    let changed = false;
+
+    const allDates = new Set([
+      ...Object.keys(L.rec), ...Object.keys(R.rec),
+      ...Object.keys(L.slotTasks), ...Object.keys(R.slotTasks),
+      ...Object.keys(L.customSlots), ...Object.keys(R.customSlots)
+    ]);
+
+    allDates.forEach(dt => {
+      // Merge rec statuses (keep highest advancement rank: Done > Didn't finish/Off > Unmarked)
+      const lRec = L.rec[dt] || {};
+      const rRec = R.rec[dt] || {};
+      const sids = new Set([...Object.keys(lRec), ...Object.keys(rRec)]);
+      sids.forEach(sid => {
+        const lv = lRec[sid];
+        const rv = rRec[sid];
+        if (!lv && rv) {
+          if (!L.rec[dt]) L.rec[dt] = {};
+          L.rec[dt][sid] = rv;
+          changed = true;
+        } else if (lv && rv && lv !== rv && rankOf(rv) > rankOf(lv)) {
+          L.rec[dt][sid] = rv;
+          changed = true;
+        }
+      });
+
+      // Merge customSlots by id
+      const lCust = Array.isArray(L.customSlots[dt]) ? L.customSlots[dt] : [];
+      const rCust = Array.isArray(R.customSlots[dt]) ? R.customSlots[dt] : [];
+      if (rCust.length) {
+        const map = new Map(lCust.map(c => [c.id, c]));
+        rCust.forEach(rc => {
+          if (rc && rc.id && !map.has(rc.id)) {
+            map.set(rc.id, rc);
+            changed = true;
+          }
+        });
+        L.customSlots[dt] = Array.from(map.values());
+      }
+
+      // Merge slotTasks per slot and task id
+      const lTasksObj = L.slotTasks[dt] || {};
+      const rTasksObj = R.slotTasks[dt] || {};
+      const tSids = new Set([...Object.keys(lTasksObj), ...Object.keys(rTasksObj)]);
+      tSids.forEach(sid => {
+        const lList = Array.isArray(lTasksObj[sid]) ? lTasksObj[sid] : [];
+        const rList = Array.isArray(rTasksObj[sid]) ? rTasksObj[sid] : [];
+        if (!rList.length) return;
+        const tMap = new Map(lList.map(t => [t.id, { ...t }]));
+        rList.forEach(rt => {
+          if (!rt || !rt.id) return;
+          const lt = tMap.get(rt.id);
+          if (!lt) {
+            tMap.set(rt.id, { ...rt });
+            changed = true;
+          } else {
+            const bestRank = Math.max(rankOf(lt.status), rankOf(rt.status));
+            const bestStatus = bestRank === 3 ? 'P' : (rankOf(rt.status) > rankOf(lt.status) ? rt.status : lt.status);
+            const rNewer = (rt.updatedAt || 0) > (lt.updatedAt || 0);
+            const bestText = rNewer && rt.text ? rt.text : (lt.text || rt.text || '');
+            if (bestStatus !== lt.status || bestText !== lt.text) {
+              tMap.set(rt.id, {
+                id: rt.id,
+                text: bestText,
+                status: bestStatus,
+                updatedAt: Math.max(lt.updatedAt || 0, rt.updatedAt || 0)
+              });
+              changed = true;
+            }
+          }
+        });
+        if (!L.slotTasks[dt]) L.slotTasks[dt] = {};
+        L.slotTasks[dt][sid] = Array.from(tMap.values());
+      });
+    });
+
+    if ((R.updatedAt || 0) > (L.updatedAt || 0)) {
+      ['cb', 'pg', 'tT', 'tP', 'examModeEnabled', 'prepDaysI', 'prepDaysII', 'round2Enabled', 'round2DaysPerRotation'].forEach(k => {
+        if (R[k] !== undefined && L[k] !== R[k]) {
+          L[k] = R[k];
+          changed = true;
+        }
+      });
+      if (R.done && !L.done) {
+        L.done = true;
+        changed = true;
+      }
+    }
+
+    return { merged: L, changed };
+  }
+
+  function pushCloudDelta() {
+    if (!db || !U || !P || !navigator.onLine) return;
+    const currentHash = computeStateHash(U);
+    if (currentHash === lastSyncedHash) return;
+    const payload = {
+      name: U.name,
+      cb: U.cb,
+      pg: U.pg,
+      done: U.done,
+      tT: U.tT,
+      tP: U.tP,
+      rec: U.rec,
+      topics: U.topics,
+      slotTasks: U.slotTasks,
+      customSlots: U.customSlots,
+      examModeEnabled: U.examModeEnabled,
+      prepDaysI: U.prepDaysI,
+      prepDaysII: U.prepDaysII,
+      round2Enabled: U.round2Enabled,
+      round2DaysPerRotation: U.round2DaysPerRotation,
+      updatedAt: U.updatedAt || Date.now()
+    };
+    db.collection('doozy_users').doc(P).set(payload, { merge: true })
+      .then(() => { lastSyncedHash = currentHash; })
+      .catch(() => {});
+  }
+
+  function startCloudListener() {
+    if (!db || !P) return;
+    if (unsubSnap) { try { unsubSnap(); } catch (e) {} }
+    try {
+      unsubSnap = db.collection('doozy_users').doc(P).onSnapshot(doc => {
+        if (!doc.exists || !U) return;
+        const remote = doc.data();
+        const { merged, changed } = mergeMostAdvanced(U, remote);
+        if (changed) {
+          U = merged;
+          LS(profileKey(P), U);
+          lastSyncedHash = computeStateHash(U);
+          refresh();
+        } else {
+          lastSyncedHash = computeStateHash(U);
+        }
+      }, () => {});
+    } catch (e) {}
+  }
+
+  function initFirebaseQuietly() {
+    if (db) return;
+    const loadScript = src => new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = res;
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+      .then(() => loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'))
+      .then(() => {
+        if (!window.firebase) return;
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        db = window.firebase.firestore();
+        if (P && U) {
+          startCloudListener();
+          pushCloudDelta();
+        }
+      })
+      .catch(() => {});
+  }
+
+  function save(skipCloud) {
+    if (!U || !P) return;
+    U.updatedAt = Date.now();
+    makeSafetyCopy(P);
+    LS(profileKey(P), U);
+    if (!skipCloud) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(pushCloudDelta, 600);
+    }
+  }
+
+  function manualSyncNow() {
+    if (!U || !P) return;
+    if (!db) {
+      initFirebaseQuietly();
+      showToast('Sync check started in background');
+      return;
+    }
+    db.collection('doozy_users').doc(P).get()
+      .then(doc => {
+        if (doc.exists) {
+          const { merged, changed } = mergeMostAdvanced(U, doc.data());
+          if (changed) {
+            U = merged;
+            LS(profileKey(P), U);
+            refresh();
+          }
+        }
+        lastSyncedHash = '';
+        pushCloudDelta();
+        showToast('Cloud sync complete');
+      })
+      .catch(() => showToast('Saved locally on this device'));
+  }
+
+  /* --- SCHEDULE & ROTATION LOGIC --- */
+  const targetClassDate = () => addDays(cur, 1);
+  const bi = () => Math.max(0, BATCHES.indexOf(U.cb)) % 7;
+
+  function getRound2Ranges() {
+    if (!U || !U.round2Enabled) return [];
+    const days = Math.max(1, parseInt(U.round2DaysPerRotation, 10) || 14);
+    const ranges = [];
+    let curr = new Date(2027, 4, 29);
+    for (let i = 0; i < 7; i++) {
+      const start = new Date(curr);
+      const end = new Date(curr);
+      end.setDate(end.getDate() + (days - 1));
+      if (end > END) end.setTime(END.getTime());
+      ranges.push({ index: i, ranges: [[start, end]], label: `R2: ${fd(start)} – ${fd(end)}` });
+      curr = new Date(end);
+      curr.setDate(curr.getDate() + 1);
+      if (curr > END) break;
+    }
+    return ranges;
+  }
+
+  function perOf(d) {
+    const r1 = ROT1.findIndex(r => r.ranges.some(p => d >= p[0] && d <= p[1]));
+    if (r1 >= 0) return r1;
+    if (U && U.round2Enabled && d > ROUND1_END) {
+      const r2Ranges = getRound2Ranges();
+      const r2Idx = r2Ranges.findIndex(r => r.ranges.some(p => d >= p[0] && d <= p[1]));
+      if (r2Idx >= 0) return r2Idx;
+    }
+    return -1;
+  }
+
+  const deptFor = p => DEPT[(bi() + p) % 7];
+  const rotIdx = dep => (DEPT.indexOf(dep) - bi() + 7) % 7;
+
+  function isExamPrepDay(d) {
+    if (!U || !U.examModeEnabled) return false;
+    const checkPrep = (startDate, days) => {
+      if (!days || days <= 0) return false;
+      const end = addDays(startDate, -1);
+      const start = addDays(end, -(days - 1));
+      return d >= start && d <= end;
+    };
+    return checkPrep(INT_I_START, U.prepDaysI) || checkPrep(INT_II_START, U.prepDaysII);
+  }
+
+  function applyTheme() {
+    const t = U ? U.theme : 'auto';
+    if (t === 'auto') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.dataset.theme = t;
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === 'oled' ? '#000000' : t === 'dark' ? '#090f1d' : '#1e88e5';
+  }
+
+  function slots(d) {
+    const w = d.getDay();
+    const r = [];
+    if (w !== 0) {
+      const lec = d <= LEC_END;
+      const isPostJan = d > CLINICAL_THEORY_END;
+      if (lec) {
+        const odd = Math.ceil(d.getDate() / 7) % 2 === 1;
+        let morningSub = ['', 'Pharmacology', 'Microbiology', 'Pathology', 'Medicine', odd ? 'Ophthalmology' : 'ENT', odd ? 'Obs & Gynae' : 'Paediatrics'][w];
+        if (isPostJan) {
+          morningSub = ['', 'Pharmacology', 'Microbiology', 'Pathology', 'Pharmacology', 'Pathology', odd ? 'Ophthalmology' : 'ENT'][w];
+          if (w === 6) morningSub = 'Microbiology';
+        }
+        r.push({
+          id: 's1',
+          t: '9 to 10 AM',
+          sub: morningSub,
+          ty: 'T',
+          n: isPostJan ? (w === 6 ? 'Lecture' : 'Core theory lecture') : (w >= 5 ? 'Lecture, alternates by week of the month' : 'Lecture')
+        });
+      }
+      if (w >= 1 && w <= 5) {
+        const p = perOf(d);
+        const isR2 = d > ROUND1_END;
+        r.push(p < 0
+          ? { t: '10 AM to 1 PM', info: 'No clinical posting is scheduled on this date.' }
+          : { id: 's2', t: '10 AM to 1 PM', sub: deptFor(p), ty: 'C', n: `Clinical posting (${isR2 ? 'Round 2' : 'Round 1'}), rotation ${p + 1} of 7` }
+        );
+      } else if (lec) {
+        [['Pathology', '10 to 11 AM'], ['Microbiology', '11 AM to 12 PM'], ['Pharmacology', '12 to 1 PM']].forEach((a, i) =>
+          r.push({ id: 'f' + i, t: a[1], sub: a[0], ty: 'P', n: 'FAP, remaining students', grp: 'fap' })
+        );
+        r.push({ id: 'fv', t: '10 AM to 1 PM', sub: 'Field Visit', ty: 'P', n: 'Field visit, remaining students', grp: 'fap' });
+      }
+      if (lec) {
+        const PR = [0, ['Pharmacology', 'Microbiology'], ['Microbiology', 'Pathology'], ['Pathology', 'Pharmacology'], ['Pharmacology', 'Microbiology'], ['Pathology', 'Pharmacology'], ['Microbiology', 'Pathology']][w];
+        let aftLecSub = ['', 'Microbiology', 'Pathology', 'Pharmacology', 'Community Medicine', 'Forensic Medicine', 'Surgery'][w];
+        if (isPostJan && w === 6) aftLecSub = 'Pathology';
+        r.push(
+          { id: 's3', t: '2 to 4 PM', sub: PR[U.pg === 'A' ? 0 : 1], ty: 'P', n: 'Practical, SGT, DOAP (group ' + U.pg + ')' },
+          { id: 's4', t: '4 to 5 PM', sub: aftLecSub, ty: 'T', n: 'Lecture' }
+        );
+      }
+    }
+    if (U && U.customSlots) {
+      const customs = U.customSlots[iso(d)];
+      if (Array.isArray(customs)) {
+        customs.forEach(cs => {
+          if (cs && cs.id && cs.sub) {
+            r.push({
+              id: cs.id,
+              t: cs.t || 'Self Study',
+              sub: cs.sub,
+              ty: cs.ty || 'T',
+              n: cs.n || 'Custom study block',
+              custom: true
+            });
+          }
+        });
+      }
+    }
+    return r;
+  }
+
+  /* --- TASK HELPERS --- */
+  function getSlotTasks(classDateIso, slotId) {
+    if (!U) return [];
+    if (!U.slotTasks) U.slotTasks = {};
+    const list = U.slotTasks[classDateIso] && U.slotTasks[classDateIso][slotId];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function syncSlotSummaryFromTasks(classDateIso, slotId) {
+    const tasks = getSlotTasks(classDateIso, slotId);
+    if (!U.topics) U.topics = {};
+    if (tasks.length === 0) {
+      if (U.topics[classDateIso]) {
+        delete U.topics[classDateIso][slotId];
+        if (!Object.keys(U.topics[classDateIso]).length) delete U.topics[classDateIso];
+      }
+      return;
+    }
+    if (!U.topics[classDateIso]) U.topics[classDateIso] = {};
+    U.topics[classDateIso][slotId] = tasks.map(t => t.text).join(' • ');
+
+    const anyMarked = tasks.some(t => t.status === 'P' || t.status === 'A');
+    if (!anyMarked) return;
+    if (!U.rec) U.rec = {};
+    if (!U.rec[classDateIso]) U.rec[classDateIso] = {};
+    if (tasks.every(t => t.status === 'P')) {
+      U.rec[classDateIso][slotId] = 'P';
+    } else if (tasks.some(t => t.status === 'A')) {
+      U.rec[classDateIso][slotId] = 'A';
+    }
+  }
+
+  /* --- STATS & BACKLOG --- */
+  function stats() {
+    const m = {};
+    for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
+      const k = iso(d);
+      const rc = (U.rec && U.rec[k]) || {};
+      const isPrep = isExamPrepDay(d);
+      for (const s of slots(d)) {
+        if (!s.id) continue;
+        const key = s.sub + '|' + s.ty;
+        const o = m[key] || (m[key] = { sub: s.sub, ty: s.ty, tot: 0, p: 0, a: 0 });
+        let v = rc[s.id];
+        if (isPrep && v !== 'C') v = 'A';
+        if (v === 'C') continue;
+        o.tot++;
+        if (v === 'P') o.p++;
+        else if (v === 'A') o.a++;
+      }
+    }
+    return Object.values(m).map(o => {
+      const t = (o.ty === 'T' ? U.tT : U.tP) / 100;
+      const h = o.p + o.a;
+      const pct = h ? (o.p / h) * 100 : null;
+      return {
+        ...o,
+        h,
+        pct,
+        t: t * 100,
+        st: h === 0 ? 'new' : pct >= t * 100 + 5 ? 'safe' : pct >= t * 100 ? 'edge' : 'low'
+      };
+    });
+  }
+
+  function agg(L) {
+    const r = { T: [0, 0], P: [0, 0], C: [0, 0] };
+    L.forEach(o => {
+      if (r[o.ty]) {
+        r[o.ty][0] += o.p;
+        r[o.ty][1] += o.p + o.a;
+      }
+    });
+    const f = (a, b) => b ? (a / b) * 100 : null;
+    return {
+      T: f(...r.T),
+      P: f(...r.P),
+      C: f(...r.C),
+      all: f(r.T[0] + r.P[0] + r.C[0], r.T[1] + r.P[1] + r.C[1])
+    };
+  }
+
+  function getBacklogItems() {
+    if (!U) return [];
+    const items = [];
+    const tp = U.topics || {};
+    for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
+      const k = iso(d);
+      const rc = (U.rec && U.rec[k]) || {};
+      const sl = slots(d);
+      const prepDate = addDays(d, -1);
+      for (const s of sl) {
+        if (!s.id) continue;
+        const tasks = getSlotTasks(k, s.id);
+        const missedTasks = tasks.filter(t => t.status === 'A');
+        if (missedTasks.length > 0) {
+          missedTasks.forEach(t => {
+            items.push({
+              classDate: new Date(d),
+              classDateIso: k,
+              prepDateIso: iso(prepDate),
+              monthKey: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`,
+              monthLabel: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
+              slotId: s.id,
+              taskId: t.id,
+              sub: s.sub,
+              ty: s.ty,
+              time: s.t,
+              note: s.n,
+              topic: t.text || ''
+            });
+          });
+        } else if (tasks.length === 0 && rc[s.id] === 'A') {
+          items.push({
+            classDate: new Date(d),
+            classDateIso: k,
+            prepDateIso: iso(prepDate),
+            monthKey: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`,
+            monthLabel: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
+            slotId: s.id,
+            taskId: '',
+            sub: s.sub,
+            ty: s.ty,
+            time: s.t,
+            note: s.n,
+            topic: (tp[k] && tp[k][s.id]) || ''
+          });
+        }
+      }
+    }
+    return items;
+  }
+
+  /* --- BRAND HEADER & VIEWS --- */
+  function brandHeader() {
+    return `
+      <header class="brand-bar">
+        <div class="brand-left">
+          <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Doozy Logo">
+            <defs>
+              <linearGradient id="doozy-grad" x1="12" y1="84" x2="88" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1877f2"/>
+                <stop offset="52%" stop-color="#16b3b8"/>
+                <stop offset="100%" stop-color="#18c97e"/>
+              </linearGradient>
+            </defs>
+            <path d="M28 20h15M20 36v-8a8 8 0 0 1 8-8M20 62v12a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V48" fill="none" stroke="url(#doozy-grad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 44c7 10 14 10 21 2 5-5 9-5 14 1 5 6 9 6 15-1l14-17" fill="none" stroke="url(#doozy-grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M33 59l3.5 3.5 7-7M33 71l3.5 3.5 7-7M49 59h20M49 71h20" fill="none" stroke="url(#doozy-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M59 18l1.8 5.5 5.5 1.8-5.5 1.8-1.8 5.5-1.8-5.5-5.5-1.8 5.5-1.8 1.8-5.5zM73 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="url(#doozy-grad)"/>
+          </svg>
+          <div>
+            <div class="brand-title">Doozy</div>
+            <div class="brand-sub">Your Daily Productivity Partner</div>
+          </div>
+        </div>
+        ${U && U.done ? `<span class="prep-badge">1-Day Prep</span>` : ''}
+      </header>
+    `;
+  }
+
+  function loginView() {
+    return `
+      ${brandHeader()}
+      <h1>Welcome to Doozy</h1>
+      <small>Sign in to sync your 1-day-advance MBBS prep agenda and backlog across devices.</small>
+      <div class="card">
+        <label for="ln">Your name</label>
+        <input id="ln" type="text" autocomplete="name" maxlength="40" placeholder="e.g., Rohan">
+        <label for="lp">Phone number</label>
+        <input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number">
+        <div class="err" id="le" role="alert"></div>
+        <button type="button" class="btn main" data-act="login">Continue</button>
+      </div>
+      <p class="m">Use the same 10-digit phone number on your iPhone and iPad to keep your tasks synced.</p>
+    `;
+  }
+
+  const gridHtml = k => `<div class="grid">${BATCHES.map(l => `<button type="button" class="${U[k] === l ? 'on' : ''}" data-act="set-s" data-k="${k}" data-v="${l}">${l}</button>`).join('')}</div>`;
+  const pgSegHtml = () => `<div class="seg" style="margin-top:10px"><button type="button" class="${U.pg === 'A' ? 'on' : ''}" data-act="set-s" data-k="pg" data-v="A">Group A</button><button type="button" class="${U.pg === 'B' ? 'on' : ''}" data-act="set-s" data-k="pg" data-v="B">Group B</button></div>`;
+
+  function setupView() {
+    return `
+      ${brandHeader()}
+      <h1>Hey ${esc(U.name)}</h1>
+      <small>Pick your batch so Doozy loads tomorrow's classes one day in advance.</small>
+      <div class="card"><b>Clinical posting batch</b><br><small>Your letter from A to N</small>${gridHtml('cb')}</div>
+      <div class="card"><b>Practical group</b><br><small>Group (A) or (B) for 2 to 4 PM practicals</small>${pgSegHtml()}</div>
+      <button type="button" class="btn main" ${U.cb ? '' : 'disabled'} data-act="finish">Start planning</button>
+    `;
+  }
+
+  function renderSlotCard(s, classIso, v, isFap) {
+    const tasks = getSlotTasks(classIso, s.id);
+    const doneCnt = tasks.filter(t => t.status === 'P').length;
+    const missCnt = tasks.filter(t => t.status === 'A').length;
+
+    const tasksMarkup = tasks.length ? `
+      <div class="task-list">
+        ${tasks.map(t => `
+          <div class="task-row ${t.status === 'P' ? 'st-done' : t.status === 'A' ? 'st-miss' : ''}">
+            <input class="task-txt" type="text" value="${esc(t.text)}" placeholder="Task or topic..." data-chg="edit-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}">
+            <div class="t-mini-acts">
+              <button type="button" class="t-btn done ${t.status === 'P' ? 'on' : ''}" title="Mark task Done" data-act="task-st" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}" data-st="P">✓</button>
+              <button type="button" class="t-btn miss ${t.status === 'A' ? 'on' : ''}" title="Didn't finish (send to Backlog)" data-act="task-st" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}" data-st="A">✕</button>
+              <button type="button" class="t-btn del" title="Delete task" data-act="del-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${t.id}">🗑</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    const addTaskMarkup = `
+      <div class="task-add-bar">
+        <input id="add-in-${s.id}" type="text" placeholder="Add a topic or task for ${esc(s.sub)}..." data-enter-sid="${s.id}" data-dt="${classIso}">
+        <button type="button" class="btn-add-task" data-act="add-task" data-dt="${classIso}" data-sid="${s.id}">+ Add Task</button>
+      </div>
+    `;
+
+    const summaryMarkup = tasks.length
+      ? `<div class="m" style="margin-top:6px;font-size:12px">${doneCnt} of ${tasks.length} tasks done${missCnt > 0 ? ` · <span style="color:var(--bad);font-weight:700">${missCnt} in backlog</span>` : ''}</div>`
+      : '';
+
+    const actsMarkup = `
+      <div class="acts">
+        <button type="button" class="p ${v === 'P' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="P">✓ Done</button>
+        <button type="button" class="a ${v === 'A' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="A">✕ Didn't finish</button>
+        <button type="button" class="c ${v === 'C' ? 'on' : ''}" data-act="mark-slot" data-sid="${s.id}" data-st="C">Off / Skip</button>
+      </div>
+    `;
+
+    if (isFap) {
+      return `
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+          <div class="tm">${esc(s.t)}</div>
+          <b>${esc(s.sub)}</b>
+          ${tasksMarkup}
+          ${addTaskMarkup}
+          ${summaryMarkup}
+          ${actsMarkup}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="card slot" style="--c:${SC[s.sub] || '#1982e8'}">
+        <div class="slot-hdr-row">
+          <div>
+            <div class="tm">${esc(s.t)}</div>
+            <h3>${esc(s.sub)}</h3>
+            <small>${esc(s.n)}</small>
+          </div>
+          ${s.custom ? `
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="badge-custom">Custom</span>
+              <button type="button" class="t-btn del" title="Remove custom subject" data-act="del-custom" data-dt="${classIso}" data-sid="${s.id}">✕</button>
+            </div>
+          ` : ''}
+        </div>
+        ${tasksMarkup}
+        ${addTaskMarkup}
+        ${summaryMarkup}
+        ${actsMarkup}
+      </div>
+    `;
+  }
+
+  function renderCustomSubjectBox(classIso) {
+    const presets = Object.keys(SC);
+    if (!CustomSubForm.open) {
+      return `
+        <div class="custom-sub-banner">
+          <button type="button" class="btn-custom-sub" data-act="toggle-custom" data-open="1">+ Add Another Subject / Study Block for This Day</button>
+        </div>
+      `;
+    }
+    const isOther = CustomSubForm.preset === '__OTHER__';
+    return `
+      <div class="card custom-sub-card">
+        <div class="slot-hdr-row">
+          <div>
+            <b style="font-size:16px">➕ Add Custom Subject / Study Block</b><br>
+            <small>Add any extra subject, revision session, or self-study block to tomorrow's schedule.</small>
+          </div>
+          <button type="button" class="t-btn" data-act="toggle-custom" data-open="0">✕</button>
+        </div>
+        <div class="two-col" style="margin-top:8px">
+          <div>
+            <label for="cs-preset" style="margin-top:0">Subject</label>
+            <select id="cs-preset" data-chg="cs-preset">
+              ${presets.map(sub => `<option value="${esc(sub)}" ${CustomSubForm.preset === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
+              <option value="__OTHER__" ${isOther ? 'selected' : ''}>✏️ Type custom subject name...</option>
+            </select>
+          </div>
+          <div>
+            <label for="cs-time" style="margin-top:0">Time Slot / Label</label>
+            <input id="cs-time" type="text" value="${esc(CustomSubForm.timeLabel)}" placeholder="e.g., 6 to 7 PM or Revision">
+          </div>
+        </div>
+        ${isOther ? `
+          <div style="margin-top:8px">
+            <label for="cs-name" style="margin-top:0">Custom Subject Name</label>
+            <input id="cs-name" type="text" value="${esc(CustomSubForm.customName)}" placeholder="e.g., Anatomy Revision, Physiology, PYQs...">
+          </div>
+        ` : ''}
+        <div class="two-col" style="margin-top:8px">
+          <div>
+            <label for="cs-ty" style="margin-top:0">Category</label>
+            <select id="cs-ty">
+              <option value="T" ${CustomSubForm.ty === 'T' ? 'selected' : ''}>Theory / Revision</option>
+              <option value="P" ${CustomSubForm.ty === 'P' ? 'selected' : ''}>Practical / Lab</option>
+              <option value="C" ${CustomSubForm.ty === 'C' ? 'selected' : ''}>Clinical / Ward</option>
+            </select>
+          </div>
+          <div>
+            <label for="cs-task" style="margin-top:0">First Task (Optional)</label>
+            <input id="cs-task" type="text" value="${esc(CustomSubForm.firstTask)}" placeholder="e.g., Read Chapter 4 notes">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button type="button" class="btn main" style="margin-top:0" data-act="save-custom" data-dt="${classIso}">Add Subject to Schedule</button>
+          <button type="button" class="btn" style="flex:none;padding:0 16px" data-act="toggle-custom" data-open="0">Cancel</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function todayView() {
+    const prepIso = iso(cur);
+    const classDay = targetClassDate();
+    const classIso = iso(classDay);
+    const rc = (U.rec && U.rec[classIso]) || {};
+    const sl = slots(classDay);
+    const g = agg(stats());
+    const backlogCount = getBacklogItems().length;
+    const isPrep = isExamPrepDay(classDay);
+
+    let taskTotal = 0, taskDone = 0;
+    sl.forEach(s => {
+      if (!s.id) return;
+      const tList = getSlotTasks(classIso, s.id);
+      if (tList.length > 0) {
+        taskTotal += tList.length;
+        taskDone += tList.filter(t => t.status === 'P').length;
+      } else if (rc[s.id] !== 'C') {
+        taskTotal += 1;
+        if (rc[s.id] === 'P') taskDone += 1;
+      }
+    });
+
+    let h = `
+      ${brandHeader()}
+      <h1>Hey ${esc(U.name)}</h1>
+      <small>Batch ${U.cb} · Group ${U.pg} · Preparing 1 day ahead</small>
+      <div class="nav">
+        <button type="button" class="ic" aria-label="Previous prep day" data-act="go-day" data-delta="-1">‹</button>
+        <div class="dt">
+          <span class="prep-badge">📅 Prep Date: ${cur.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</span><br>
+          <b style="font-size:19px">For ${classDay.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</b><br>
+          <small>Classes scheduled for ${classDay.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</small><br>
+          <input type="date" value="${prepIso}" min="2026-09-27" max="2027-08-30" aria-label="Jump to prep date" data-chg="jump-date">
+          ${prepIso !== iso(clampPrep(TOD)) ? `<br><button type="button" class="btn" style="margin-top:6px;padding:6px 12px;min-height:32px;font-size:12px" data-act="jump-today">Jump to Today</button>` : ''}
+        </div>
+        <button type="button" class="ic" aria-label="Next prep day" data-act="go-day" data-delta="1">›</button>
+      </div>
+
+      <div class="scan-btn-bar">
+        <div>
+          <b style="font-size:14px">📷 Auto-Fill from Schedule Photo</b><br>
+          <small>Upload a photo or screenshot of your timetable or syllabus</small>
+        </div>
+        <button type="button" class="btn-scan" data-act="open-scanner">Scan Photo</button>
+      </div>
+    `;
+
+    if (isPrep) {
+      h += `<div class="card" style="border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))"><b style="color:var(--warn)">📝 Exam Prep Leave Active</b><br><small>Exam mode is active around this date before your Internal assessment.</small></div>`;
+    }
+
+    h += `
+      <div class="tiles">
+        <div class="tile"><small>Tomorrow's Tasks</small><b>${taskDone}/${taskTotal}</b></div>
+        <div class="tile"><small>Backlog Items</small><b style="color:${backlogCount ? 'var(--bad)' : 'var(--ok)'}">${backlogCount}</b></div>
+        <div class="tile"><small>Overall Done</small><b>${fp(g.all)}</b></div>
+        <div class="tile"><small>Theory Done</small><b>${fp(g.T)}</b></div>
+      </div>
+    `;
+
+    if (!sl.length) {
+      h += `<div class="card"><h3>${classDay.getDay() ? 'No classes published for tomorrow' : 'Tomorrow is Sunday — No Scheduled Classes'}</h3><small>${classDay.getDay() ? 'The published lecture timetable runs until 31 Aug 2027.' : 'Enjoy your break, review your Backlog tab, or add a custom study block below.'}</small></div>`;
+      h += renderCustomSubjectBox(classIso);
+      return h;
+    }
+
+    const fapS = sl.filter(s => s.grp === 'fap');
+    const rest = sl.filter(s => s.grp !== 'fap');
+
+    h += rest.map(s => {
+      if (!s.id) return `<div class="card"><div class="tm">${s.t}</div><h3>Clinical posting</h3><small>${s.info}</small></div>`;
+      return renderSlotCard(s, classIso, rc[s.id], false);
+    }).join('');
+
+    if (fapS.length) {
+      h += `<div class="card" style="border:1.5px dashed var(--acc)"><h3>FAP, remaining students</h3><small>Add multiple tasks or mark completion if applicable for tomorrow.</small>` +
+        fapS.map(s => renderSlotCard(s, classIso, rc[s.id], true)).join('') + `</div>`;
+    }
+
+    h += renderCustomSubjectBox(classIso);
+
+    h += `
+      <div class="tools">
+        <button type="button" class="btn" data-act="day-all" data-st="P">All Done</button>
+        <button type="button" class="btn" data-act="day-all" data-st="A">All Didn't finish</button>
+        <button type="button" class="btn" data-act="day-all" data-st="C">Day off</button>
+        <button type="button" class="btn" data-act="day-all" data-st="">Clear day</button>
+      </div>
+    `;
+    if (taskTotal > 0) {
+      h += `<p class="m" style="text-align:center">You completed ${taskDone} of ${taskTotal} tasks for ${classDay.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}.</p>`;
+    }
+    return h;
+  }
+
+  function backlogView() {
+    const allItems = getBacklogItems();
+    const monthsMap = new Map();
+    const subsSet = new Set();
+    allItems.forEach(it => {
+      if (!monthsMap.has(it.monthKey)) monthsMap.set(it.monthKey, it.monthLabel);
+      subsSet.add(it.sub);
+    });
+
+    const months = Array.from(monthsMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    const subs = Array.from(subsSet).sort();
+
+    if (U.backlogMonth !== 'ALL' && !monthsMap.has(U.backlogMonth)) U.backlogMonth = 'ALL';
+    if (U.backlogSub !== 'ALL' && !subsSet.has(U.backlogSub)) U.backlogSub = 'ALL';
+
+    const filtered = allItems.filter(it =>
+      (U.backlogMonth === 'ALL' || it.monthKey === U.backlogMonth) &&
+      (U.backlogSub === 'ALL' || it.sub === U.backlogSub)
+    );
+
+    let h = `
+      ${brandHeader()}
+      <h1>Backlog</h1>
+      <small>Topics and tasks marked "Didn't finish" appear here. Filter by month and mark them Done right from this screen.</small>
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <label for="bl-month" style="margin-top:0">Filter by Month</label>
+            <select id="bl-month" data-chg="set-s" data-k="backlogMonth">
+              <option value="ALL" ${U.backlogMonth === 'ALL' ? 'selected' : ''}>All Months (${allItems.length})</option>
+              ${months.map(([mk, ml]) => {
+                const cnt = allItems.filter(x => x.monthKey === mk).length;
+                return `<option value="${mk}" ${U.backlogMonth === mk ? 'selected' : ''}>${esc(ml)} (${cnt})</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="bl-sub" style="margin-top:0">Filter by Subject</label>
+            <select id="bl-sub" data-chg="set-s" data-k="backlogSub">
+              <option value="ALL" ${U.backlogSub === 'ALL' ? 'selected' : ''}>All Subjects</option>
+              ${subs.map(s => `<option value="${esc(s)}" ${U.backlogSub === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (allItems.length === 0) {
+      return h + `<div class="card"><h3>🎉 Zero Backlog!</h3><small>You have no unfinished topics right now. Anything you mark "Didn't finish" on the Today tab will automatically collect here.</small></div>`;
+    }
+
+    if (filtered.length === 0) {
+      return h + `<div class="card"><h3>No backlog items in this filter</h3><small>Try switching the Month or Subject dropdown above to view your ${allItems.length} backlog item(s).</small></div>`;
+    }
+
+    h += `<div style="display:flex;flex-direction:column;gap:10px">` + filtered.map(item => `
+      <div class="card slot" style="--c:${SC[item.sub] || '#c83742'};margin:0">
+        <div class="tm">${item.classDate.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · ${esc(item.time)}</div>
+        <h3>${esc(item.sub)} <span class="chip low" style="vertical-align:middle;margin-left:4px">${item.ty === 'T' ? 'Theory' : item.ty === 'P' ? 'Practical' : 'Clinical'}</span></h3>
+        <small>${esc(item.note)}</small>
+        <input type="text" value="${esc(item.topic)}" placeholder="Add or edit topic note..." data-chg="bl-topic" data-dt="${item.classDateIso}" data-sid="${item.slotId}" data-tid="${item.taskId}">
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="btn" style="background:var(--ok);border-color:var(--ok);color:#04180f;font-weight:800" data-act="bl-done" data-dt="${item.classDateIso}" data-sid="${item.slotId}" data-tid="${item.taskId}">✓ Mark Done</button>
+          <button type="button" class="btn" style="flex:none;padding:0 14px" data-act="open-prep" data-prep="${item.prepDateIso}">Open Day →</button>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+
+    return h;
+  }
+
+  function overviewCard(o) {
+    const LBL = { safe: 'On track', edge: 'Close to goal', low: 'Needs review', new: 'Not started' };
+    return `
+      <div class="card">
+        <div class="row">
+          <div><h3>${esc(o.sub)}</h3><span class="chip ${o.st}">${LBL[o.st]}</span></div>
+          <div class="pc ${o.st}">${fp(o.pct)}</div>
+        </div>
+        <div class="bar" style="--c:${SC[o.sub] || '#1982e8'}"><i style="width:${o.pct == null ? 0 : o.pct}%"></i></div>
+        <div class="m">${o.p} done, ${o.a} didn't finish (backlog), ${o.tot} scheduled.</div>
+      </div>
+    `;
+  }
+
+  function rotationBlock() {
+    const cp = perOf(TOD);
+    let h = `<div class="card"><b>Round 1 Clinical Rotation · Batch ${U.cb}</b>` +
+      ROT1.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD <= ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD <= ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
+    if (U.round2Enabled) {
+      const r2Ranges = getRound2Ranges();
+      h += `<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--acc)"><b>Round 2 Rotation (Starting 29 May 2027)</b><br><small>${U.round2DaysPerRotation} days per department</small></div>` +
+        r2Ranges.map((p, i) => `<div class="set" style="padding:8px 0;${i === cp && TOD > ROUND1_END ? 'font-weight:800' : ''}"><span>${p.label}</span><span style="color:${SC[deptFor(i)]};text-align:right">${deptFor(i)}${i === cp && TOD > ROUND1_END ? ' (now)' : ''}</span></div>`).join('');
+    }
+    return h + '</div>';
+  }
+
+  function overviewView() {
+    const L = stats();
+    const g = agg(L);
+    const R = 50;
+    const C = 2 * Math.PI * R;
+    const mn = Math.min(U.tT, U.tP);
+    const col = g.all == null ? 'var(--mut)' : g.all >= mn + 5 ? 'var(--ok)' : g.all >= mn ? 'var(--warn)' : 'var(--bad)';
+
+    let h = `
+      ${brandHeader()}
+      <h1>Prep Overview</h1>
+      <small>Completion breakdown across Theory, Practicals, Clinical Postings, and Custom Blocks.</small>
+      <div class="card ring">
+        <svg width="124" height="124" viewBox="0 0 124 124" role="img" aria-label="Overall completion">
+          <circle cx="62" cy="62" r="${R}" fill="none" stroke="var(--line)" stroke-width="13"/>
+          <circle cx="62" cy="62" r="${R}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${((g.all || 0) / 100) * C} ${C}" transform="rotate(-90 62 62)"/>
+          <text x="62" y="69" text-anchor="middle" font-size="23" font-weight="800" fill="var(--ink)" font-family="inherit">${g.all == null ? '-' : Math.round(g.all) + '%'}</text>
+        </svg>
+        <div>
+          <div class="m">Theory</div><b style="font-size:18px">${fp(g.T)}</b>
+          <div class="m" style="margin-top:6px">Practical</div><b style="font-size:18px">${fp(g.P)}</b>
+          <div class="m" style="margin-top:6px">Clinical postings</div><b style="font-size:18px">${fp(g.C)}</b>
+        </div>
+      </div>
+    `;
+
+    [['T', 'Theory & Revision'], ['P', 'Practicals'], ['C', 'Clinical Postings']].forEach(([ty, name]) => {
+      const list = L.filter(o => o.ty === ty);
+      if (!list.length && ty !== 'C') return;
+      h += `<h2>${name}</h2>` + (ty === 'C' ? rotationBlock() : '');
+      h += list.sort((a, b) => ty === 'C' ? rotIdx(a.sub) - rotIdx(b.sub) : a.sub.localeCompare(b.sub)).map(overviewCard).join('');
+    });
+    return h;
+  }
+
+  function settingsView() {
+    return `
+      ${brandHeader()}
+      <h1>Settings</h1>
+      <div class="card">
+        <div class="set">
+          <div><b>${esc(U.name)}</b><br><small>Phone ending ${P.slice(-4)}</small></div>
+          <button type="button" class="btn" style="flex:none;padding:9px 15px" data-act="logout">Log out</button>
+        </div>
+        <div class="set" style="display:block"><b>Clinical posting batch</b>${gridHtml('cb')}</div>
+        <div class="set" style="display:block"><b>Practical group</b>${pgSegHtml()}</div>
+        <div class="set"><b>Theory target</b><div><input type="number" min="1" max="100" value="${U.tT}" data-chg="set-n" data-k="tT"> %</div></div>
+        <div class="set"><b>Practical & clinical target</b><div><input type="number" min="1" max="100" value="${U.tP}" data-chg="set-n" data-k="tP"> %</div></div>
+      </div>
+
+      <div class="card">
+        <b>☁️ iPhone & iPad Cloud Sync</b><br>
+        <small>Changes sync automatically in the background using the most advanced state for phone ${P.slice(-4)}.</small>
+        <div class="tools"><button type="button" class="btn" data-act="sync-now">Sync Now</button></div>
+      </div>
+
+      <div class="card">
+        <b>🤖 Optional OpenAI Key (Smart Photo Scanner)</b><br>
+        <small>Leave blank to use the free built-in offline OCR scanner, or paste an OpenAI API key for AI table vision extraction.</small>
+        <input type="password" value="${esc(U.openaiKey || '')}" placeholder="sk-... (optional)" data-chg="set-s" data-k="openaiKey">
+      </div>
+
+      <div class="card">
+        <div class="set" style="display:block;border-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><b style="font-size:15px">🔄 Round 2 Clinical Postings</b><br><small>Enable Round 2 postings starting from 29 May 2027</small></div>
+            <input type="checkbox" ${U.round2Enabled ? 'checked' : ''} data-chg="set-b" data-k="round2Enabled">
+          </div>
+          ${U.round2Enabled ? `
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+              <small>Days per rotation</small>
+              <div><input type="number" min="1" max="60" value="${U.round2DaysPerRotation}" data-chg="set-n" data-k="round2DaysPerRotation"> days</div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="set" style="display:block;border-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><b style="font-size:15px">📚 Exam Mode</b><br><small>Highlights prep leave before Internal I & II</small></div>
+            <input type="checkbox" ${U.examModeEnabled ? 'checked' : ''} data-chg="set-b" data-k="examModeEnabled">
+          </div>
+          ${U.examModeEnabled ? `
+            <div class="two-col" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+              <div><small>Days before Internal I (1 Mar 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysI}" style="width:100%" data-chg="set-n" data-k="prepDaysI"></div>
+              <div><small>Days before Internal II (28 Jun 2027)</small><input type="number" min="0" max="30" value="${U.prepDaysII}" style="width:100%" data-chg="set-n" data-k="prepDaysII"></div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="card">
+        <b>Theme</b>
+        <div class="seg" style="margin-top:8px">
+          ${['auto', 'light', 'dark', 'oled'].map(t => `<button type="button" class="${U.theme === t ? 'on' : ''}" data-act="set-s" data-k="theme" data-v="${t}">${t === 'oled' ? 'OLED' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <b>Backup and transfer</b><br>
+        <small>Export or import a JSON backup file anytime.</small>
+        <div class="tools">
+          <button type="button" class="btn" data-act="export">Export data</button>
+          <button type="button" class="btn" data-act="trigger-import">Import data</button>
+        </div>
+        <input id="import-file" type="file" accept=".json,application/json" style="display:none" data-chg="import-file">
+        <div class="tools"><button type="button" class="btn" data-act="restore-safe">Restore previous local copy</button></div>
+        <small id="backup-msg" role="status"></small>
+      </div>
+
+      <div class="card">
+        <b>Reset progress</b><br>
+        <small>Clears saved tasks and status marks on this device.</small>
+        <div class="tools"><button type="button" class="btn" data-act="reset">${armed ? 'Tap again to erase everything' : 'Reset all data'}</button></div>
+      </div>
+    `;
+  }
+
+  /* --- SMART SCHEDULE PHOTO SCANNER --- */
+  function renderScannerModal() {
+    const root = $('#modal-root');
+    if (!root) return;
+    if (!Scanner.open) {
+      root.innerHTML = '';
+      return;
+    }
+    const allSubs = Object.keys(SC);
+    root.innerHTML = `
+      <div class="modal-backdrop" data-act="close-scanner-bg">
+        <div class="modal-box">
+          <div class="slot-hdr-row">
+            <div>
+              <h3 style="font-size:19px">📷 Smart Schedule Photo Scanner</h3>
+              <small>Upload a photo or screenshot of your schedule. Doozy extracts subjects & topics and assigns them 1 day ahead.</small>
+            </div>
+            <button type="button" class="t-btn" data-act="close-scanner">✕</button>
+          </div>
+          <div style="margin-top:14px">
+            <label for="scan-photo-in" style="margin-top:0">Choose Schedule Photo / Screenshot</label>
+            <input id="scan-photo-in" type="file" accept="image/*" style="margin-top:6px;width:100%" data-chg="scan-file">
+          </div>
+          ${Scanner.previewUrl ? `<img src="${Scanner.previewUrl}" alt="Schedule preview" style="max-height:160px;width:100%;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin-top:10px;background:var(--bg)">` : ''}
+          ${Scanner.status ? `<div class="m" style="margin-top:10px;font-weight:600;color:var(--acc)">${esc(Scanner.status)}</div>` : ''}
+          ${Scanner.items.length > 0 ? `
+            <div style="margin-top:14px">
+              <b>Extracted Schedule Items (${Scanner.items.filter(x => x.checked).length} selected)</b>
+              ${Scanner.items.map((it, idx) => `
+                <div class="scan-item">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                    <input type="checkbox" ${it.checked ? 'checked' : ''} data-chg="scan-chk" data-idx="${idx}">
+                    <span class="prep-badge">Prep: ${esc(it.prepDateIso)}</span>
+                    <small>Class: ${esc(it.classDateIso)}</small>
+                  </div>
+                  <div class="two-col">
+                    <div>
+                      <small>Class Date</small>
+                      <input type="date" value="${esc(it.classDateIso)}" style="width:100%;margin-top:3px" data-chg="scan-dt" data-idx="${idx}">
+                    </div>
+                    <div>
+                      <small>Subject</small>
+                      <select style="margin-top:3px" data-chg="scan-sub" data-idx="${idx}">
+                        ${allSubs.map(sub => `<option value="${esc(sub)}" ${it.sub === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top:6px">
+                    <small>Topic / Agenda</small>
+                    <input type="text" value="${esc(it.topic)}" style="margin-top:3px" data-chg="scan-topic" data-idx="${idx}">
+                  </div>
+                </div>
+              `).join('')}
+              <button type="button" class="btn main" data-act="apply-scan">Add Selected to To-Do List</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function matchSubjectKeyword(text) {
+    const low = text.toLowerCase();
+    const aliases = [
+      ['Pharmacology', ['pharma', 'pharmacology']],
+      ['Microbiology', ['micro', 'microbiology', 'bacteriology', 'virology']],
+      ['Pathology', ['patho', 'pathology', 'hematology']],
+      ['Medicine', ['medicine', 'gen med']],
+      ['Surgery', ['surgery', 'gen surg']],
+      ['Obs & Gynae', ['obs', 'gynae', 'obg', 'obstetrics']],
+      ['Paediatrics', ['paed', 'peds', 'paediatrics', 'pediatrics']],
+      ['Community Medicine', ['psm', 'community', 'cm', 'epidemiology']],
+      ['Forensic Medicine', ['fmt', 'forensic', 'toxicology']],
+      ['Ophthalmology', ['ophtha', 'ophthalmology', 'eye']],
+      ['ENT', ['ent', 'otorhinolaryngology', 'ear']]
+    ];
+    for (const [sub, keys] of aliases) {
+      if (keys.some(k => new RegExp('\\b' + k + '\\b', 'i').test(low))) return sub;
+    }
+    return null;
+  }
+
+  function parseOcrLinesToItems(rawText) {
+    const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 3);
+    const months = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+    let activeDate = targetClassDate();
+    const results = [];
+
+    lines.forEach(line => {
+      // Check for date like 12/10/2026 or 12 Oct 2026 or Oct 12
+      const numMatch = line.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+      const txtMatch = line.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:\s+(\d{4}))?\b/i);
+      if (txtMatch) {
+        const day = parseInt(txtMatch[1], 10);
+        const mon = months[txtMatch[2].toLowerCase().slice(0, 3)];
+        const yr = txtMatch[3] ? parseInt(txtMatch[3], 10) : (mon >= 8 ? 2026 : 2027);
+        const cand = new Date(yr, mon, day);
+        if (!isNaN(cand.getTime())) activeDate = cand;
+      } else if (numMatch) {
+        const d1 = parseInt(numMatch[1], 10);
+        const d2 = parseInt(numMatch[2], 10) - 1;
+        const yr = numMatch[3] ? (numMatch[3].length === 2 ? 2000 + parseInt(numMatch[3], 10) : parseInt(numMatch[3], 10)) : (d2 >= 8 ? 2026 : 2027);
+        const cand = new Date(yr, d2, d1);
+        if (!isNaN(cand.getTime())) activeDate = cand;
+      }
+
+      const sub = matchSubjectKeyword(line);
+      if (sub) {
+        const daySlots = slots(activeDate);
+        const matchedSlot = daySlots.find(s => s.id && s.sub === sub) || daySlots.find(s => s.id) || { id: 's1' };
+        const classIso = iso(activeDate);
+        const prepIso = iso(addDays(activeDate, -1));
+        results.push({
+          checked: true,
+          classDateIso: classIso,
+          prepDateIso: prepIso,
+          sub,
+          slotId: matchedSlot.id,
+          topic: line
+        });
+      }
+    });
+    return results;
+  }
+
+  async function handleSchedulePhoto(file) {
+    if (!file) return;
+    Scanner.previewUrl = URL.createObjectURL(file);
+    Scanner.busy = true;
+    Scanner.items = [];
+    Scanner.status = 'Reading schedule image...';
+    renderScannerModal();
+
+    try {
+      const apiKey = (U && U.openaiKey || '').trim();
+      if (apiKey) {
+        Scanner.status = 'Analyzing schedule with OpenAI Vision...';
+        renderScannerModal();
+        const base64 = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+        const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          body: JSON.stringify({
+            model: 'gpt-4o-mini',
+            messages: [{
+              role: 'user',
+              content: [
+                { type: 'text', text: 'Extract all scheduled classes/topics from this MBBS timetable image. Return ONLY a JSON array of objects with keys: date (YYYY-MM-DD, assume academic year Sep 2026 to Aug 2027 if year omitted), subject (one of Pharmacology, Microbiology, Pathology, Medicine, Surgery, Obs & Gynae, Paediatrics, Community Medicine, Forensic Medicine, ENT, Ophthalmology), and topic (concise lecture/practical topic).' },
+                { type: 'image_url', image_url: { url: base64 } }
+              ]
+            }],
+            max_tokens: 1000
+          })
+        });
+        const data = await resp.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '[]';
+        const jsonStr = content.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(jsonStr);
+        Scanner.items = (Array.isArray(parsed) ? parsed : []).map(it => {
+          const dt = /^\d{4}-\d{2}-\d{2}$/.test(it.date) ? it.date : iso(targetClassDate());
+          const p = dt.split('-');
+          const dObj = new Date(+p[0], +p[1] - 1, +p[2]);
+          const sub = SC[it.subject] ? it.subject : (matchSubjectKeyword(it.subject || '') || 'Pharmacology');
+          const daySlots = slots(dObj);
+          const matchedSlot = daySlots.find(s => s.id && s.sub === sub) || daySlots.find(s => s.id) || { id: 's1' };
+          return {
+            checked: true,
+            classDateIso: dt,
+            prepDateIso: iso(addDays(dObj, -1)),
+            sub,
+            slotId: matchedSlot.id,
+            topic: String(it.topic || '').trim()
+          };
+        });
+        Scanner.status = Scanner.items.length ? `Extracted ${Scanner.items.length} schedule item(s). Review below:` : 'No classes detected in photo.';
+      } else {
+        Scanner.status = 'Loading offline OCR scanner...';
+        renderScannerModal();
+        if (!window.Tesseract) {
+          await new Promise((res, rej) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = res;
+            s.onerror = rej;
+            document.head.appendChild(s);
+          });
+        }
+        Scanner.status = 'Scanning text from photo...';
+        renderScannerModal();
+        const ocr = await window.Tesseract.recognize(file, 'eng');
+        const extracted = parseOcrLinesToItems(ocr && ocr.data && ocr.data.text);
+        Scanner.items = extracted;
+        Scanner.status = extracted.length
+          ? `Found ${extracted.length} matching class topic(s). Review and confirm below:`
+          : 'Could not auto-match subject names. Try a clearer crop or add an OpenAI key in Settings.';
+      }
+    } catch (err) {
+      Scanner.status = 'Could not scan photo right now. Check connection or try another image.';
+    }
+    Scanner.busy = false;
+    renderScannerModal();
+  }
+
+  /* --- MAIN RENDER --- */
+  function render(scrollPos) {
+    const loggedIn = Boolean(U && U.done);
+    const navEl = $('nav');
+    if (navEl) navEl.hidden = !loggedIn;
+
+    const container = $('#v');
+    if (!container) return;
+
+    if (!U) {
+      container.innerHTML = loginView();
+    } else if (!U.done) {
+      container.innerHTML = setupView();
+    } else if (view === 'today') {
+      container.innerHTML = todayView();
+    } else if (view === 'over') {
+      container.innerHTML = overviewView();
+    } else if (view === 'backlog') {
+      container.innerHTML = backlogView();
+    } else {
+      container.innerHTML = settingsView();
+    }
+
+    document.querySelectorAll('nav button').forEach(b => {
+      b.classList.toggle('on', b.dataset.v === view);
+    });
+
+    const badge = $('#nav-bl-badge');
+    if (badge && loggedIn) {
+      const cnt = getBacklogItems().length;
+      badge.hidden = cnt === 0;
+      badge.textContent = cnt > 99 ? '99+' : String(cnt);
+    }
+
+    if (typeof scrollPos === 'number') {
+      window.scrollTo(0, scrollPos);
+    }
+  }
+
+  const refresh = () => render(window.scrollY);
+
+  /* --- EVENT DELEGATION (ZERO INLINE QUOTE BUGS) --- */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+
+    if (act === 'close-scanner-bg' && e.target !== btn) return;
+
+    switch (act) {
+      case 'login': {
+        const n = ($('#ln')?.value || '').trim();
+        const p = ($('#lp')?.value || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+        if (!n) { $('#le').textContent = 'Enter your name.'; return; }
+        if (p.length !== 10) { $('#le').textContent = 'Enter a 10-digit phone number.'; return; }
+        const existing = LS(profileKey(p)) || LS(legacyKey(p));
+        U = migrateUser(existing || {});
+        U.name = n;
+        P = p;
+        LS('doozy-cur', P);
+        save();
+        applyTheme();
+        initFirebaseQuietly();
+        render(0);
+        break;
+      }
+      case 'set-s': {
+        U[btn.dataset.k] = btn.dataset.v;
+        save();
+        applyTheme();
+        refresh();
+        break;
+      }
+      case 'finish': {
+        U.done = true;
+        save();
+        render(0);
+        break;
+      }
+      case 'nav': {
+        view = btn.dataset.tab;
+        armed = false;
+        render(0);
+        break;
+      }
+      case 'go-day': {
+        const delta = parseInt(btn.dataset.delta, 10) || 0;
+        cur = clampPrep(addDays(cur, delta));
+        render(0);
+        break;
+      }
+      case 'jump-today': {
+        cur = clampPrep(TOD);
+        render(0);
+        break;
+      }
+      case 'mark-slot': {
+        const classIso = iso(targetClassDate());
+        const sid = btn.dataset.sid;
+        const st = btn.dataset.st;
+        const r = U.rec[classIso] || (U.rec[classIso] = {});
+        if (r[sid] === st) delete r[sid];
+        else r[sid] = st;
+
+        const tasks = getSlotTasks(classIso, sid);
+        if (tasks.length > 0) {
+          const nextTaskSt = (r[sid] === 'P' || r[sid] === 'A') ? r[sid] : '';
+          U.slotTasks[classIso][sid] = tasks.map(t => ({ ...t, status: nextTaskSt, updatedAt: Date.now() }));
+        }
+        save();
+        refresh();
+        break;
+      }
+      case 'add-task': {
+        const classIso = btn.dataset.dt;
+        const sid = btn.dataset.sid;
+        const inp = document.getElementById('add-in-' + sid);
+        const val = (inp?.value || '').trim();
+        if (!val) return;
+        if (!U.slotTasks) U.slotTasks = {};
+        if (!U.slotTasks[classIso]) U.slotTasks[classIso] = {};
+        const list = getSlotTasks(classIso, sid).slice();
+        list.push({
+          id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          text: val,
+          status: '',
+          updatedAt: Date.now()
+        });
+        U.slotTasks[classIso][sid] = list;
+        syncSlotSummaryFromTasks(classIso, sid);
+        save();
+        refresh();
+        setTimeout(() => {
+          const nextInp = document.getElementById('add-in-' + sid);
+          if (nextInp) nextInp.focus();
+        }, 10);
+        break;
+      }
+      case 'task-st': {
+        const { dt, sid, tid, st } = btn.dataset;
+        const list = getSlotTasks(dt, sid).map(t => {
+          if (t.id !== tid) return t;
+          const next = t.status === st ? '' : st;
+          return { ...t, status: next, updatedAt: Date.now() };
+        });
+        if (!U.slotTasks) U.slotTasks = {};
+        if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
+        U.slotTasks[dt][sid] = list;
+        syncSlotSummaryFromTasks(dt, sid);
+        save();
+        refresh();
+        if (st === 'A') {
+          const updated = list.find(t => t.id === tid);
+          if (updated && updated.status === 'A') showToast('Added task to Backlog');
+        }
+        break;
+      }
+      case 'del-task': {
+        const { dt, sid, tid } = btn.dataset;
+        const list = getSlotTasks(dt, sid).filter(t => t.id !== tid);
+        if (!U.slotTasks) U.slotTasks = {};
+        if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
+        if (list.length === 0) {
+          delete U.slotTasks[dt][sid];
+          if (!Object.keys(U.slotTasks[dt]).length) delete U.slotTasks[dt];
+        } else {
+          U.slotTasks[dt][sid] = list;
+        }
+        syncSlotSummaryFromTasks(dt, sid);
+        save();
+        refresh();
+        break;
+      }
+      case 'toggle-custom': {
+        CustomSubForm.open = btn.dataset.open === '1';
+        refresh();
+        break;
+      }
+      case 'save-custom': {
+        const dt = btn.dataset.dt;
+        const preset = $('#cs-preset')?.value || CustomSubForm.preset;
+        const customName = ($('#cs-name')?.value || CustomSubForm.customName || '').trim();
+        const timeLabel = ($('#cs-time')?.value || CustomSubForm.timeLabel || 'Self Study').trim();
+        const ty = $('#cs-ty')?.value || CustomSubForm.ty || 'T';
+        const firstTask = ($('#cs-task')?.value || CustomSubForm.firstTask || '').trim();
+
+        const subName = preset === '__OTHER__' ? customName : preset;
+        if (!subName) {
+          showToast('Please enter a subject name');
+          return;
+        }
+        const slotId = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        if (!U.customSlots) U.customSlots = {};
+        if (!Array.isArray(U.customSlots[dt])) U.customSlots[dt] = [];
+        U.customSlots[dt].push({
+          id: slotId,
+          sub: subName,
+          t: timeLabel || 'Self Study',
+          ty,
+          n: 'Custom study block',
+          updatedAt: Date.now()
+        });
+        if (firstTask) {
+          if (!U.slotTasks) U.slotTasks = {};
+          if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
+          U.slotTasks[dt][slotId] = [{
+            id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+            text: firstTask,
+            status: '',
+            updatedAt: Date.now()
+          }];
+          syncSlotSummaryFromTasks(dt, slotId);
+        }
+        CustomSubForm.open = false;
+        CustomSubForm.customName = '';
+        CustomSubForm.firstTask = '';
+        save();
+        refresh();
+        showToast(`Added ${subName} to schedule`);
+        break;
+      }
+      case 'del-custom': {
+        const { dt, sid } = btn.dataset;
+        if (U.customSlots && Array.isArray(U.customSlots[dt])) {
+          U.customSlots[dt] = U.customSlots[dt].filter(cs => cs.id !== sid);
+          if (!U.customSlots[dt].length) delete U.customSlots[dt];
+        }
+        if (U.slotTasks && U.slotTasks[dt]) {
+          delete U.slotTasks[dt][sid];
+          if (!Object.keys(U.slotTasks[dt]).length) delete U.slotTasks[dt];
+        }
+        if (U.rec && U.rec[dt]) {
+          delete U.rec[dt][sid];
+          if (!Object.keys(U.rec[dt]).length) delete U.rec[dt];
+        }
+        save();
+        refresh();
+        showToast('Removed custom subject');
+        break;
+      }
+      case 'day-all': {
+        const classIso = iso(targetClassDate());
+        const st = btn.dataset.st;
+        const eligible = slots(targetClassDate()).filter(s => s.id);
+        if (!st) {
+          delete U.rec[classIso];
+          if (U.slotTasks && U.slotTasks[classIso]) {
+            Object.keys(U.slotTasks[classIso]).forEach(sid => {
+              U.slotTasks[classIso][sid] = getSlotTasks(classIso, sid).map(t => ({ ...t, status: '', updatedAt: Date.now() }));
+            });
+          }
+        } else {
+          const r = U.rec[classIso] = {};
+          const nextTaskSt = (st === 'P' || st === 'A') ? st : '';
+          eligible.forEach(s => {
+            r[s.id] = st;
+            const tasks = getSlotTasks(classIso, s.id);
+            if (tasks.length > 0) {
+              U.slotTasks[classIso][s.id] = tasks.map(t => ({ ...t, status: nextTaskSt, updatedAt: Date.now() }));
+            }
+          });
+        }
+        save();
+        refresh();
+        break;
+      }
+      case 'bl-done': {
+        const { dt, sid, tid } = btn.dataset;
+        if (tid) {
+          const list = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, status: 'P', updatedAt: Date.now() } : t);
+          if (!U.slotTasks) U.slotTasks = {};
+          if (!U.slotTasks[dt]) U.slotTasks[dt] = {};
+          U.slotTasks[dt][sid] = list;
+          syncSlotSummaryFromTasks(dt, sid);
+        } else {
+          const r = U.rec[dt] || (U.rec[dt] = {});
+          r[sid] = 'P';
+        }
+        save();
+        refresh();
+        showToast('Marked Done & removed from Backlog!');
+        break;
+      }
+      case 'open-prep': {
+        const p = btn.dataset.prep.split('-');
+        cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
+        view = 'today';
+        render(0);
+        break;
+      }
+      case 'open-scanner': {
+        Scanner.open = true;
+        Scanner.status = '';
+        renderScannerModal();
+        break;
+      }
+      case 'close-scanner':
+      case 'close-scanner-bg': {
+        Scanner.open = false;
+        renderScannerModal();
+        break;
+      }
+      case 'apply-scan': {
+        const selected = Scanner.items.filter(it => it.checked);
+        if (!selected.length) {
+          showToast('Select at least one row to add');
+          return;
+        }
+        let count = 0;
+        selected.forEach(it => {
+          const classIso = it.classDateIso;
+          const sid = it.slotId || 's1';
+          const txt = (it.topic || it.sub || '').trim();
+          if (!txt) return;
+          if (!U.slotTasks) U.slotTasks = {};
+          if (!U.slotTasks[classIso]) U.slotTasks[classIso] = {};
+          const list = getSlotTasks(classIso, sid).slice();
+          if (!list.some(t => t.text.toLowerCase() === txt.toLowerCase())) {
+            list.push({
+              id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+              text: txt,
+              status: '',
+              updatedAt: Date.now()
+            });
+          }
+          U.slotTasks[classIso][sid] = list;
+          syncSlotSummaryFromTasks(classIso, sid);
+          count++;
+        });
+        if (selected[0]?.prepDateIso) {
+          const p = selected[0].prepDateIso.split('-');
+          cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
+        }
+        Scanner.open = false;
+        save();
+        renderScannerModal();
+        refresh();
+        showToast(`Added ${count} task${count === 1 ? '' : 's'} to schedule!`);
+        break;
+      }
+      case 'sync-now': {
+        manualSyncNow();
+        break;
+      }
+      case 'export': {
+        if (!U) return;
+        const backup = { app: 'doozy', schemaVersion: DATA_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data: U };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'doozy-backup-' + iso(TOD) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        const m = $('#backup-msg');
+        if (m) m.textContent = 'Backup file downloaded.';
+        break;
+      }
+      case 'trigger-import': {
+        const inp = $('#import-file');
+        if (inp) inp.click();
+        break;
+      }
+      case 'restore-safe': {
+        const msg = $('#backup-msg');
+        const snap = LS(safetyKey(P));
+        if (!snap || typeof snap.raw !== 'string') {
+          if (msg) msg.textContent = 'No local safety copy available yet.';
+          return;
+        }
+        try {
+          const parsed = JSON.parse(snap.raw);
+          U = migrateUser(parsed);
+          LS(profileKey(P), U);
+          applyTheme();
+          refresh();
+          if (msg) msg.textContent = 'Previous local copy restored.';
+        } catch (err) {
+          if (msg) msg.textContent = 'Could not read safety copy.';
+        }
+        break;
+      }
+      case 'reset': {
+        if (!armed) {
+          armed = true;
+          refresh();
+          return;
+        }
+        U.rec = {};
+        U.topics = {};
+        U.slotTasks = {};
+        U.customSlots = {};
+        armed = false;
+        save();
+        refresh();
+        showToast('All progress cleared');
+        break;
+      }
+      case 'logout': {
+        if (unsubSnap) { try { unsubSnap(); } catch (err) {} }
+        LS('doozy-cur', null);
+        LS('mbbs-cur', null);
+        U = null;
+        P = '';
+        view = 'today';
+        applyTheme();
+        render(0);
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const el = e.target;
+    const chg = el.dataset.chg;
+    if (!chg) return;
+
+    switch (chg) {
+      case 'jump-date': {
+        if (!el.value) return;
+        const p = el.value.split('-');
+        cur = clampPrep(new Date(+p[0], +p[1] - 1, +p[2]));
+        render(0);
+        break;
+      }
+      case 'edit-task': {
+        const { dt, sid, tid } = el.dataset;
+        const clean = el.value.trim();
+        if (!clean) {
+          const list = getSlotTasks(dt, sid).filter(t => t.id !== tid);
+          if (list.length === 0) delete U.slotTasks[dt][sid];
+          else U.slotTasks[dt][sid] = list;
+        } else {
+          U.slotTasks[dt][sid] = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, text: clean, updatedAt: Date.now() } : t);
+        }
+        syncSlotSummaryFromTasks(dt, sid);
+        save();
+        refresh();
+        break;
+      }
+      case 'cs-preset': {
+        CustomSubForm.preset = el.value;
+        CustomSubForm.timeLabel = $('#cs-time')?.value || CustomSubForm.timeLabel;
+        CustomSubForm.ty = $('#cs-ty')?.value || CustomSubForm.ty;
+        CustomSubForm.firstTask = $('#cs-task')?.value || CustomSubForm.firstTask;
+        refresh();
+        break;
+      }
+      case 'set-s': {
+        U[el.dataset.k] = el.value;
+        save();
+        refresh();
+        break;
+      }
+      case 'set-n': {
+        U[el.dataset.k] = Math.max(0, parseInt(el.value, 10) || 0);
+        save();
+        refresh();
+        break;
+      }
+      case 'set-b': {
+        U[el.dataset.k] = el.checked;
+        save();
+        refresh();
+        break;
+      }
+      case 'bl-topic': {
+        const { dt, sid, tid } = el.dataset;
+        const val = el.value.trim();
+        if (tid) {
+          U.slotTasks[dt][sid] = getSlotTasks(dt, sid).map(t => t.id === tid ? { ...t, text: val, updatedAt: Date.now() } : t);
+          syncSlotSummaryFromTasks(dt, sid);
+        } else {
+          if (!U.topics[dt]) U.topics[dt] = {};
+          U.topics[dt][sid] = val;
+        }
+        save();
+        break;
+      }
+      case 'scan-file': {
+        if (el.files && el.files[0]) handleSchedulePhoto(el.files[0]);
+        break;
+      }
+      case 'scan-chk': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Scanner.items[idx]) Scanner.items[idx].checked = el.checked;
+        renderScannerModal();
+        break;
+      }
+      case 'scan-dt': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Scanner.items[idx] && el.value) {
+          Scanner.items[idx].classDateIso = el.value;
+          const p = el.value.split('-');
+          Scanner.items[idx].prepDateIso = iso(addDays(new Date(+p[0], +p[1] - 1, +p[2]), -1));
+          renderScannerModal();
+        }
+        break;
+      }
+      case 'scan-sub': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Scanner.items[idx]) Scanner.items[idx].sub = el.value;
+        break;
+      }
+      case 'scan-topic': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (Scanner.items[idx]) Scanner.items[idx].topic = el.value;
+        break;
+      }
+      case 'import-file': {
+        const file = el.files && el.files[0];
+        if (!file) return;
+        const msg = $('#backup-msg');
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const payload = parsed && parsed.data ? parsed.data : parsed;
+            if (!payload || typeof payload !== 'object' || !payload.rec) {
+              if (msg) msg.textContent = 'Invalid backup file.';
+              return;
+            }
+            makeSafetyCopy(P);
+            U = migrateUser(payload);
+            save();
+            applyTheme();
+            refresh();
+            if (msg) msg.textContent = 'Backup imported successfully.';
+          } catch (err) {
+            if (msg) msg.textContent = 'Could not parse JSON backup.';
+          }
+        };
+        reader.readAsText(file);
+        el.value = '';
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.enterSid) {
+      e.preventDefault();
+      const sid = e.target.dataset.enterSid;
+      const btn = document.querySelector(`[data-act="add-task"][data-sid="${sid}"]`);
+      if (btn) btn.click();
+    }
+  });
+
+  /* --- BOOT --- */
+  applyTheme();
+  render(0);
+  if (U && P) {
+    setTimeout(initFirebaseQuietly, 500);
+  }
+})();
 </script>
 </body>
 </html>
