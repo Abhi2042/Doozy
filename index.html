@@ -90,15 +90,33 @@ label{display:block;font-size:13px;font-weight:700;margin-top:12px}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
 .prep-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.03em;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .nav-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:800;background:var(--bad);color:#fff;vertical-align:middle}
-nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,540px);padding:7px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);display:flex;gap:4px;z-index:20}
+nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,640px);padding:6px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);display:flex;gap:3px;z-index:20}
 nav[hidden]{display:none}
-nav button{flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+nav button{flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:11px;padding:4px 2px;cursor:pointer}
 nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:3px}
 nav button[data-v="today"]:before{content:"◷"}
+nav button[data-v="plan24"]:before{content:"🕒"}
+nav button[data-v="goals"]:before{content:"🎯"}
 nav button[data-v="over"]:before{content:"▥"}
 nav button[data-v="backlog"]:before{content:"📋"}
 nav button[data-v="set"]:before{content:"⚙"}
 nav button.on{background:var(--acc);color:#071022}
+/* 24h Timetable styles */
+.tl24-bar{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:18px;margin:8px 0 4px}
+.tl24-seg{border-radius:4px;background:color-mix(in srgb,var(--line) 80%,var(--bg));cursor:pointer;transition:transform .1s}
+.tl24-seg.sel{outline:2px solid var(--ink);outline-offset:1px}
+.tl24-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:12px}
+.tl24-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tl24-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--card));color:var(--ink);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tl24-pill:active{transform:scale(.96)}
+.tl24-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tl24-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+@media(min-width:560px){.tl24-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tl24-cell{border:1.5px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;background:color-mix(in srgb,var(--bg) 75%,var(--card));cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+.tl24-cell.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.tl24-cell-hr{font-size:11px;font-weight:800;color:var(--mut)}
+.tl24-cell-lbl{font-size:11px;font-weight:700;line-height:1.2;word-break:break-word}
+.tl24-editor{margin-top:14px;padding:14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 6%,var(--card))}
 .modal-backdrop{position:fixed;inset:0;background:rgba(8,14,27,.68);backdrop-filter:blur(6px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px}
 @media(min-width:600px){.modal-backdrop{align-items:center}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px 22px}}
 .modal-box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:20px;box-shadow:0 20px 60px #0007}
@@ -118,6 +136,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <footer class="app-footer">Doozy · Daily Class Prep &amp; Backlog Partner</footer>
 <nav hidden>
   <button data-v="today" data-act="nav">Today</button>
+  <button data-v="plan24" data-act="nav">24h Plan</button>
+  <button data-v="goals" data-act="nav">Goals</button>
   <button data-v="over" data-act="nav">Progress</button>
   <button data-v="backlog" data-act="nav">Backlog</button>
   <button data-v="set" data-act="nav">Settings</button>
@@ -134,8 +154,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <path d="M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51" fill="none" stroke="url(#dz-grad)" stroke-width="7" stroke-linecap="round"/>
     <path d="M30 62 L34 66 L41 58" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M30 75 L34 79 L41 71" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="48" y1="62" x2="73" y2="62" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
-    <line x1="48" y1="75" x2="73" y2="75" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="48" y1="62" x2="73" y2='62' stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="48" y1="75" x2="73" y2='75' stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
     <path d="M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z" fill="url(#dz-grad)"/>
     <path d="M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z" fill="url(#dz-grad)"/>
   </svg>`;
@@ -192,12 +212,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     deletedMeta: {},
     backlogMonth: 'ALL',
     backlogSub: 'ALL',
+    goals: [],
+    goalFilterSub: 'ALL',
+    plan24: {},
     examModeEnabled: false,
     prepDaysI: 3,
     prepDaysII: 3,
     round2Enabled: false,
     round2DaysPerRotation: 14,
-    openaiKey: ''
+    geminiKey: ''
   });
 
   const LS = (k, v) => {
@@ -234,6 +257,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   const CustomSubForm = { open: false, sub: 'Pharmacology', customName: '', time: 'Evening Self-Study', firstTask: '' };
   const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
+  const GoalForm = { open: false, sub: 'Pathology', title: '', targetDate: '', milestones: '' };
+  const Plan24State = { date: new Date(TOD.getFullYear(), TOD.getMonth(), TOD.getDate()), selHour: 21 };
   let toastTimer = null;
 
   function toast(msg) {
@@ -252,6 +277,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     u.customSlots = u.customSlots && typeof u.customSlots === 'object' ? u.customSlots : {};
     u.meta = u.meta && typeof u.meta === 'object' ? u.meta : {};
     u.deletedMeta = u.deletedMeta && typeof u.deletedMeta === 'object' ? u.deletedMeta : {};
+    u.goals = Array.isArray(u.goals) ? u.goals : [];
+    u.goalFilterSub = u.goalFilterSub || 'ALL';
+    u.plan24 = u.plan24 && typeof u.plan24 === 'object' ? u.plan24 : {};
     Object.entries(u.notes).forEach(([dk, dayNotes]) => {
       if (!dayNotes || typeof dayNotes !== 'object') return;
       Object.entries(dayNotes).forEach(([sid, txt]) => {
@@ -279,195 +307,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
   }
 
-  // Silent Delta + Most-Advanced-State Cloud Sync
-  const FB_CFG = {
-    apiKey: "AIzaSyDwodSSW9-n4lg8LqCepiclq6qPLxBSOPI",
-    authDomain: "doozy-f4e35.firebaseapp.com",
-    projectId: "doozy-f4e35",
-    storageBucket: "doozy-f4e35.firebasestorage.app",
-    messagingSenderId: "17811722988",
-    appId: "1:17811722988:web:83cd26336e54306be70bc9"
-  };
-
-  let fbDb = null;
-  let unsubSync = null;
-  let pushTimer = null;
-  let syncPaused = false;
-  let lastSnapshotJson = '';
-  const STATUS_RANK = { '': 0, 'C': 1, 'A': 2, 'P': 3 };
-
-  function buildComparableSnapshot(u) {
-    return JSON.stringify({
-      cb: u.cb, pg: u.pg, tT: u.tT, tP: u.tP,
-      rec: u.rec, tasks: u.tasks, customSlots: u.customSlots,
-      examModeEnabled: u.examModeEnabled, prepDaysI: u.prepDaysI, prepDaysII: u.prepDaysII,
-      round2Enabled: u.round2Enabled, round2DaysPerRotation: u.round2DaysPerRotation
-    });
-  }
-
-  function mergeAdvancedState(localU, remoteU) {
-    const merged = hydrateUser(localU);
-    const rem = hydrateUser(remoteU);
-    let changed = false;
-
-    const allDates = new Set([...Object.keys(merged.rec), ...Object.keys(rem.rec), ...Object.keys(merged.tasks), ...Object.keys(rem.tasks), ...Object.keys(merged.customSlots), ...Object.keys(rem.customSlots)]);
-
-    allDates.forEach(dk => {
-      if (Array.isArray(rem.customSlots[dk])) {
-        if (!Array.isArray(merged.customSlots[dk])) merged.customSlots[dk] = [];
-        const existingIds = new Set(merged.customSlots[dk].map(x => x.id));
-        rem.customSlots[dk].forEach(cs => {
-          if (cs && cs.id && !existingIds.has(cs.id)) {
-            merged.customSlots[dk].push(cs);
-            changed = true;
-          }
-        });
-      }
-
-      const lRec = merged.rec[dk] || {};
-      const rRec = rem.rec[dk] || {};
-      const sids = new Set([...Object.keys(lRec), ...Object.keys(rRec)]);
-      sids.forEach(sid => {
-        const mk = `${dk}|${sid}`;
-        const lv = lRec[sid] || '';
-        const rv = rRec[sid] || '';
-        const lTs = (merged.meta[mk] && merged.meta[mk].ts) || 0;
-        const rTs = (rem.meta[mk] && rem.meta[mk].ts) || 0;
-        const lRank = STATUS_RANK[lv] || 0;
-        const rRank = STATUS_RANK[rv] || 0;
-        if (rRank > lRank || (rRank === lRank && rTs > lTs && rv !== lv)) {
-          if (!merged.rec[dk]) merged.rec[dk] = {};
-          merged.rec[dk][sid] = rv;
-          merged.meta[mk] = { ts: Math.max(lTs, rTs, Date.now()) };
-          changed = true;
-        }
-      });
-
-      const lTasksDay = merged.tasks[dk] || {};
-      const rTasksDay = rem.tasks[dk] || {};
-      const tSids = new Set([...Object.keys(lTasksDay), ...Object.keys(rTasksDay)]);
-      tSids.forEach(sid => {
-        const lList = Array.isArray(lTasksDay[sid]) ? lTasksDay[sid] : [];
-        const rList = Array.isArray(rTasksDay[sid]) ? rTasksDay[sid] : [];
-        const byId = new Map();
-        lList.forEach(t => { if (t && t.id) byId.set(t.id, { ...t }); });
-        rList.forEach(rt => {
-          if (!rt || !rt.id) return;
-          if (merged.deletedMeta[rt.id]) return;
-          const lt = byId.get(rt.id);
-          if (!lt) {
-            byId.set(rt.id, { ...rt });
-            changed = true;
-          } else {
-            const lr = STATUS_RANK[lt.st || ''] || 0;
-            const rr = STATUS_RANK[rt.st || ''] || 0;
-            const betterSt = rr > lr ? (rt.st || '') : (lt.st || '');
-            const betterText = (rt.ts || 0) > (lt.ts || 0) && rt.text ? rt.text : (lt.text || rt.text || '');
-            const maxTs = Math.max(lt.ts || 0, rt.ts || 0);
-            if (betterSt !== (lt.st || '') || betterText !== (lt.text || '')) {
-              byId.set(rt.id, { id: rt.id, text: betterText, st: betterSt, ts: maxTs });
-              changed = true;
-            }
-          }
-        });
-        if (byId.size > 0) {
-          if (!merged.tasks[dk]) merged.tasks[dk] = {};
-          merged.tasks[dk][sid] = Array.from(byId.values());
-        }
-      });
-    });
-
-    return { merged, changed };
-  }
-
-  function scheduleCloudPush() {
-    if (!U || !P || syncPaused || !fbDb) return;
-    const snap = buildComparableSnapshot(U);
-    if (snap === lastSnapshotJson) return;
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => pushDeltaToCloud(), 800);
-  }
-
-  async function pushDeltaToCloud() {
-    if (!U || !P || !fbDb) return;
-    try {
-      const snap = buildComparableSnapshot(U);
-      if (snap === lastSnapshotJson) return;
-      const docRef = fbDb.collection('doozy_users').doc(P);
-      const docSnap = await docRef.get();
-      let payload = U;
-      if (docSnap.exists) {
-        const { merged, changed } = mergeAdvancedState(U, docSnap.data());
-        if (changed) {
-          U = merged;
-          LS(profileKey(P), U);
-        }
-        payload = U;
-      }
-      await docRef.set(JSON.parse(JSON.stringify(payload)), { merge: true });
-      lastSnapshotJson = buildComparableSnapshot(U);
-    } catch (e) {
-      // Silent background sync fallback
-    }
-  }
-
-  function startCloudSync() {
-    if (unsubSync) { try { unsubSync(); } catch (e) {} unsubSync = null; }
-    if (!U || !P || !fbDb) return;
-    lastSnapshotJson = buildComparableSnapshot(U);
-    try {
-      const docRef = fbDb.collection('doozy_users').doc(P);
-      unsubSync = docRef.onSnapshot(snap => {
-        if (!snap.exists) {
-          pushDeltaToCloud();
-          return;
-        }
-        const { merged, changed } = mergeAdvancedState(U, snap.data());
-        if (changed) {
-          syncPaused = true;
-          U = merged;
-          LS(profileKey(P), U);
-          lastSnapshotJson = buildComparableSnapshot(U);
-          syncPaused = false;
-          refresh();
-        }
-      }, () => {});
-    } catch (e) {}
-  }
-
-  function loadFirebaseSafely() {
-    if (window.firebase && window.firebase.firestore) {
-      try {
-        if (!window.firebase.apps.length) window.firebase.initializeApp(FB_CFG);
-        fbDb = window.firebase.firestore();
-        if (U && P) startCloudSync();
-      } catch (e) {}
-      return;
-    }
-    const s1 = document.createElement('script');
-    s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
-    s1.async = true;
-    s1.onload = () => {
-      const s2 = document.createElement('script');
-      s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
-      s2.async = true;
-      s2.onload = () => {
-        try {
-          if (!window.firebase.apps.length) window.firebase.initializeApp(FB_CFG);
-          fbDb = window.firebase.firestore();
-          if (U && P) startCloudSync();
-        } catch (e) {}
-      };
-      document.head.appendChild(s2);
-    };
-    document.head.appendChild(s1);
-  }
-
   const save = () => {
     if (U && P) {
       makeSafetyCopy(P);
       LS(profileKey(P), U);
-      scheduleCloudPush();
     }
   };
 
@@ -694,7 +537,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   }
 
   function login() {
-    return `${brandHeader(false)}<h1>Welcome to Doozy</h1><small>Sign in to keep your daily class prep tasks and backlog synced across devices.</small><div class="card"><label for="ln">Your name</label><input id="ln" type="text" autocomplete="name" maxlength="40"><label for="lp">Phone number (Sync ID)</label><input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="le" role="alert"></div><button type="button" class="btn main" data-act="login">Continue</button></div><p class="m">Use the same 10-digit number on your iPhone and iPad to sync your tasks and backlog.</p>`;
+    return `${brandHeader(false)}<h1>Welcome to Doozy</h1><small>Sign in to keep your daily class prep tasks and backlog saved on this device.</small><div class="card"><label for="ln">Your name</label><input id="ln" type="text" autocomplete="name" maxlength="40"><label for="lp">Phone number (Profile ID)</label><input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="le" role="alert"></div><button type="button" class="btn main" data-act="login">Continue</button></div><p class="m">Your tasks, schedules, and backlog are stored offline on this device under your profile number.</p>`;
   }
 
   const grid = k => `<div class="grid">${BATCHES.map(l => `<button type="button" class="${U[k] === l ? 'on' : ''}" data-act="set-s" data-k="${k}" data-val="${l}">${l}</button>`).join('')}</div>`;
@@ -858,6 +701,236 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     return h;
   }
 
+  // --- 24-HOUR TIMETABLE TAB ---
+  const P24_TYPES = {
+    sleep: { label: 'Sleep', short: 'Sleep', cat: 'sleep', color: '#635bff', icon: '😴' },
+    classes: { label: 'Classes / Posting', short: 'Classes / Posting', cat: 'classes', color: '#0ea5e9', icon: '🎓' },
+    recreation: { label: 'Recreation / Rest', short: 'Recreation / Rest', cat: 'recreation', color: '#f59e0b', icon: '🎮' },
+    meals: { label: 'Meals & Routine', short: 'Meals & Routine', cat: 'routine', color: '#64748b', icon: '🍽️' },
+    qbank: { label: 'QBank / MCQs', short: 'QBank', cat: 'study', color: '#10b981', icon: '⚡' },
+    revision: { label: 'Active Revision', short: 'Revision', cat: 'study', color: '#14b8b8', icon: '🔁' },
+    patho: { label: 'Pathology', short: 'Patho', cat: 'study', color: '#d9467a', icon: '🔬' },
+    pharma: { label: 'Pharmacology', short: 'Pharma', cat: 'study', color: '#7c5cd6', icon: '💊' },
+    micro: { label: 'Microbiology', short: 'Micro', cat: 'study', color: '#2563eb', icon: '🦠' },
+    clinical: { label: 'Clinical / Final Yr', short: 'Clinical', cat: 'study', color: '#2f6fe0', icon: '🩺' }
+  };
+
+  function hourLabel12(h) {
+    if (h === 0) return '12 AM';
+    if (h < 12) return h + ' AM';
+    if (h === 12) return '12 PM';
+    return (h - 12) + ' PM';
+  }
+
+  function default24Day(d) {
+    const slots = {};
+    [0, 1, 2, 3, 4, 5, 6, 23].forEach(h => { slots[h] = { type: 'sleep', note: '' }; });
+    [7, 8, 13, 20].forEach(h => { slots[h] = { type: 'meals', note: '' }; });
+    [17, 18].forEach(h => { slots[h] = { type: 'recreation', note: '' }; });
+    const w = d.getDay();
+    if (w !== 0) {
+      const classHours = (w >= 1 && w <= 5) ? [9, 10, 11, 12, 14, 15, 16] : [9, 10, 11, 12, 14, 15, 16];
+      classHours.forEach(h => { slots[h] = { type: 'classes', note: '' }; });
+    }
+    return slots;
+  }
+
+  function get24Day(d) {
+    const dk = iso(d);
+    if (!U.plan24[dk]) {
+      U.plan24[dk] = default24Day(d);
+    }
+    return U.plan24[dk];
+  }
+
+  function plan24View() {
+    const d = Plan24State.date;
+    const dk = iso(d);
+    const daySlots = get24Day(d);
+    const selH = Plan24State.selHour;
+    const curSlot = daySlots[selH] || { type: '', note: '' };
+
+    let sleepH = 0, classH = 0, studyH = 0, recH = 0;
+    for (let h = 0; h < 24; h++) {
+      const s = daySlots[h];
+      if (!s || !s.type || !P24_TYPES[s.type]) continue;
+      const cat = P24_TYPES[s.type].cat;
+      if (cat === 'sleep') sleepH++;
+      else if (cat === 'classes') classH++;
+      else if (cat === 'study') studyH++;
+      else if (cat === 'recreation') recH++;
+    }
+
+    const barSegs = Array.from({ length: 24 }, (_, h) => {
+      const s = daySlots[h];
+      const meta = s && s.type ? P24_TYPES[s.type] : null;
+      const bg = meta ? meta.color : 'color-mix(in srgb, var(--line) 80%, var(--bg))';
+      return `<div class="tl24-seg ${h === selH ? 'sel' : ''}" style="background:${bg}" title="${hourLabel12(h)}: ${meta ? meta.label : 'Free'}" data-act="p24-sel" data-hr="${h}"></div>`;
+    }).join('');
+
+    const quickPills = ['sleep', 'classes', 'recreation', 'qbank', 'patho', 'pharma', 'micro'].map(k => {
+      const m = P24_TYPES[k];
+      return `<button type="button" class="tl24-pill" data-act="p24-quick" data-type="${k}">
+        <span class="tl24-dot" style="background:${m.color}"></span>${m.icon} ${esc(m.short)}
+      </button>`;
+    }).join('');
+
+    const gridCells = Array.from({ length: 24 }, (_, h) => {
+      const s = daySlots[h];
+      const meta = s && s.type ? P24_TYPES[s.type] : null;
+      const borderCol = h === selH ? 'var(--acc)' : (meta ? `color-mix(in srgb, ${meta.color} 55%, var(--line))` : 'var(--line)');
+      const bgCol = meta ? `color-mix(in srgb, ${meta.color} 14%, var(--card))` : 'color-mix(in srgb, var(--bg) 75%, var(--card))';
+      const txtCol = meta ? meta.color : 'var(--mut)';
+      return `<button type="button" class="tl24-cell ${h === selH ? 'sel' : ''}" style="border-color:${borderCol};background:${bgCol}" data-act="p24-sel" data-hr="${h}">
+        <span class="tl24-cell-hr">${hourLabel12(h)}</span>
+        <span class="tl24-cell-lbl" style="color:${txtCol}">${meta ? esc(meta.short) : '—'}</span>
+        ${s && s.note ? `<span style="font-size:9.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.note)}</span>` : ''}
+      </button>`;
+    }).join('');
+
+    const typeOpts = `<option value="" ${!curSlot.type ? 'selected' : ''}>— Free / Unassigned —</option>` +
+      Object.entries(P24_TYPES).map(([k, m]) => `<option value="${k}" ${curSlot.type === k ? 'selected' : ''}>${m.icon} ${esc(m.label)}</option>`).join('');
+
+    return `${brandHeader(false)}
+      <div class="nav" style="margin-top:4px">
+        <button type="button" class="ic" aria-label="Previous day" data-act="p24-go" data-n="-1">‹</button>
+        <div class="dt">
+          <b style="font-size:20px">${d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}</b><br>
+          <input type="date" value="${dk}" aria-label="Select 24h plan date" data-chg="p24-jump">
+        </div>
+        <button type="button" class="ic" aria-label="Next day" data-act="p24-go" data-n="1">›</button>
+      </div>
+
+      <div class="card">
+        <div class="tl24-bar">${barSegs}</div>
+        <div class="tl24-scale"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+
+        <div class="tiles" style="margin:10px 0 12px">
+          <div class="tile"><b style="color:#635bff">${sleepH}h</b><small>SLEEP</small></div>
+          <div class="tile"><b style="color:#0ea5e9">${classH}h</b><small>CLASSES</small></div>
+          <div class="tile"><b style="color:var(--ok)">${studyH}h</b><small>STUDY</small></div>
+          <div class="tile"><b style="color:#f59e0b">${recH}h</b><small>RECREATION</small></div>
+        </div>
+
+        <div class="tl24-pills">${quickPills}</div>
+
+        <div class="tl24-grid">${gridCells}</div>
+
+        <div class="tl24-editor">
+          <div class="row" style="align-items:center">
+            <div>
+              <div class="tm" style="color:var(--acc);margin-bottom:2px">SELECTED SLOT</div>
+              <b style="font-size:17px">${hourLabel12(selH)} – ${hourLabel12((selH + 1) % 24)}</b>
+            </div>
+            <span class="chip ${curSlot.type ? 'safe' : 'new'}">${curSlot.type && P24_TYPES[curSlot.type] ? P24_TYPES[curSlot.type].short : 'Open'}</span>
+          </div>
+          <select style="margin-top:10px" data-chg="p24-slot-type" data-hr="${selH}">${typeOpts}</select>
+          <input type="text" value="${esc(curSlot.note || '')}" placeholder="Optional focus note (e.g. Lights off by 11 PM, Cardio chapter)..." style="margin-top:8px" data-chg="p24-slot-note" data-hr="${selH}">
+        </div>
+
+        <div class="tools" style="margin-bottom:0">
+          <button type="button" class="btn" data-act="p24-reset">Reset Class &amp; Sleep</button>
+          <button type="button" class="btn" data-act="p24-copy-prev">Copy Previous Day</button>
+        </div>
+      </div>`;
+  }
+
+  // --- LONG-TERM GOALS TAB ---
+  function goalsView() {
+    const goals = U.goals || [];
+    const subCounts = {};
+    goals.forEach(g => { subCounts[g.sub] = (subCounts[g.sub] || 0) + 1; });
+    const allSubs = Array.from(new Set(Object.keys(SC).concat(goals.map(g => g.sub)))).sort();
+    const filterSub = (U.goalFilterSub && (U.goalFilterSub === 'ALL' || allSubs.includes(U.goalFilterSub))) ? U.goalFilterSub : 'ALL';
+    const filtered = goals.filter(g => filterSub === 'ALL' || g.sub === filterSub);
+
+    let h = `${brandHeader(false)}
+      <h1>Long-Term Goals</h1>
+      <small>Track subject tests, syllabus milestones, and exam targets</small>
+
+      <div class="card">
+        <label for="goal-sub-filter" style="margin-top:0">Filter by Subject</label>
+        <select id="goal-sub-filter" style="margin-top:8px" data-chg="set-s" data-k="goalFilterSub">
+          <option value="ALL" ${filterSub === 'ALL' ? 'selected' : ''}>All Subjects (${goals.length})</option>
+          ${allSubs.map(s => `<option value="${esc(s)}" ${filterSub === s ? 'selected' : ''}>${esc(s)} (${subCounts[s] || 0})</option>`).join('')}
+        </select>
+      </div>`;
+
+    if (GoalForm.open) {
+      h += `<div class="card" style="border:1.5px solid var(--acc)">
+        <div class="slot-hdr-row">
+          <h3>🎯 New Long-Term Goal / Upcoming Test</h3>
+          <button type="button" class="t-btn" data-act="close-goal-form">✕</button>
+        </div>
+        <label>Subject</label>
+        <select data-chg="gf-sub">
+          ${allSubs.map(s => `<option value="${esc(s)}" ${GoalForm.sub === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+        </select>
+        <label>Goal or Test Title</label>
+        <input type="text" value="${esc(GoalForm.title)}" placeholder="e.g. Pathology Part Completion Test / Robbins CVS + RS" data-chg="gf-title">
+        <label>Target Date (Optional)</label>
+        <input type="date" value="${esc(GoalForm.targetDate)}" style="width:100%" data-chg="gf-date">
+        <label>Chapter Milestones (comma or new-line separated)</label>
+        <textarea class="imp-textarea" style="min-height:80px" placeholder="Cell Injury, Inflammation, Hemodynamics, Neoplasia" data-chg="gf-ms">${esc(GoalForm.milestones)}</textarea>
+        <button type="button" class="btn main" data-act="save-goal">Save Goal</button>
+      </div>`;
+    } else {
+      h += `<button type="button" class="btn" style="width:100%;margin:8px 0;min-height:48px;border:1.5px dashed var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);font-size:14px" data-act="open-goal-form">+ Add Long-Term Goal or Upcoming Test</button>`;
+    }
+
+    if (!goals.length) {
+      h += `<div class="card" style="text-align:center;padding:34px 18px">
+        <div style="font-size:34px;margin-bottom:8px">🎯</div>
+        <h3>No Goals Added Yet</h3>
+        <small>Add upcoming tests or syllabus targets above and break them into chapter milestones.</small>
+      </div>`;
+      return h;
+    }
+
+    if (!filtered.length) {
+      h += `<div class="card"><h3>No goals for ${esc(filterSub)}</h3><small>Select "All Subjects" above to see your ${goals.length} saved goal${goals.length === 1 ? '' : 's'}.</small></div>`;
+      return h;
+    }
+
+    h += filtered.map(g => {
+      const ms = Array.isArray(g.milestones) ? g.milestones : [];
+      const doneCnt = ms.filter(m => m.done).length;
+      const pct = ms.length ? Math.round((doneCnt / ms.length) * 100) : (g.done ? 100 : 0);
+      let daysBadge = '';
+      if (g.targetDate) {
+        const diff = Math.round((parseIso(g.targetDate) - TOD) / 86400000);
+        const lbl = diff > 0 ? `${diff}d left` : diff === 0 ? 'Today' : `${Math.abs(diff)}d ago`;
+        daysBadge = `<span class="chip ${diff < 0 ? 'low' : diff <= 7 ? 'edge' : 'safe'}">${fd(parseIso(g.targetDate))} · ${lbl}</span>`;
+      }
+      return `<div class="card slot" style="--c:${SC[g.sub] || '#14a8b8'}">
+        <div class="slot-hdr-row">
+          <div>
+            <div class="tm">${esc(g.sub)} ${ms.length ? `· ${doneCnt}/${ms.length} milestones (${pct}%)` : ''}</div>
+            <h3>${esc(g.title)}</h3>
+            ${daysBadge ? `<div style="margin-top:6px">${daysBadge}</div>` : ''}
+          </div>
+          <button type="button" class="t-btn del" title="Delete goal" data-act="del-goal" data-gid="${g.id}">🗑</button>
+        </div>
+        ${ms.length ? `<div class="bar" style="--c:${SC[g.sub] || '#14a8b8'}"><i style="width:${pct}%"></i></div>` : ''}
+        <div class="agenda-box">
+          ${ms.length ? `<div class="task-list">${ms.map(m => `
+            <div class="task-item ${m.done ? 'st-done' : ''}">
+              <input type="checkbox" ${m.done ? 'checked' : ''} data-chg="toggle-goal-ms" data-gid="${g.id}" data-mid="${m.id}">
+              <span class="task-inp" style="${m.done ? 'text-decoration:line-through;color:var(--mut)' : ''}">${esc(m.text)}</span>
+              <button type="button" class="t-btn del" data-act="del-goal-ms" data-gid="${g.id}" data-mid="${m.id}">✕</button>
+            </div>
+          `).join('')}</div>` : `<small style="display:block;margin-bottom:4px">Add chapter milestones below to track completion progress.</small>`}
+          <div class="add-task-row">
+            <input type="text" id="new-ms-${g.id}" placeholder="+ Add chapter or syllabus milestone..." data-enter-gid="${g.id}">
+            <button type="button" data-act="add-goal-ms" data-gid="${g.id}">+ Add</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return h;
+  }
+
   function card(o) {
     const msg = o.h === 0
       ? `${o.tot} scheduled classes in timetable.`
@@ -976,7 +1049,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   function sett() {
     return `${brandHeader(false)}<h1>Settings</h1>
       <div class="card">
-        <div class="set"><div><b>${esc(U.name)}</b><br><small>Sync ID ending ${P.slice(-4)}</small></div><button type="button" class="btn" style="flex:none;padding:10px 16px" data-act="logout">Log out</button></div>
+        <div class="set"><div><b>${esc(U.name)}</b><br><small>Profile ending ${P.slice(-4)}</small></div><button type="button" class="btn" style="flex:none;padding:10px 16px" data-act="logout">Log out</button></div>
         <div class="set" style="display:block"><b>Clinical posting batch</b>${grid('cb')}</div>
         <div class="set" style="display:block"><b>Practical group</b>${pgSeg()}<small style="display:block;margin-top:8px">Determines which practical batch (Group A or B) loads for 2–4 PM.</small></div>
         <div class="set"><b>Theory prep goal</b><div><input type="number" min="1" max="100" value="${U.tT}" data-chg="set-t" data-k="tT"> %</div></div>
@@ -1023,21 +1096,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div class="set" style="display:block;border-bottom:0"><b>Theme</b><div class="seg" style="margin-top:8px">${['auto', 'light', 'dark', 'oled'].map(t => `<button type="button" class="${U.theme === t ? 'on' : ''}" data-act="set-s" data-k="theme" data-val="${t}">${t === 'oled' ? 'OLED' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
       </div>
 
-      <div class="card">
-        <b>☁️ iPhone &amp; iPad Cloud Sync</b><br>
-        <small>Changes sync automatically in the background using the most advanced state for phone ${P.slice(-4)}.</small>
-        <div class="tools"><button type="button" class="btn" data-act="sync-now">Sync Now</button></div>
-      </div>
-
-      <div class="card">
-        <b>🤖 Optional OpenAI API Key (For In-App AI Extractor)</b><br>
-        <small>Leave blank to use Doozy's built-in AI photo/PDF extractor with zero setup, or paste your own OpenAI key (<code>sk-...</code>) stored locally on this device.</small>
-        <input type="password" value="${esc(U.openaiKey || '')}" placeholder="sk-..." data-chg="set-s" data-k="openaiKey">
+      <div class="card" style="border:1.5px solid var(--acc)">
+        <b>✨ Gemini API Key (For Photo &amp; PDF Schedule Scanner)</b><br>
+        <small>Paste a free Google AI Studio API key (<code>AIza...</code>) so Doozy can scan timetable photos and PDFs directly on GitHub Pages or your phone. Stored locally on this device.</small>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <input type="password" value="${esc(U.geminiKey || '')}" placeholder="AIza..." style="margin-top:0" data-chg="set-s" data-k="geminiKey">
+          <button type="button" class="btn" style="flex:none;padding:0 14px" data-act="test-gemini-key">Test Key</button>
+        </div>
+        <small id="gemini-key-msg" role="status" style="display:block;margin-top:6px"></small>
       </div>
 
       <div class="card">
         <b>Backup and transfer</b><br>
-        <small>Export a JSON backup or import one from another device.</small>
+        <small>Export a JSON backup to transfer progress between your iPhone and iPad, or import an existing backup.</small>
         <div class="tools"><button type="button" class="btn" data-act="export">Export data</button><button type="button" class="btn" data-act="trigger-import">Import data</button></div>
         <input id="import-file" type="file" accept=".json,application/json" style="display:none" data-chg="import-file">
         <div class="tools"><button type="button" class="btn" data-act="restore">Restore previous local copy</button></div>
@@ -1051,8 +1122,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </div>`;
   }
 
-  // --- SMART SCHEDULE IMPORTER (IN-APP AI PHOTO/PDF + CHATGPT JSON) ---
-  function buildChatGptPrompt() {
+  // --- SMART SCHEDULE IMPORTER (GEMINI AI PHOTO/PDF + JSON) ---
+  function buildGeminiPrompt() {
     const pg = (U && U.pg) || 'A';
     const cb = (U && U.cb) || 'A';
     return `Extract the class schedule from this timetable image or PDF into a pure JSON array (no markdown fences, no commentary).
@@ -1147,104 +1218,153 @@ Rules:
     });
   }
 
-  async function extractScheduleWithAI(file) {
+  function parseJsonInput(rawText) {
+    let cleaned = String(rawText || '').trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const firstBracket = cleaned.indexOf('[');
+    const lastBracket = cleaned.lastIndexOf(']');
+    if (firstBracket >= 0 && lastBracket > firstBracket) {
+      cleaned = cleaned.slice(firstBracket, lastBracket + 1);
+    }
+    const parsed = JSON.parse(cleaned);
+    const rawEntries = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.classes) ? parsed.classes : (parsed && Array.isArray(parsed.schedule) ? parsed.schedule : null));
+    if (!rawEntries) throw new Error('Expected a JSON array of class objects.');
+    return normalizeImportedEntries(rawEntries);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const commaIdx = res.indexOf(',');
+        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function discoverGeminiModels(apiKey) {
+    const fallback = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-pro', 'gemini-flash-latest'];
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) return { models: fallback, listError: await res.json().catch(() => ({})) };
+      const data = await res.json();
+      const available = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|aqa/i.test(name));
+      if (!available.length) return { models: fallback, listError: null };
+      const preferredOrder = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-pro', 'gemini-flash-latest'];
+      const sorted = [
+        ...preferredOrder.filter(p => available.includes(p)),
+        ...available.filter(a => !preferredOrder.includes(a) && /flash/i.test(a)),
+        ...available.filter(a => !preferredOrder.includes(a) && !/flash/i.test(a))
+      ];
+      return { models: sorted.slice(0, 5), listError: null };
+    } catch (e) {
+      return { models: fallback, listError: null };
+    }
+  }
+
+  async function extractScheduleWithGemini(file) {
     if (!file) return;
     Importer.busy = true;
     Importer.items = [];
-    Importer.status = `Reading "${file.name}" and generating schedule JSON...`;
+    Importer.status = `Reading "${file.name}" with Gemini and generating schedule JSON...`;
     renderImporterModal();
 
     try {
+      const apiKey = (U && U.geminiKey || '').trim().replace(/^["']|["']$/g, '');
+      if (!apiKey) {
+        throw new Error('Paste your free Gemini API key (from aistudio.google.com/apikey) in Settings → Gemini API Key first.');
+      }
+
       const base64Data = await fileToBase64(file);
       const mimeType = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/png');
-      const promptText = buildChatGptPrompt();
-      const userOpenAiKey = (U && U.openaiKey || '').trim();
+      const promptText = buildGeminiPrompt();
 
-      let rawJsonText = '';
-
-      if (userOpenAiKey && userOpenAiKey.startsWith('sk-')) {
-        if (!mimeType.startsWith('image/')) {
-          throw new Error('OpenAI key mode supports image screenshots (PNG/JPG). For PDFs, leave the OpenAI key blank in Settings to use built-in multimodal extraction or use the ChatGPT JSON tab.');
-        }
-        const resp = await fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${userOpenAiKey}`
-          },
-          body: JSON.stringify({
-            model: 'gpt-4o-mini',
-            messages: [{
-              role: 'user',
-              content: [
-                { type: 'text', text: promptText },
-                { type: 'image_url', image_url: { url: `data:${mimeType};base64,${base64Data}` } }
-              ]
-            }],
-            temperature: 0.1
-          })
-        });
-        if (!resp.ok) {
-          const errData = await resp.json().catch(() => ({}));
-          throw new Error(errData?.error?.message || `OpenAI API error (${resp.status})`);
-        }
-        const data = await resp.json();
-        rawJsonText = data?.choices?.[0]?.message?.content || '';
-      } else {
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const payload = {
-          contents: [{
-            role: 'user',
-            parts: [
-              { text: promptText },
-              { inlineData: { mimeType, data: base64Data } }
-            ]
-          }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'ARRAY',
-              items: {
-                type: 'OBJECT',
-                properties: {
-                  date: { type: 'STRING' },
-                  subject: { type: 'STRING' },
-                  time: { type: 'STRING' },
-                  topic: { type: 'STRING' }
-                },
-                required: ['date', 'subject', 'time', 'topic']
-              }
+      const payloadWithSchema = {
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: promptText },
+            { inlineData: { mimeType, data: base64Data } }
+          ]
+        }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                date: { type: 'STRING' },
+                subject: { type: 'STRING' },
+                time: { type: 'STRING' },
+                topic: { type: 'STRING' }
+              },
+              required: ['date', 'subject', 'time', 'topic']
             }
           }
-        };
+        }
+      };
 
-        let resp = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
+      const payloadPlain = {
+        contents: payloadWithSchema.contents
+      };
+
+      const { models, listError } = await discoverGeminiModels(apiKey);
+      if (listError?.error?.message && /API key not valid|API_KEY_INVALID/i.test(listError.error.message)) {
+        throw new Error('Invalid API key: Please copy a fresh key starting with AIza... from aistudio.google.com/apikey.');
+      }
+
+      let resp = null;
+      let errBody = {};
+      let lastErrorMsg = '';
+
+      for (const model of models) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        for (const bodyObj of [payloadWithSchema, payloadPlain]) {
           resp = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(bodyObj)
           });
-          if (resp.ok || (resp.status !== 429 && resp.status < 500)) break;
-          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+          if (resp.ok) break;
+          errBody = await resp.json().catch(() => ({}));
+          lastErrorMsg = errBody?.error?.message || lastErrorMsg;
+          // Only retry without schema on 400 (schema unsupported by model)
+          if (resp.status !== 400) break;
         }
-        if (!resp || !resp.ok) {
-          throw new Error('Could not reach the built-in AI extractor right now. You can use the ChatGPT JSON tab anytime.');
-        }
-        const result = await resp.json();
-        rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (resp && resp.ok) break;
+        if (resp && (resp.status === 401 || resp.status === 403)) break;
       }
 
+      if (!resp || !resp.ok) {
+        const apiMsg = errBody?.error?.message || lastErrorMsg || '';
+        if (resp?.status === 403 || /permission/i.test(apiMsg)) {
+          throw new Error(`Google API 403 Error: ${apiMsg || 'Permission denied.'} — Ensure you created this key at aistudio.google.com/apikey (not Firebase) and that "Generative Language API" is enabled.`);
+        }
+        throw new Error(apiMsg || `Gemini request failed (${resp ? resp.status : 'network error'}).`);
+      }
+
+      const result = await resp.json();
+      const parts = result?.candidates?.[0]?.content?.parts || [];
+      const rawJsonText = parts.map(p => p.text || '').join('\n').trim();
+      if (!rawJsonText) {
+        throw new Error('Gemini returned an empty response. Try a clearer image or use the Paste JSON tab.');
+      }
       Importer.jsonText = rawJsonText;
-      const matched = parseChatGptJsonInput(rawJsonText);
+      const matched = parseJsonInput(rawJsonText);
       Importer.items = matched;
       Importer.status = matched.length
-        ? `✨ AI generated JSON & matched ${matched.length} class item${matched.length === 1 ? '' : 's'} for Group ${U.pg}:`
-        : 'No valid class entries found for your batch/group in that file.';
+        ? `✨ Gemini extracted JSON & matched ${matched.length} class item${matched.length === 1 ? '' : 's'} for Group ${U.pg}:`
+        : 'Gemini read the file, but no classes matched your batch/group.';
     } catch (err) {
       Importer.items = [];
-      Importer.status = err && err.message ? err.message : 'Extraction failed. Please try again or paste JSON in the ChatGPT JSON tab.';
+      Importer.status = err && err.message ? err.message : 'Extraction failed. Check your Gemini API key in Settings or paste JSON manually.';
     }
 
     Importer.busy = false;
@@ -1267,39 +1387,39 @@ Rules:
           <div class="slot-hdr-row">
             <div>
               <h3 style="font-size:19px">📥 Smart Schedule Importer</h3>
-              <small>Generate JSON automatically from a Photo/PDF in-app, or paste JSON from ChatGPT.</small>
+              <small>Scan a timetable Photo or PDF directly with Gemini, or paste JSON.</small>
             </div>
             <button type="button" class="t-btn" data-act="close-importer">✕</button>
           </div>
 
           <div class="seg" style="margin-top:12px">
-            <button type="button" class="${isAi ? 'on' : ''}" data-act="imp-tab" data-tab="ai-scan">🤖 In-App AI (Photo/PDF)</button>
-            <button type="button" class="${!isAi ? 'on' : ''}" data-act="imp-tab" data-tab="chatgpt">✨ ChatGPT JSON</button>
+            <button type="button" class="${isAi ? 'on' : ''}" data-act="imp-tab" data-tab="ai-scan">✨ Gemini AI (Photo/PDF)</button>
+            <button type="button" class="${!isAi ? 'on' : ''}" data-act="imp-tab" data-tab="json-paste">📋 Paste / Upload JSON</button>
           </div>
 
           ${isAi ? `
             <div style="margin-top:12px">
               <label for="imp-ai-in" style="margin-top:0">Upload Schedule Photo or PDF</label>
-              <small>Automatically reads your timetable image or PDF, generates the JSON internally for <b>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</b>, and populates your 1-day-ahead checklist.</small>
+              <small>Gemini reads your timetable image or multi-page PDF natively, generates the JSON internally for <b>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</b>, and populates your 1-day-ahead checklist.</small>
               <div style="display:flex;gap:8px;margin-top:10px">
-                <button type="button" class="btn main" style="margin-top:0" ${Importer.busy ? 'disabled' : ''} data-act="trigger-ai-file">${Importer.busy ? '⏳ Analyzing Schedule...' : '📷 Choose Photo or PDF'}</button>
+                <button type="button" class="btn main" style="margin-top:0" ${Importer.busy ? 'disabled' : ''} data-act="trigger-ai-file">${Importer.busy ? '⏳ Gemini is reading schedule...' : '📷 Choose Photo or PDF'}</button>
               </div>
               <input id="imp-ai-in" type="file" accept="image/*,application/pdf,.pdf" style="display:none" data-chg="imp-ai-file">
               <div class="prompt-preview" style="margin-top:10px">
-                ${(U && U.openaiKey) ? '🔑 Using your custom OpenAI API key from Settings (supports image screenshots).' : '✨ Built-in AI JSON generator active (supports both photos and PDFs). Optional: add an OpenAI API key in Settings if you prefer using your own key.'}
+                ${(U && U.geminiKey) ? '🔑 Gemini API key configured — supports both images and PDFs natively.' : '💡 Tip: If running on GitHub Pages, paste your free Google AI Studio Gemini API key in <b>Settings</b> first.'}
               </div>
             </div>
           ` : `
             <div style="margin-top:12px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <b style="font-size:13px">Step 1: Copy prompt &amp; send with photo/PDF to ChatGPT</b>
-                <button type="button" class="btn-scan" data-act="copy-gpt-prompt">📋 Copy Prompt for ChatGPT</button>
+                <b style="font-size:13px">Step 1: Copy prompt &amp; send with photo/PDF to Gemini</b>
+                <button type="button" class="btn-scan" data-act="copy-gpt-prompt">📋 Copy Prompt for Gemini</button>
               </div>
               <div class="prompt-preview">
                 Tailored for <b>Batch ${esc(U.cb)} · Group ${esc(U.pg)}</b> — automatically filters your practical group, handles out-of-order columns, and ignores notice issue dates.
               </div>
 
-              <label for="imp-json-box" style="margin-top:12px">Step 2: Paste ChatGPT's JSON reply (or upload .json)</label>
+              <label for="imp-json-box" style="margin-top:12px">Step 2: Paste Gemini's JSON reply (or upload .json)</label>
               <textarea id="imp-json-box" class="imp-textarea" placeholder='[{"date":"2026-12-01","subject":"Microbiology","time":"9:00-10:00 am","topic":"MI 1.1 Hypersensitivity I & II"}]' data-chg="imp-json-text">${esc(Importer.jsonText)}</textarea>
               <div style="display:flex;gap:8px;margin-top:8px">
                 <button type="button" class="btn main" style="margin-top:0" data-act="parse-json">Parse &amp; Preview</button>
@@ -1356,7 +1476,7 @@ Rules:
     if (nav) nav.hidden = !on;
     const v = $('#v');
     if (v) {
-      v.innerHTML = !U ? login() : !U.done ? setup() : view === 'today' ? today() : view === 'over' ? over() : view === 'backlog' ? backlogView() : sett();
+      v.innerHTML = !U ? login() : !U.done ? setup() : view === 'today' ? today() : view === 'plan24' ? plan24View() : view === 'goals' ? goalsView() : view === 'over' ? over() : view === 'backlog' ? backlogView() : sett();
     }
     const blCount = on ? getBacklogItems().length : 0;
     document.querySelectorAll('nav button').forEach(b => {
@@ -1407,7 +1527,6 @@ Rules:
         LS('mbbs-cur', p);
         save();
         theme();
-        startCloudSync();
         render();
         break;
       }
@@ -1546,6 +1665,110 @@ Rules:
         refresh();
         break;
       }
+      // --- 24H PLANNER ACTIONS ---
+      case 'p24-go': {
+        Plan24State.date = addDays(Plan24State.date, parseInt(btn.dataset.n, 10) || 0);
+        render();
+        break;
+      }
+      case 'p24-sel': {
+        Plan24State.selHour = parseInt(btn.dataset.hr, 10) || 0;
+        refresh();
+        break;
+      }
+      case 'p24-quick': {
+        const dk = iso(Plan24State.date);
+        const daySlots = get24Day(Plan24State.date);
+        const hr = Plan24State.selHour;
+        const t = btn.dataset.type;
+        const curT = daySlots[hr] && daySlots[hr].type;
+        daySlots[hr] = { type: curT === t ? '' : t, note: (daySlots[hr] && daySlots[hr].note) || '' };
+        U.plan24[dk] = daySlots;
+        save();
+        refresh();
+        break;
+      }
+      case 'p24-reset': {
+        const dk = iso(Plan24State.date);
+        U.plan24[dk] = default24Day(Plan24State.date);
+        save();
+        refresh();
+        toast('Reset to default Class & Sleep');
+        break;
+      }
+      case 'p24-copy-prev': {
+        const prevD = addDays(Plan24State.date, -1);
+        const prevSlots = get24Day(prevD);
+        U.plan24[iso(Plan24State.date)] = JSON.parse(JSON.stringify(prevSlots));
+        save();
+        refresh();
+        toast('Copied schedule from ' + fd(prevD));
+        break;
+      }
+      // --- LONG-TERM GOALS ACTIONS ---
+      case 'open-goal-form':
+        GoalForm.open = true;
+        refresh();
+        break;
+      case 'close-goal-form':
+        GoalForm.open = false;
+        refresh();
+        break;
+      case 'save-goal': {
+        const title = GoalForm.title.trim();
+        if (!title) { toast('Enter a goal or test title'); return; }
+        const rawLines = GoalForm.milestones.split(/\r?\n|,/).map(s => s.trim()).filter(Boolean);
+        const milestones = rawLines.map((txt, idx) => ({
+          id: 'm_' + Date.now().toString(36) + '_' + idx,
+          text: txt,
+          done: false
+        }));
+        U.goals.unshift({
+          id: 'g_' + Date.now().toString(36),
+          sub: GoalForm.sub,
+          title,
+          targetDate: GoalForm.targetDate || '',
+          milestones
+        });
+        GoalForm.open = false;
+        GoalForm.title = '';
+        GoalForm.targetDate = '';
+        GoalForm.milestones = '';
+        save();
+        refresh();
+        toast('Goal added!');
+        break;
+      }
+      case 'del-goal': {
+        const gid = btn.dataset.gid;
+        U.goals = (U.goals || []).filter(g => g.id !== gid);
+        save();
+        refresh();
+        break;
+      }
+      case 'add-goal-ms': {
+        const gid = btn.dataset.gid;
+        const inp = document.getElementById('new-ms-' + gid);
+        const txt = inp && inp.value.trim();
+        const goal = (U.goals || []).find(g => g.id === gid);
+        if (goal && txt) {
+          if (!Array.isArray(goal.milestones)) goal.milestones = [];
+          goal.milestones.push({ id: 'm_' + Date.now().toString(36), text: txt, done: false });
+          save();
+          refresh();
+        }
+        break;
+      }
+      case 'del-goal-ms': {
+        const { gid, mid } = btn.dataset;
+        const goal = (U.goals || []).find(g => g.id === gid);
+        if (goal && Array.isArray(goal.milestones)) {
+          goal.milestones = goal.milestones.filter(m => m.id !== mid);
+          save();
+          refresh();
+        }
+        break;
+      }
       case 'resolve-backlog': {
         const { kind, dt, sid, tid } = btn.dataset;
         if (kind === 'task') {
@@ -1590,7 +1813,7 @@ Rules:
         renderImporterModal();
         break;
       case 'copy-gpt-prompt': {
-        const prompt = buildChatGptPrompt();
+        const prompt = buildGeminiPrompt();
         const ta = document.createElement('textarea');
         ta.value = prompt;
         ta.style.position = 'fixed';
@@ -1599,19 +1822,19 @@ Rules:
         ta.select();
         try { document.execCommand('copy'); } catch (err) {}
         ta.remove();
-        toast('Prompt copied! Paste it in ChatGPT with your schedule.');
+        toast('Prompt copied! Paste it in Gemini with your schedule.');
         break;
       }
       case 'parse-json': {
         try {
-          const matched = parseChatGptJsonInput(Importer.jsonText);
+          const matched = parseJsonInput(Importer.jsonText);
           Importer.items = matched;
           Importer.status = matched.length
             ? `Matched ${matched.length} class item${matched.length === 1 ? '' : 's'}. Review and tap Add:`
             : 'No valid class entries found in that JSON.';
         } catch (err) {
           Importer.items = [];
-          Importer.status = 'Invalid JSON format. Make sure you copied the full JSON array from ChatGPT.';
+          Importer.status = 'Invalid JSON format. Make sure you copied the full JSON array.';
         }
         renderImporterModal();
         break;
@@ -1624,6 +1847,27 @@ Rules:
       case 'trigger-ai-file': {
         const inp = $('#imp-ai-in');
         if (inp) inp.click();
+        break;
+      }
+      case 'test-gemini-key': {
+        const msg = $('#gemini-key-msg');
+        const key = (U && U.geminiKey || '').trim().replace(/^["']|["']$/g, '');
+        if (!key) {
+          if (msg) { msg.style.color = 'var(--bad)'; msg.textContent = 'Enter a Gemini API key (AIza...) first.'; }
+          return;
+        }
+        if (msg) { msg.style.color = 'var(--acc)'; msg.textContent = 'Testing key with Google AI Studio...'; }
+        discoverGeminiModels(key).then(({ models, listError }) => {
+          const m = $('#gemini-key-msg');
+          if (!m) return;
+          if (listError?.error?.message) {
+            m.style.color = 'var(--bad)';
+            m.textContent = '❌ ' + listError.error.message;
+          } else {
+            m.style.color = 'var(--ok)';
+            m.textContent = '✅ Key works! Available models: ' + models.join(', ');
+          }
+        });
         break;
       }
       case 'apply-import': {
@@ -1656,10 +1900,6 @@ Rules:
         toast(`Added ${addedCount} task${addedCount === 1 ? '' : 's'} to your 1-day-ahead schedule!`);
         break;
       }
-      case 'sync-now':
-        pushDeltaToCloud();
-        toast('Sync checked');
-        break;
       case 'export': {
         if (!U) return;
         const backup = { app: 'doozy-study', formatVersion: 3, schemaVersion: DATA_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data: U };
@@ -1710,13 +1950,14 @@ Rules:
         U.tasks = {};
         U.customSlots = {};
         U.meta = {};
+        U.goals = [];
+        U.plan24 = {};
         armed = false;
         save();
         refresh();
         toast('All data cleared');
         break;
       case 'logout':
-        if (unsubSync) { try { unsubSync(); } catch (err) {} unsubSync = null; }
         LS('mbbs-cur', null);
         U = null;
         P = '';
@@ -1754,8 +1995,57 @@ Rules:
       case 'set-s':
         U[el.dataset.k] = el.value;
         save();
-        if (view === 'backlog') refresh();
+        if (view === 'backlog' || view === 'goals') refresh();
         break;
+      case 'p24-jump':
+        if (el.value) {
+          Plan24State.date = parseIso(el.value);
+          render();
+        }
+        break;
+      case 'p24-slot-type': {
+        const dk = iso(Plan24State.date);
+        const daySlots = get24Day(Plan24State.date);
+        const hr = parseInt(el.dataset.hr, 10) || 0;
+        daySlots[hr] = { type: el.value, note: (daySlots[hr] && daySlots[hr].note) || '' };
+        U.plan24[dk] = daySlots;
+        save();
+        refresh();
+        break;
+      }
+      case 'p24-slot-note': {
+        const dk = iso(Plan24State.date);
+        const daySlots = get24Day(Plan24State.date);
+        const hr = parseInt(el.dataset.hr, 10) || 0;
+        daySlots[hr] = { type: (daySlots[hr] && daySlots[hr].type) || '', note: el.value.trim() };
+        U.plan24[dk] = daySlots;
+        save();
+        refresh();
+        break;
+      }
+      case 'gf-sub':
+        GoalForm.sub = el.value;
+        break;
+      case 'gf-title':
+        GoalForm.title = el.value;
+        break;
+      case 'gf-date':
+        GoalForm.targetDate = el.value;
+        break;
+      case 'gf-ms':
+        GoalForm.milestones = el.value;
+        break;
+      case 'toggle-goal-ms': {
+        const { gid, mid } = el.dataset;
+        const goal = (U.goals || []).find(g => g.id === gid);
+        const ms = goal && Array.isArray(goal.milestones) && goal.milestones.find(m => m.id === mid);
+        if (ms) {
+          ms.done = !!el.checked;
+          save();
+          refresh();
+        }
+        break;
+      }
       case 'set-t':
         U[el.dataset.k] = Math.max(0, +el.value || 0);
         save();
@@ -1789,7 +2079,7 @@ Rules:
         r.onload = () => {
           Importer.jsonText = String(r.result || '');
           try {
-            const matched = parseChatGptJsonInput(Importer.jsonText);
+            const matched = parseJsonInput(Importer.jsonText);
             Importer.items = matched;
             Importer.status = matched.length ? `Matched ${matched.length} class items:` : 'No valid class entries found.';
           } catch (err) {
@@ -1803,7 +2093,7 @@ Rules:
         break;
       }
       case 'imp-ai-file':
-        if (el.files && el.files[0]) extractScheduleWithAI(el.files[0]);
+        if (el.files && el.files[0]) extractScheduleWithGemini(el.files[0]);
         el.value = '';
         break;
       case 'imp-chk': {
@@ -1874,9 +2164,11 @@ Rules:
   });
 
   document.addEventListener('input', e => {
-    if (e.target && e.target.dataset.chg === 'imp-json-text') {
-      Importer.jsonText = e.target.value;
-    }
+    if (!e.target) return;
+    const chg = e.target.dataset.chg;
+    if (chg === 'imp-json-text') Importer.jsonText = e.target.value;
+    else if (chg === 'gf-title') GoalForm.title = e.target.value;
+    else if (chg === 'gf-ms') GoalForm.milestones = e.target.value;
   });
 
   document.addEventListener('keydown', e => {
@@ -1888,12 +2180,22 @@ Rules:
         save();
         refresh();
       }
+    } else if (e.key === 'Enter' && e.target && e.target.dataset.enterGid) {
+      e.preventDefault();
+      const gid = e.target.dataset.enterGid;
+      const txt = e.target.value.trim();
+      const goal = (U.goals || []).find(g => g.id === gid);
+      if (goal && txt) {
+        if (!Array.isArray(goal.milestones)) goal.milestones = [];
+        goal.milestones.push({ id: 'm_' + Date.now().toString(36), text: txt, done: false });
+        save();
+        refresh();
+      }
     }
   });
 
   theme();
   render();
-  setTimeout(loadFirebaseSafely, 300);
 })();
 </script>
 </body>
