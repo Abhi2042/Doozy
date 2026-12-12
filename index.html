@@ -57,6 +57,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 .t-btn.on-p{background:var(--ok);border-color:var(--ok);color:#04180f}
 .t-btn.on-a{background:var(--bad);border-color:var(--bad);color:#fff}
 .t-btn.del{color:var(--mut);font-size:13px}
+.t-more{flex:none;padding:3px 7px;border-radius:7px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.t-more:active{transform:scale(.96)}
 .add-task-row{display:flex;gap:6px;margin-top:8px}
 .add-task-row input{flex:1;padding:8px 10px;font-size:13.5px;border-radius:10px}
 .add-task-row button{padding:0 13px;border-radius:10px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -271,6 +273,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   const CustomSubForm = { open: false, sub: 'Pharmacology', customName: '', time: 'Evening Self-Study', firstTask: '' };
   const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
+  const TaskDetailModal = { open: false, dt: '', sid: '', tid: '', sub: '', time: '', text: '' };
   const GoalForm = { open: false, sub: 'Pathology', title: '', targetDate: '', milestones: '' };
   const Plan24State = { selDow: TOD.getDay(), selHour: 18 };
   let toastTimer = null;
@@ -567,14 +570,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     const doneTasks = tasks.filter(t => t.st === 'P').length;
 
     const tasksMarkup = tasks.length
-      ? `<div class="task-list">${tasks.map(tk => `
+      ? `<div class="task-list">${tasks.map(tk => {
+          const isLong = String(tk.text || '').length > 34 || /\n/.test(String(tk.text || ''));
+          return `
           <div class="task-item ${tk.st === 'P' ? 'st-done' : tk.st === 'A' ? 'st-miss' : ''}">
             <input type="text" class="task-inp" value="${esc(tk.text)}" placeholder="Task description..." data-chg="edit-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}">
+            ${isLong ? `<button type="button" class="t-more" title="View full task description" data-act="open-task-detail" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}" data-sub="${esc(s.sub)}" data-time="${esc(s.t)}">Show more</button>` : ''}
             <button type="button" class="t-btn ${tk.st === 'P' ? 'on-p' : ''}" title="Mark Done" data-act="toggle-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}" data-st="P">✓</button>
             <button type="button" class="t-btn ${tk.st === 'A' ? 'on-a' : ''}" title="Didn't finish (send to Backlog)" data-act="toggle-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}" data-st="A">✕</button>
             <button type="button" class="t-btn del" title="Delete task" data-act="del-task" data-dt="${classIso}" data-sid="${s.id}" data-tid="${tk.id}">🗑</button>
           </div>
-        `).join('')}</div>`
+        `;
+        }).join('')}</div>`
       : `<small style="display:block;margin-bottom:4px">No specific tasks added yet. Add topics below or mark the whole class slot.</small>`;
 
     const inner = `
@@ -1097,6 +1104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     h += filtered.map(it => {
       const dLabel = it.dateObj.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       const tyLabel = it.ty === 'T' ? 'Theory' : it.ty === 'P' ? 'Practical' : 'Clinical';
+      const isLong = it.kind === 'task' && (String(it.note || '').length > 42 || /\n/.test(String(it.note || '')));
       return `<div class="card slot" style="--c:${SC[it.sub] || '#c43c45'}">
         <div class="row">
           <div>
@@ -1105,7 +1113,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
         </div>
         ${it.kind === 'task'
-          ? `<input type="text" value="${esc(it.note)}" style="margin-top:8px" data-chg="edit-task" data-dt="${it.dateIso}" data-sid="${it.slotId}" data-tid="${it.taskId}">`
+          ? `<div style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <input type="text" value="${esc(it.note)}" style="flex:1;min-width:0" data-chg="edit-task" data-dt="${it.dateIso}" data-sid="${it.slotId}" data-tid="${it.taskId}">
+              ${isLong ? `<button type="button" class="t-more" data-act="open-task-detail" data-dt="${it.dateIso}" data-sid="${it.slotId}" data-tid="${it.taskId}" data-sub="${esc(it.sub)}" data-time="${esc(it.time)}">Show more</button>` : ''}
+            </div>`
           : `<div class="m" style="margin-top:6px">${esc(it.note)}</div>`
         }
         <div class="tools" style="margin:10px 0 0">
@@ -1217,14 +1228,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   function buildGeminiPrompt() {
     const pg = (U && U.pg) || 'A';
     const cb = (U && U.cb) || 'A';
-    return `Extract the class schedule from this timetable image or PDF into a pure JSON array (no markdown fences, no commentary).
+    return `Extract the complete class schedule from this timetable image or PDF into a pure JSON array (no markdown fences, no commentary).
 My student details: Clinical Batch ${cb}, Practical Group ${pg}.
 Rules:
-1. Return an array of objects with exact keys: "date" (YYYY-MM-DD), "subject" (e.g. "Microbiology", "Pharmacology", "Pathology", "Medicine", "Community Medicine", "Forensic Medicine", "Surgery", "Obs & Gynae", "Paediatrics", "Ophthalmology", "ENT", or "Field Visit"), "time" (column time header like "9:00-10:00 am", "11:00-12:00 pm", "2:00-4:00 pm", "4:00-5:00 pm"), and "topic" (concise topic + competency code/faculty).
-2. If the department/subject name is written once in the top banner/title (e.g. "Department of Microbiology"), apply that subject to all rows unless a cell specifies another subject.
-3. Ignore notice issue dates in the header (like "Date: 24/11/2026"); only extract scheduled class dates.
-4. For practical/demonstration cells that specify "Batch A" or "Batch B" (or "Group A" / "Group B"), ONLY include cells matching Group ${pg} (or cells with no batch restriction) and skip the other batch.
-5. Watch column headers carefully even if columns are not in chronological order (e.g. 4:00-5:00 pm before 2:00-4:00 pm).`;
+1. Return an array of objects with exact keys: "date" (YYYY-MM-DD), "subject" (e.g. "Microbiology", "Pharmacology", "Pathology", "Medicine", "Community Medicine", "Forensic Medicine", "Surgery", "Obs & Gynae", "Paediatrics", "Ophthalmology", "ENT", or "Field Visit"), "time" (column time header like "9:00-10:00 am", "11:00-12:00 pm", "2:00-4:00 pm", "4:00-5:00 pm"), and "topic".
+2. For "topic", extract the ENTIRE verbatim text inside that cell without summarizing, shortening, or truncating a single word — include all topic titles, subtopics, competency codes, roll numbers, venues, and faculty names completely.
+3. If the department/subject name is written once in the top banner/title (e.g. "Department of Microbiology"), apply that subject to all rows unless a cell specifies another subject.
+4. Ignore notice issue dates in the header (like "Date: 24/11/2026"); only extract scheduled class dates.
+5. For practical/demonstration cells that specify "Batch A" or "Batch B" (or "Group A" / "Group B"), ONLY include cells matching Group ${pg} (or cells with no batch restriction) and skip the other batch.
+6. Watch column headers carefully even if columns are not in chronological order (e.g. 4:00-5:00 pm before 2:00-4:00 pm).`;
   }
 
   function matchSlotForImport(classDate, timeStr, subjectName) {
@@ -1520,14 +1532,47 @@ Rules:
                     </div>
                   </div>
                   <div style="margin-top:6px">
-                    <small>Topic / Agenda</small>
-                    <input type="text" value="${esc(it.topic)}" style="margin-top:3px" data-chg="imp-topic" data-idx="${idx}">
+                    <small>Full Topic / Agenda Description</small>
+                    <textarea class="imp-textarea" style="min-height:68px;margin-top:3px;font-family:inherit;font-size:13.5px" data-chg="imp-topic" data-idx="${idx}">${esc(it.topic)}</textarea>
                   </div>
                 </div>
               `).join('')}
               <button type="button" class="btn main" data-act="apply-import">✅ Add Selected Tasks to To-Do List</button>
             </div>
           ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTaskDetailModal() {
+    const root = $('#modal-root');
+    if (!root) return;
+    if (!TaskDetailModal.open) {
+      root.innerHTML = '';
+      return;
+    }
+    const classDt = TaskDetailModal.dt ? parseIso(TaskDetailModal.dt) : null;
+    const dateLabel = classDt && !isNaN(classDt.getTime())
+      ? classDt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+      : TaskDetailModal.dt;
+
+    root.innerHTML = `
+      <div class="modal-backdrop" data-act="close-task-detail-bg">
+        <div class="modal-box">
+          <div class="slot-hdr-row">
+            <div>
+              <div class="tm" style="color:var(--acc)">${esc(dateLabel)} ${TaskDetailModal.time ? `· ${esc(TaskDetailModal.time)}` : ''}</div>
+              <h3 style="font-size:19px">${esc(TaskDetailModal.sub || 'Task Description')}</h3>
+            </div>
+            <button type="button" class="t-btn" data-act="close-task-detail">✕</button>
+          </div>
+          <label for="td-modal-text">Complete Task / Topic Description</label>
+          <textarea id="td-modal-text" class="imp-textarea" style="min-height:150px;font-family:inherit;font-size:14.5px;line-height:1.5" data-chg="td-modal-text">${esc(TaskDetailModal.text)}</textarea>
+          <div class="tools" style="margin:12px 0 0">
+            <button type="button" class="btn main" style="margin-top:0" data-act="save-task-detail">Save Changes</button>
+            <button type="button" class="btn" style="flex:none;padding:0 16px" data-act="close-task-detail">Close</button>
+          </div>
         </div>
       </div>
     `;
@@ -1645,6 +1690,48 @@ Rules:
           save();
           refresh();
         }
+        break;
+      }
+      case 'open-task-detail': {
+        const { dt, sid, tid, sub, time } = btn.dataset;
+        const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+        const item = list.find(x => x.id === tid);
+        if (item) {
+          TaskDetailModal.open = true;
+          TaskDetailModal.dt = dt;
+          TaskDetailModal.sid = sid;
+          TaskDetailModal.tid = tid;
+          TaskDetailModal.sub = sub || '';
+          TaskDetailModal.time = time || '';
+          TaskDetailModal.text = item.text || '';
+          renderTaskDetailModal();
+        }
+        break;
+      }
+      case 'close-task-detail':
+        TaskDetailModal.open = false;
+        renderTaskDetailModal();
+        break;
+      case 'close-task-detail-bg':
+        if (e.target === btn) {
+          TaskDetailModal.open = false;
+          renderTaskDetailModal();
+        }
+        break;
+      case 'save-task-detail': {
+        const { dt, sid, tid, text } = TaskDetailModal;
+        const list = (U.tasks[dt] && U.tasks[dt][sid]) || [];
+        const item = list.find(x => x.id === tid);
+        const clean = String(text || '').trim();
+        if (item && clean) {
+          item.text = clean;
+          item.ts = Date.now();
+          save();
+          toast('Task updated');
+        }
+        TaskDetailModal.open = false;
+        renderTaskDetailModal();
+        refresh();
         break;
       }
       case 'mark-slot': {
@@ -2210,6 +2297,9 @@ Rules:
         if (Importer.items[idx]) Importer.items[idx].topic = el.value;
         break;
       }
+      case 'td-modal-text':
+        TaskDetailModal.text = el.value;
+        break;
       case 'import-file': {
         const file = el.files && el.files[0];
         if (!file) return;
@@ -2244,6 +2334,10 @@ Rules:
     if (!e.target) return;
     const chg = e.target.dataset.chg;
     if (chg === 'imp-json-text') Importer.jsonText = e.target.value;
+    else if (chg === 'imp-topic') {
+      const idx = parseInt(e.target.dataset.idx, 10);
+      if (Importer.items[idx]) Importer.items[idx].topic = e.target.value;
+    } else if (chg === 'td-modal-text') TaskDetailModal.text = e.target.value;
     else if (chg === 'gf-title') GoalForm.title = e.target.value;
     else if (chg === 'gf-ms') GoalForm.milestones = e.target.value;
   });
