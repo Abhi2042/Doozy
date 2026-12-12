@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Doozy — Daily Study &amp; Class Prep Partner</title>
-<meta name="description" content="Doozy: 1-day-advance MBBS class prep to-do list, multi-task agenda planner, and backlog tracker.">
+<meta name="description" content="Doozy: 1-day-advance MBBS class prep to-do list, YPT-style weekly 24-hour timetable, and backlog tracker.">
 <meta name="theme-color" content="#12b8b8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -89,8 +89,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 label{display:block;font-size:13px;font-weight:700;margin-top:12px}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
 .prep-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.03em;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
-.nav-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:800;background:var(--bad);color:#fff;vertical-align:middle}
-nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,640px);padding:6px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);display:flex;gap:3px;z-index:20}
+.nav-badge{display:inline-block;margin-left:3px;padding:1px 5px;border-radius:99px;font-size:9.5px;font-weight:800;background:var(--bad);color:#fff;vertical-align:middle}
+nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(98%,640px);padding:6px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);display:flex;gap:3px;z-index:20}
 nav[hidden]{display:none}
 nav button{flex:1;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:11px;padding:4px 2px;cursor:pointer}
 nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:3px}
@@ -101,22 +101,35 @@ nav button[data-v="over"]:before{content:"▥"}
 nav button[data-v="backlog"]:before{content:"📋"}
 nav button[data-v="set"]:before{content:"⚙"}
 nav button.on{background:var(--acc);color:#071022}
-/* 24h Timetable styles */
-.tl24-bar{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:18px;margin:8px 0 4px}
-.tl24-seg{border-radius:4px;background:color-mix(in srgb,var(--line) 80%,var(--bg));cursor:pointer;transition:transform .1s}
-.tl24-seg.sel{outline:2px solid var(--ink);outline-offset:1px}
-.tl24-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:12px}
-.tl24-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+/* YPT-Style Weekly 24h Timetable Grid */
+.ypt-wrap{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;margin-top:12px}
+.ypt-hdr{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,var(--card));position:sticky;top:0;z-index:5}
+.ypt-hdr-mo{font-size:10px;font-weight:800;color:var(--mut);display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.04em}
+.ypt-day-col{border:0;background:transparent;color:var(--ink);padding:8px 2px;text-align:center;cursor:pointer;font-family:inherit;border-left:1px solid color-mix(in srgb,var(--line) 65%,transparent);transition:.12s}
+.ypt-day-col .d-lbl{display:block;font-size:10.5px;font-weight:700;color:var(--mut)}
+.ypt-day-col .d-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;margin-top:2px}
+.ypt-day-col.today .d-lbl{color:var(--acc)}
+.ypt-day-col.today .d-num{border:1.5px solid var(--acc);color:var(--acc)}
+.ypt-day-col.sel{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.ypt-day-col.sel .d-num{background:var(--acc);color:#071022}
+.ypt-scroll{max-height:540px;overflow-y:auto;position:relative;scroll-behavior:smooth}
+.ypt-body{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));position:relative}
+.ypt-times{display:flex;flex-direction:column}
+.ypt-hr-lbl{height:44px;font-size:10px;font-weight:700;color:var(--mut);text-align:right;padding:2px 6px 0 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);user-select:none}
+.ypt-col{position:relative;border-left:1px solid color-mix(in srgb,var(--line) 65%,transparent);height:1056px}
+.ypt-col.sel{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.ypt-grid-cell{height:44px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer}
+.ypt-grid-cell:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ypt-block{position:absolute;left:2px;right:2px;border-radius:7px;padding:3px 4px;color:#fff;font-size:10px;font-weight:800;line-height:1.15;overflow:hidden;cursor:pointer;box-shadow:0 2px 6px #0003;display:flex;flex-direction:column;justify-content:flex-start;z-index:2;border:1px solid rgba(255,255,255,.18)}
+.ypt-block.sel{outline:2.5px solid var(--ink);outline-offset:1px;z-index:4}
+.ypt-block-sub{font-size:9px;font-weight:600;opacity:.88;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ypt-now-line{position:absolute;left:42px;right:0;height:2px;background:#f97316;z-index:6;pointer-events:none}
+.ypt-now-dot{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#f97316;transform:translateX(-50%)}
+.tl24-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .tl24-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--card));color:var(--ink);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .tl24-pill:active{transform:scale(.96)}
 .tl24-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.tl24-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
-@media(min-width:560px){.tl24-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.tl24-cell{border:1.5px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;background:color-mix(in srgb,var(--bg) 75%,var(--card));cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
-.tl24-cell.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
-.tl24-cell-hr{font-size:11px;font-weight:800;color:var(--mut)}
-.tl24-cell-lbl{font-size:11px;font-weight:700;line-height:1.2;word-break:break-word}
-.tl24-editor{margin-top:14px;padding:14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.tl24-editor{margin-top:12px;padding:14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 6%,var(--card))}
 .modal-backdrop{position:fixed;inset:0;background:rgba(8,14,27,.68);backdrop-filter:blur(6px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px}
 @media(min-width:600px){.modal-backdrop{align-items:center}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px 22px}}
 .modal-box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:20px;box-shadow:0 20px 60px #0007}
@@ -154,8 +167,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <path d="M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51" fill="none" stroke="url(#dz-grad)" stroke-width="7" stroke-linecap="round"/>
     <path d="M30 62 L34 66 L41 58" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M30 75 L34 79 L41 71" fill="none" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="48" y1="62" x2="73" y2='62' stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
-    <line x1="48" y1="75" x2="73" y2='75' stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="48" y1="62" x2="73" y2="62" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="48" y1="75" x2="73" y2="75" stroke="url(#dz-grad)" stroke-width="4.5" stroke-linecap="round"/>
     <path d="M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z" fill="url(#dz-grad)"/>
     <path d="M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z" fill="url(#dz-grad)"/>
   </svg>`;
@@ -214,7 +227,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     backlogSub: 'ALL',
     goals: [],
     goalFilterSub: 'ALL',
-    plan24: {},
+    weeklyPlan: {},
     examModeEnabled: false,
     prepDaysI: 3,
     prepDaysII: 3,
@@ -258,7 +271,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   const CustomSubForm = { open: false, sub: 'Pharmacology', customName: '', time: 'Evening Self-Study', firstTask: '' };
   const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
   const GoalForm = { open: false, sub: 'Pathology', title: '', targetDate: '', milestones: '' };
-  const Plan24State = { date: new Date(TOD.getFullYear(), TOD.getMonth(), TOD.getDate()), selHour: 21 };
+  const Plan24State = { selDow: TOD.getDay(), selHour: 18 };
   let toastTimer = null;
 
   function toast(msg) {
@@ -279,7 +292,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     u.deletedMeta = u.deletedMeta && typeof u.deletedMeta === 'object' ? u.deletedMeta : {};
     u.goals = Array.isArray(u.goals) ? u.goals : [];
     u.goalFilterSub = u.goalFilterSub || 'ALL';
-    u.plan24 = u.plan24 && typeof u.plan24 === 'object' ? u.plan24 : {};
+    u.weeklyPlan = u.weeklyPlan && typeof u.weeklyPlan === 'object' ? u.weeklyPlan : {};
     Object.entries(u.notes).forEach(([dk, dayNotes]) => {
       if (!dayNotes || typeof dayNotes !== 'object') return;
       Object.entries(dayNotes).forEach(([sid, txt]) => {
@@ -701,18 +714,34 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     return h;
   }
 
-  // --- 24-HOUR TIMETABLE TAB ---
+  // --- YPT-STYLE RECURRING WEEKLY 24-HOUR TIMETABLE ---
+  const WEEKDAYS = [
+    { dow: 1, short: 'Mon', full: 'Monday' },
+    { dow: 2, short: 'Tue', full: 'Tuesday' },
+    { dow: 3, short: 'Wed', full: 'Wednesday' },
+    { dow: 4, short: 'Thu', full: 'Thursday' },
+    { dow: 5, short: 'Fri', full: 'Friday' },
+    { dow: 6, short: 'Sat', full: 'Saturday' },
+    { dow: 0, short: 'Sun', full: 'Sunday' }
+  ];
+
   const P24_TYPES = {
-    sleep: { label: 'Sleep', short: 'Sleep', cat: 'sleep', color: '#635bff', icon: '😴' },
-    classes: { label: 'Classes / Posting', short: 'Classes / Posting', cat: 'classes', color: '#0ea5e9', icon: '🎓' },
-    recreation: { label: 'Recreation / Rest', short: 'Recreation / Rest', cat: 'recreation', color: '#f59e0b', icon: '🎮' },
-    meals: { label: 'Meals & Routine', short: 'Meals & Routine', cat: 'routine', color: '#64748b', icon: '🍽️' },
-    qbank: { label: 'QBank / MCQs', short: 'QBank', cat: 'study', color: '#10b981', icon: '⚡' },
-    revision: { label: 'Active Revision', short: 'Revision', cat: 'study', color: '#14b8b8', icon: '🔁' },
-    patho: { label: 'Pathology', short: 'Patho', cat: 'study', color: '#d9467a', icon: '🔬' },
-    pharma: { label: 'Pharmacology', short: 'Pharma', cat: 'study', color: '#7c5cd6', icon: '💊' },
-    micro: { label: 'Microbiology', short: 'Micro', cat: 'study', color: '#2563eb', icon: '🦠' },
-    clinical: { label: 'Clinical / Final Yr', short: 'Clinical', cat: 'study', color: '#2f6fe0', icon: '🩺' }
+    sleep: { label: 'Sleep', short: 'Sleep', cat: 'sleep', color: '#4f46e5', icon: '😴' },
+    classes: { label: 'Classes / Posting', short: 'Classes', cat: 'classes', color: '#0284c7', icon: '🎓' },
+    recreation: { label: 'Recreation / Rest', short: 'Rest', cat: 'recreation', color: '#d97706', icon: '🎮' },
+    meals: { label: 'Meals & Routine', short: 'Routine', cat: 'routine', color: '#52525b', icon: '🍽️' },
+    patho: { label: 'Pathology', short: 'Pathology', cat: 'study', color: '#9333ea', icon: '🔬' },
+    pharma: { label: 'Pharmacology', short: 'Pharmacology', cat: 'study', color: '#ea580c', icon: '💊' },
+    micro: { label: 'Microbiology', short: 'Microbiology', cat: 'study', color: '#16a34a', icon: '🦠' },
+    medicine: { label: 'Medicine', short: 'Medicine', cat: 'study', color: '#db2777', icon: '🩺' },
+    surgery: { label: 'Surgery', short: 'Surgery', cat: 'study', color: '#0891b2', icon: '🔪' },
+    obsgynae: { label: 'Obs & Gynae', short: 'Gynae', cat: 'study', color: '#785548', icon: '🤰' },
+    ent: { label: 'ENT', short: 'ENT', cat: 'study', color: '#65a30d', icon: '👂' },
+    ophtha: { label: 'Ophthalmology', short: 'Ophtha', cat: 'study', color: '#2563eb', icon: '👁️' },
+    psm: { label: 'Community Med', short: 'PSM', cat: 'study', color: '#ca8a04', icon: '🏥' },
+    fmt: { label: 'Forensic Med', short: 'FMT', cat: 'study', color: '#475569', icon: '⚖️' },
+    paeds: { label: 'Paediatrics', short: 'Paeds', cat: 'study', color: '#059669', icon: '👶' },
+    qbank: { label: 'MCQ / QBank', short: 'MCQ', cat: 'study', color: '#1e293b', icon: '⚡' }
   };
 
   function hourLabel12(h) {
@@ -722,33 +751,48 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     return (h - 12) + ' PM';
   }
 
-  function default24Day(d) {
+  function defaultWeeklyDay(dow) {
     const slots = {};
     [0, 1, 2, 3, 4, 5, 6, 23].forEach(h => { slots[h] = { type: 'sleep', note: '' }; });
     [7, 8, 13, 20].forEach(h => { slots[h] = { type: 'meals', note: '' }; });
-    [17, 18].forEach(h => { slots[h] = { type: 'recreation', note: '' }; });
-    const w = d.getDay();
-    if (w !== 0) {
-      const classHours = (w >= 1 && w <= 5) ? [9, 10, 11, 12, 14, 15, 16] : [9, 10, 11, 12, 14, 15, 16];
-      classHours.forEach(h => { slots[h] = { type: 'classes', note: '' }; });
+    [17].forEach(h => { slots[h] = { type: 'recreation', note: '' }; });
+    if (dow !== 0) {
+      [9, 10, 11, 12, 14, 15, 16].forEach(h => { slots[h] = { type: 'classes', note: '' }; });
     }
     return slots;
   }
 
-  function get24Day(d) {
-    const dk = iso(d);
-    if (!U.plan24[dk]) {
-      U.plan24[dk] = default24Day(d);
+  function ensureWeeklyPlan() {
+    if (!U.weeklyPlan || typeof U.weeklyPlan !== 'object') {
+      U.weeklyPlan = {};
     }
-    return U.plan24[dk];
+    for (let dow = 0; dow < 7; dow++) {
+      if (!U.weeklyPlan[dow] || typeof U.weeklyPlan[dow] !== 'object') {
+        U.weeklyPlan[dow] = defaultWeeklyDay(dow);
+      }
+    }
+    return U.weeklyPlan;
+  }
+
+  function getCurrentWeekDates() {
+    const day = TOD.getDay();
+    const diffToMon = day === 0 ? -6 : 1 - day;
+    const mon = addDays(TOD, diffToMon);
+    const map = {};
+    WEEKDAYS.forEach((w, idx) => {
+      map[w.dow] = addDays(mon, idx);
+    });
+    return map;
   }
 
   function plan24View() {
-    const d = Plan24State.date;
-    const dk = iso(d);
-    const daySlots = get24Day(d);
+    const wp = ensureWeeklyPlan();
+    const weekDates = getCurrentWeekDates();
+    const selDow = Plan24State.selDow;
     const selH = Plan24State.selHour;
+    const daySlots = wp[selDow] || {};
     const curSlot = daySlots[selH] || { type: '', note: '' };
+    const selDayObj = WEEKDAYS.find(w => w.dow === selDow) || WEEKDAYS[0];
 
     let sleepH = 0, classH = 0, studyH = 0, recH = 0;
     for (let h = 0; h < 24; h++) {
@@ -761,30 +805,67 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       else if (cat === 'recreation') recH++;
     }
 
-    const barSegs = Array.from({ length: 24 }, (_, h) => {
-      const s = daySlots[h];
-      const meta = s && s.type ? P24_TYPES[s.type] : null;
-      const bg = meta ? meta.color : 'color-mix(in srgb, var(--line) 80%, var(--bg))';
-      return `<div class="tl24-seg ${h === selH ? 'sel' : ''}" style="background:${bg}" title="${hourLabel12(h)}: ${meta ? meta.label : 'Free'}" data-act="p24-sel" data-hr="${h}"></div>`;
-    }).join('');
+    const now = new Date();
+    const nowDow = now.getDay();
+    const nowTopPx = (now.getHours() + now.getMinutes() / 60) * 44;
+    const nowColIdx = WEEKDAYS.findIndex(w => w.dow === nowDow);
+    const dotLeftPct = ((nowColIdx + 0.5) / 7) * 100;
 
-    const quickPills = ['sleep', 'classes', 'recreation', 'qbank', 'patho', 'pharma', 'micro'].map(k => {
-      const m = P24_TYPES[k];
-      return `<button type="button" class="tl24-pill" data-act="p24-quick" data-type="${k}">
-        <span class="tl24-dot" style="background:${m.color}"></span>${m.icon} ${esc(m.short)}
+    const headerCols = WEEKDAYS.map(w => {
+      const dt = weekDates[w.dow];
+      const isToday = w.dow === nowDow;
+      const isSel = w.dow === selDow;
+      return `<button type="button" class="ypt-day-col ${isToday ? 'today' : ''} ${isSel ? 'sel' : ''}" data-act="p24-sel" data-dow="${w.dow}" data-hr="${selH}">
+        <span class="d-lbl">${w.short}</span>
+        <span class="d-num">${dt.getDate()}</span>
       </button>`;
     }).join('');
 
-    const gridCells = Array.from({ length: 24 }, (_, h) => {
-      const s = daySlots[h];
-      const meta = s && s.type ? P24_TYPES[s.type] : null;
-      const borderCol = h === selH ? 'var(--acc)' : (meta ? `color-mix(in srgb, ${meta.color} 55%, var(--line))` : 'var(--line)');
-      const bgCol = meta ? `color-mix(in srgb, ${meta.color} 14%, var(--card))` : 'color-mix(in srgb, var(--bg) 75%, var(--card))';
-      const txtCol = meta ? meta.color : 'var(--mut)';
-      return `<button type="button" class="tl24-cell ${h === selH ? 'sel' : ''}" style="border-color:${borderCol};background:${bgCol}" data-act="p24-sel" data-hr="${h}">
-        <span class="tl24-cell-hr">${hourLabel12(h)}</span>
-        <span class="tl24-cell-lbl" style="color:${txtCol}">${meta ? esc(meta.short) : '—'}</span>
-        ${s && s.note ? `<span style="font-size:9.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.note)}</span>` : ''}
+    const timeLabels = Array.from({ length: 24 }, (_, h) => {
+      const lbl = h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p';
+      return `<div class="ypt-hr-lbl">${lbl}</div>`;
+    }).join('');
+
+    const dayColumns = WEEKDAYS.map(w => {
+      const slots = wp[w.dow] || {};
+      const isColSel = w.dow === selDow;
+      const cells = Array.from({ length: 24 }, (_, h) => `<div class="ypt-grid-cell" data-act="p24-sel" data-dow="${w.dow}" data-hr="${h}"></div>`).join('');
+
+      const blocks = [];
+      let h = 0;
+      while (h < 24) {
+        const s = slots[h];
+        if (s && s.type && P24_TYPES[s.type]) {
+          let endH = h + 1;
+          while (
+            endH < 24 &&
+            slots[endH] &&
+            slots[endH].type === s.type &&
+            (slots[endH].note || '') === (s.note || '')
+          ) {
+            endH++;
+          }
+          const meta = P24_TYPES[s.type];
+          const topPx = h * 44 + 1;
+          const heightPx = (endH - h) * 44 - 2;
+          const isBlockSel = isColSel && selH >= h && selH < endH;
+          blocks.push(`<div class="ypt-block ${isBlockSel ? 'sel' : ''}" style="top:${topPx}px;height:${heightPx}px;background:${meta.color}" data-act="p24-sel" data-dow="${w.dow}" data-hr="${h}">
+            <span>${esc(meta.short)}</span>
+            ${s.note ? `<span class="ypt-block-sub">${esc(s.note)}</span>` : ''}
+          </div>`);
+          h = endH;
+        } else {
+          h++;
+        }
+      }
+
+      return `<div class="ypt-col ${isColSel ? 'sel' : ''}">${cells}${blocks.join('')}</div>`;
+    }).join('');
+
+    const quickPills = ['patho', 'pharma', 'micro', 'medicine', 'surgery', 'obsgynae', 'qbank', 'sleep', 'recreation'].map(k => {
+      const m = P24_TYPES[k];
+      return `<button type="button" class="tl24-pill" data-act="p24-quick" data-type="${k}">
+        <span class="tl24-dot" style="background:${m.color}"></span>${esc(m.short)}
       </button>`;
     }).join('');
 
@@ -792,45 +873,54 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       Object.entries(P24_TYPES).map(([k, m]) => `<option value="${k}" ${curSlot.type === k ? 'selected' : ''}>${m.icon} ${esc(m.label)}</option>`).join('');
 
     return `${brandHeader(false)}
-      <div class="nav" style="margin-top:4px">
-        <button type="button" class="ic" aria-label="Previous day" data-act="p24-go" data-n="-1">‹</button>
-        <div class="dt">
-          <b style="font-size:20px">${d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}</b><br>
-          <input type="date" value="${dk}" aria-label="Select 24h plan date" data-chg="p24-jump">
+      <div class="row">
+        <div>
+          <h1>Weekly Timetable</h1>
+          <small>Repeats automatically every Monday – Sunday</small>
         </div>
-        <button type="button" class="ic" aria-label="Next day" data-act="p24-go" data-n="1">›</button>
+        <span class="prep-badge">🔁 Every ${selDayObj.full}</span>
       </div>
 
-      <div class="card">
-        <div class="tl24-bar">${barSegs}</div>
-        <div class="tl24-scale"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+      <div class="tiles" style="margin:12px 0">
+        <div class="tile"><b style="color:#4f46e5">${sleepH}h</b><small>${selDayObj.short} Sleep</small></div>
+        <div class="tile"><b style="color:#0284c7">${classH}h</b><small>${selDayObj.short} Classes</small></div>
+        <div class="tile"><b style="color:var(--ok)">${studyH}h</b><small>${selDayObj.short} Study</small></div>
+        <div class="tile"><b style="color:#d97706">${recH}h</b><small>${selDayObj.short} Rest</small></div>
+      </div>
 
-        <div class="tiles" style="margin:10px 0 12px">
-          <div class="tile"><b style="color:#635bff">${sleepH}h</b><small>SLEEP</small></div>
-          <div class="tile"><b style="color:#0ea5e9">${classH}h</b><small>CLASSES</small></div>
-          <div class="tile"><b style="color:var(--ok)">${studyH}h</b><small>STUDY</small></div>
-          <div class="tile"><b style="color:#f59e0b">${recH}h</b><small>RECREATION</small></div>
+      <div class="ypt-wrap">
+        <div class="ypt-hdr">
+          <div class="ypt-hdr-mo">${TOD.toLocaleDateString('en-IN', { month: 'short' })}</div>
+          ${headerCols}
+        </div>
+        <div class="ypt-scroll" id="ypt-scroll-box">
+          <div class="ypt-body">
+            <div class="ypt-times">${timeLabels}</div>
+            ${dayColumns}
+            <div class="ypt-now-line" style="top:${nowTopPx}px">
+              <div class="ypt-now-dot" style="left:${dotLeftPct}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl24-editor">
+        <div class="row" style="align-items:center">
+          <div>
+            <div class="tm" style="color:var(--acc);margin-bottom:2px">EVERY ${selDayObj.full.toUpperCase()}</div>
+            <b style="font-size:17px">${hourLabel12(selH)} – ${hourLabel12((selH + 1) % 24)}</b>
+          </div>
+          <span class="chip ${curSlot.type ? 'safe' : 'new'}">${curSlot.type && P24_TYPES[curSlot.type] ? P24_TYPES[curSlot.type].short : 'Free'}</span>
         </div>
 
         <div class="tl24-pills">${quickPills}</div>
 
-        <div class="tl24-grid">${gridCells}</div>
-
-        <div class="tl24-editor">
-          <div class="row" style="align-items:center">
-            <div>
-              <div class="tm" style="color:var(--acc);margin-bottom:2px">SELECTED SLOT</div>
-              <b style="font-size:17px">${hourLabel12(selH)} – ${hourLabel12((selH + 1) % 24)}</b>
-            </div>
-            <span class="chip ${curSlot.type ? 'safe' : 'new'}">${curSlot.type && P24_TYPES[curSlot.type] ? P24_TYPES[curSlot.type].short : 'Open'}</span>
-          </div>
-          <select style="margin-top:10px" data-chg="p24-slot-type" data-hr="${selH}">${typeOpts}</select>
-          <input type="text" value="${esc(curSlot.note || '')}" placeholder="Optional focus note (e.g. Lights off by 11 PM, Cardio chapter)..." style="margin-top:8px" data-chg="p24-slot-note" data-hr="${selH}">
-        </div>
+        <select style="margin-top:8px" data-chg="p24-slot-type">${typeOpts}</select>
+        <input type="text" value="${esc(curSlot.note || '')}" placeholder="Location or tag (e.g. LIBRARY, Marrow QBank, Ward)..." style="margin-top:8px" data-chg="p24-slot-note">
 
         <div class="tools" style="margin-bottom:0">
-          <button type="button" class="btn" data-act="p24-reset">Reset Class &amp; Sleep</button>
-          <button type="button" class="btn" data-act="p24-copy-prev">Copy Previous Day</button>
+          <button type="button" class="btn" data-act="p24-copy-mon-sat">Copy ${selDayObj.short} → Mon–Sat</button>
+          <button type="button" class="btn" data-act="p24-reset-day">Reset ${selDayObj.short} Default</button>
         </div>
       </div>`;
   }
@@ -1191,33 +1281,6 @@ Rules:
     return items;
   }
 
-  function parseChatGptJsonInput(rawText) {
-    let cleaned = String(rawText || '').trim();
-    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-    const firstBracket = cleaned.indexOf('[');
-    const lastBracket = cleaned.lastIndexOf(']');
-    if (firstBracket >= 0 && lastBracket > firstBracket) {
-      cleaned = cleaned.slice(firstBracket, lastBracket + 1);
-    }
-    const parsed = JSON.parse(cleaned);
-    const rawEntries = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.classes) ? parsed.classes : (parsed && Array.isArray(parsed.schedule) ? parsed.schedule : null));
-    if (!rawEntries) throw new Error('Expected a JSON array of class objects.');
-    return normalizeImportedEntries(rawEntries);
-  }
-
-  function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const res = String(reader.result || '');
-        const commaIdx = res.indexOf(',');
-        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
   function parseJsonInput(rawText) {
     let cleaned = String(rawText || '').trim();
     cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
@@ -1335,7 +1398,6 @@ Rules:
           if (resp.ok) break;
           errBody = await resp.json().catch(() => ({}));
           lastErrorMsg = errBody?.error?.message || lastErrorMsg;
-          // Only retry without schema on 400 (schema unsupported by model)
           if (resp.status !== 400) break;
         }
         if (resp && resp.ok) break;
@@ -1665,44 +1727,58 @@ Rules:
         refresh();
         break;
       }
-      // --- 24H PLANNER ACTIONS ---
-      case 'p24-go': {
-        Plan24State.date = addDays(Plan24State.date, parseInt(btn.dataset.n, 10) || 0);
-        render();
-        break;
-      }
+      // --- 24H WEEKLY TIMETABLE ACTIONS ---
       case 'p24-sel': {
-        Plan24State.selHour = parseInt(btn.dataset.hr, 10) || 0;
+        if (btn.dataset.dow !== undefined) Plan24State.selDow = parseInt(btn.dataset.dow, 10);
+        if (btn.dataset.hr !== undefined) Plan24State.selHour = parseInt(btn.dataset.hr, 10);
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
         break;
       }
       case 'p24-quick': {
-        const dk = iso(Plan24State.date);
-        const daySlots = get24Day(Plan24State.date);
+        const wp = ensureWeeklyPlan();
+        const dow = Plan24State.selDow;
         const hr = Plan24State.selHour;
         const t = btn.dataset.type;
-        const curT = daySlots[hr] && daySlots[hr].type;
-        daySlots[hr] = { type: curT === t ? '' : t, note: (daySlots[hr] && daySlots[hr].note) || '' };
-        U.plan24[dk] = daySlots;
+        const curT = wp[dow][hr] && wp[dow][hr].type;
+        wp[dow][hr] = { type: curT === t ? '' : t, note: (wp[dow][hr] && wp[dow][hr].note) || '' };
         save();
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
         break;
       }
-      case 'p24-reset': {
-        const dk = iso(Plan24State.date);
-        U.plan24[dk] = default24Day(Plan24State.date);
+      case 'p24-copy-mon-sat': {
+        const wp = ensureWeeklyPlan();
+        const src = JSON.stringify(wp[Plan24State.selDow]);
+        [1, 2, 3, 4, 5, 6].forEach(d => {
+          wp[d] = JSON.parse(src);
+        });
         save();
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
-        toast('Reset to default Class & Sleep');
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
+        toast('Applied template to Monday – Saturday!');
         break;
       }
-      case 'p24-copy-prev': {
-        const prevD = addDays(Plan24State.date, -1);
-        const prevSlots = get24Day(prevD);
-        U.plan24[iso(Plan24State.date)] = JSON.parse(JSON.stringify(prevSlots));
+      case 'p24-reset-day': {
+        const wp = ensureWeeklyPlan();
+        const dow = Plan24State.selDow;
+        wp[dow] = defaultWeeklyDay(dow);
         save();
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
-        toast('Copied schedule from ' + fd(prevD));
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
+        toast('Reset day to default classes & sleep');
         break;
       }
       // --- LONG-TERM GOALS ACTIONS ---
@@ -1951,7 +2027,7 @@ Rules:
         U.customSlots = {};
         U.meta = {};
         U.goals = [];
-        U.plan24 = {};
+        U.weeklyPlan = {};
         armed = false;
         save();
         refresh();
@@ -1997,30 +2073,30 @@ Rules:
         save();
         if (view === 'backlog' || view === 'goals') refresh();
         break;
-      case 'p24-jump':
-        if (el.value) {
-          Plan24State.date = parseIso(el.value);
-          render();
-        }
-        break;
       case 'p24-slot-type': {
-        const dk = iso(Plan24State.date);
-        const daySlots = get24Day(Plan24State.date);
-        const hr = parseInt(el.dataset.hr, 10) || 0;
-        daySlots[hr] = { type: el.value, note: (daySlots[hr] && daySlots[hr].note) || '' };
-        U.plan24[dk] = daySlots;
+        const wp = ensureWeeklyPlan();
+        const dow = Plan24State.selDow;
+        const hr = Plan24State.selHour;
+        wp[dow][hr] = { type: el.value, note: (wp[dow][hr] && wp[dow][hr].note) || '' };
         save();
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
         break;
       }
       case 'p24-slot-note': {
-        const dk = iso(Plan24State.date);
-        const daySlots = get24Day(Plan24State.date);
-        const hr = parseInt(el.dataset.hr, 10) || 0;
-        daySlots[hr] = { type: (daySlots[hr] && daySlots[hr].type) || '', note: el.value.trim() };
-        U.plan24[dk] = daySlots;
+        const wp = ensureWeeklyPlan();
+        const dow = Plan24State.selDow;
+        const hr = Plan24State.selHour;
+        wp[dow][hr] = { type: (wp[dow][hr] && wp[dow][hr].type) || '', note: el.value.trim() };
         save();
+        const sb = $('#ypt-scroll-box');
+        const st = sb ? sb.scrollTop : 0;
         refresh();
+        const sbAfter = $('#ypt-scroll-box');
+        if (sbAfter) sbAfter.scrollTop = st;
         break;
       }
       case 'gf-sub':
