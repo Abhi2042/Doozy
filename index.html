@@ -11,6 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Doozy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link id="pwa-manifest" rel="manifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231b9cf0'/%3E%3Cstop offset='50%25' stop-color='%2312b8b8'/%3E%3Cstop offset='100%25' stop-color='%2314c373'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23f7f9fc'/%3E%3Cpath d='M52 14 H36 C25 14 18 21 18 32 V40 C18 46 23 50 29 50 C35 50 39 42 46 42 C53 42 57 52 63 52 C68 52 73 46 78 41 L92 27' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M30 62 L34 66 L41 58' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 75 L34 79 L41 71' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='48' y1='62' x2='73' y2='62' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='48' y1='75' x2='73' y2='75' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z' fill='url(%23g)'/%3E%3Cpath d='M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -2272,6 +2273,98 @@ Rules:
 
   theme();
   render();
+
+  // --- PROGRESSIVE WEB APP (MANIFEST + OFFLINE SERVICE WORKER) ---
+  (function initPWA() {
+    try {
+      const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
+        <defs><linearGradient id='g' x1='0%' y1='100%' x2='100%' y2='0%'>
+          <stop offset='0%' stop-color='%231b9cf0'/><stop offset='50%' stop-color='%2312b8b8'/><stop offset='100%' stop-color='%2314c373'/>
+        </linearGradient></defs>
+        <rect width='512' height='512' rx='112' fill='%23f7f9fc'/>
+        <g transform='translate(56,56) scale(4)'>
+          <path d='M52 14 H36 C25 14 18 21 18 32 V40 C18 46 23 50 29 50 C35 50 39 42 46 42 C53 42 57 52 63 52 C68 52 73 46 78 41 L92 27' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/>
+          <path d='M18 56 V70 C18 81 25 88 36 88 H68 C79 88 86 81 86 70 V51' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/>
+          <path d='M30 62 L34 66 L41 58' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/>
+          <path d='M30 75 L34 79 L41 71' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/>
+          <line x1='48' y1='62' x2='73' y2='62' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/>
+          <line x1='48' y1='75' x2='73' y2='75' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/>
+          <path d='M69 10 C69 18 71 20 79 20 C71 20 69 22 69 30 C69 22 67 20 59 20 C67 20 69 18 69 10 Z' fill='url(%23g)'/>
+          <path d='M81 6 C81 10 82 11 86 11 C82 11 81 12 81 16 C81 12 80 11 76 11 C80 11 81 10 81 6 Z' fill='url(%23g)'/>
+        </g>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml,' + iconSvg.replace(/\s+/g, ' ').trim();
+      const baseUrl = window.location.href.split('#')[0];
+
+      const manifest = {
+        id: baseUrl,
+        name: 'Doozy — Daily Study & Class Prep Partner',
+        short_name: 'Doozy',
+        description: '1-day-advance MBBS class prep to-do list, 24h planner, long-term goals, and backlog tracker.',
+        start_url: baseUrl,
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#f3f6fc',
+        theme_color: '#12b8b8',
+        categories: ['education', 'productivity', 'medical'],
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (manifestEl) {
+        manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      }
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'doozy-offline-v1';
+          const CORE_URLS = [${JSON.stringify(baseUrl)}];
+
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_URLS)).catch(() => {})
+            );
+            self.skipWaiting();
+          });
+
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+              )
+            );
+            self.clients.claim();
+          });
+
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            const url = new URL(event.request.url);
+            if (url.hostname.includes('generativelanguage.googleapis.com')) return;
+
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                const networkFetch = fetch(event.request).then((response) => {
+                  if (response && (response.status === 200 || response.type === 'opaque')) {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                  }
+                  return response;
+                }).catch(() => cached);
+                return cached || networkFetch;
+              })
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    } catch (e) {}
+  })();
 })();
 </script>
 </body>
