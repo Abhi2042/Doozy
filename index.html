@@ -330,6 +330,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   const CustomSubForm = { open: false, sub: 'Pharmacology', customName: '', time: 'Evening Self-Study', firstTask: '' };
   const GoalForm = { open: false, sub: 'Pharmacology', kind: 'Test / Exam', title: '', dueDate: '' };
   const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
+  const GoalImporter = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', sub: 'Pharmacology', kind: 'Test / Exam', title: '', dueDate: '', items: [] };
   const TaskDetail = { open: false, dt: '', sid: '', tid: '', text: '' };
   let toastTimer = null;
 
@@ -1235,8 +1236,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     const filtered = goals.filter(g => selSub === 'ALL' || g.sub === selSub);
 
     let h = `${brandHeader(false)}
-      <h1>Long-Term Goals</h1>
-      <small>Track subject tests, syllabus milestones, and exam targets</small>
+      <div class="row" style="align-items:center">
+        <div>
+          <h1>Long-Term Goals</h1>
+          <small>Track subject tests, syllabus milestones, and exam targets</small>
+        </div>
+        <button type="button" class="btn-scan" style="flex:none" data-act="open-goal-importer">📥 Import Syllabus</button>
+      </div>
 
       <div class="card" style="border:1.5px solid var(--acc)">
         <label for="goal-sub-filt" style="margin-top:0">Filter by Subject</label>
@@ -1763,6 +1769,141 @@ Rules:
     renderModals();
   }
 
+  // --- SYLLABUS IMPORTER FOR LONG-TERM GOALS ---
+  function buildSyllabusPrompt() {
+    return `Extract the test syllabus, chapters, topics, or competencies from this image or PDF into a pure JSON array of strings or objects (no markdown fences, no commentary).
+Rules:
+1. Return an array of objects with exact key "topic" (COMPLETE verbatim text of each chapter, subtopic, or competency item—do NOT shorten or truncate anything), or a simple JSON array of strings ["Topic 1", "Topic 2"].
+2. Preserve every distinct chapter, module, or bullet point as its own item in order.
+3. Ignore administrative headers, signatures, or page numbers; extract only the syllabus topics/chapters to study.`;
+  }
+
+  function parseSyllabusJsonInput(rawText) {
+    let cleaned = String(rawText || '').trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const firstBracket = cleaned.indexOf('[');
+    const lastBracket = cleaned.lastIndexOf(']');
+    if (firstBracket >= 0 && lastBracket > firstBracket) {
+      cleaned = cleaned.slice(firstBracket, lastBracket + 1);
+    }
+    const parsed = JSON.parse(cleaned);
+    const list = Array.isArray(parsed)
+      ? parsed
+      : (parsed && Array.isArray(parsed.topics) ? parsed.topics
+        : (parsed && Array.isArray(parsed.syllabus) ? parsed.syllabus
+          : (parsed && Array.isArray(parsed.milestones) ? parsed.milestones : null)));
+    if (!list) throw new Error('Expected a JSON array of syllabus topics.');
+    const out = [];
+    for (const row of list) {
+      const text = typeof row === 'string'
+        ? row.trim()
+        : row && typeof row === 'object'
+          ? String(row.topic || row.title || row.chapter || row.text || row.name || '').trim()
+          : '';
+      if (text) out.push({ checked: true, text });
+    }
+    return out;
+  }
+
+  async function extractSyllabusWithGemini(file) {
+    if (!file) return;
+    GoalImporter.busy = true;
+    GoalImporter.items = [];
+    GoalImporter.status = `Reading "${file.name}" with Gemini to extract syllabus topics...`;
+    renderModals();
+
+    try {
+      const apiKey = (U && U.geminiKey || '').trim().replace(/^["']|["']$/g, '');
+      if (!apiKey) {
+        throw new Error('Paste your free Gemini API key (from aistudio.google.com/apikey) in Settings → Gemini API Key first.');
+      }
+
+      const base64Data = await fileToBase64(file);
+      const mimeType = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/png');
+      const promptText = buildSyllabusPrompt();
+
+      const payloadWithSchema = {
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: promptText },
+            { inlineData: { mimeType, data: base64Data } }
+          ]
+        }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                topic: { type: 'STRING' }
+              },
+              required: ['topic']
+            }
+          }
+        }
+      };
+
+      const payloadPlain = {
+        contents: payloadWithSchema.contents
+      };
+
+      const { models, listError } = await discoverGeminiModels(apiKey);
+      if (listError?.error?.message && /API key not valid|API_KEY_INVALID/i.test(listError.error.message)) {
+        throw new Error('Invalid API key: Please copy a fresh key starting with AIza... from aistudio.google.com/apikey.');
+      }
+
+      let resp = null;
+      let errBody = {};
+      let lastErrorMsg = '';
+
+      for (const model of models) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        for (const bodyObj of [payloadWithSchema, payloadPlain]) {
+          resp = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj)
+          });
+          if (resp.ok) break;
+          errBody = await resp.json().catch(() => ({}));
+          lastErrorMsg = errBody?.error?.message || lastErrorMsg;
+          if (resp.status !== 400) break;
+        }
+        if (resp && resp.ok) break;
+        if (resp && (resp.status === 401 || resp.status === 403)) break;
+      }
+
+      if (!resp || !resp.ok) {
+        const apiMsg = errBody?.error?.message || lastErrorMsg || '';
+        if (resp?.status === 403 || /permission/i.test(apiMsg)) {
+          throw new Error(`Google API 403 Error: ${apiMsg || 'Permission denied.'} — Ensure you created this key at aistudio.google.com/apikey (not Firebase) and that "Generative Language API" is enabled.`);
+        }
+        throw new Error(apiMsg || `Gemini request failed (${resp ? resp.status : 'network error'}).`);
+      }
+
+      const result = await resp.json();
+      const parts = result?.candidates?.[0]?.content?.parts || [];
+      const rawJsonText = parts.map(p => p.text || '').join('\n').trim();
+      if (!rawJsonText) {
+        throw new Error('Gemini returned an empty response. Try a clearer image or use the Paste JSON tab.');
+      }
+      GoalImporter.jsonText = rawJsonText;
+      const matched = parseSyllabusJsonInput(rawJsonText);
+      GoalImporter.items = matched;
+      GoalImporter.status = matched.length
+        ? `✨ Extracted ${matched.length} syllabus topic${matched.length === 1 ? '' : 's'}. Review and save below:`
+        : 'Gemini read the file, but no syllabus items were found.';
+    } catch (err) {
+      GoalImporter.items = [];
+      GoalImporter.status = err && err.message ? err.message : 'Extraction failed. Check your Gemini API key in Settings or paste JSON manually.';
+    }
+
+    GoalImporter.busy = false;
+    renderModals();
+  }
+
   function renderModals() {
     const root = $('#modal-root');
     if (!root) return;
@@ -1783,6 +1924,94 @@ Rules:
               <button type="button" class="btn main" style="margin-top:0" data-act="save-task-detail">Save Changes</button>
               <button type="button" class="btn" data-act="close-task-detail">Close</button>
             </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (GoalImporter.open) {
+      const allSubs = Object.keys(SC);
+      const isAi = GoalImporter.tab === 'ai-scan';
+      root.innerHTML = `
+        <div class="modal-backdrop" data-act="close-goal-importer-bg">
+          <div class="modal-box">
+            <div class="slot-hdr-row">
+              <div>
+                <h3 style="font-size:19px">📥 Import Test Syllabus</h3>
+                <small>Set the subject &amp; title, then extract topics from Photo, PDF, or JSON.</small>
+              </div>
+              <button type="button" class="t-btn" data-act="close-goal-importer">✕</button>
+            </div>
+
+            <div class="scan-item" style="margin-top:12px">
+              <div class="two-col">
+                <div>
+                  <small>Subject</small>
+                  <select style="margin-top:3px" data-chg="gi-sub">
+                    ${allSubs.map(sub => `<option value="${esc(sub)}" ${GoalImporter.sub === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <small>Target Date (Optional)</small>
+                  <input type="date" value="${esc(GoalImporter.dueDate)}" style="width:100%;margin-top:3px" data-chg="gi-date">
+                </div>
+              </div>
+              <div style="margin-top:8px">
+                <small>Test / Goal Title</small>
+                <input type="text" value="${esc(GoalImporter.title)}" placeholder="e.g. PCT 1: General Pathology & Hematology" style="margin-top:3px" data-chg="gi-title">
+              </div>
+            </div>
+
+            <div class="seg" style="margin-top:12px">
+              <button type="button" class="${isAi ? 'on' : ''}" data-act="gi-tab" data-tab="ai-scan">✨ Gemini AI (Photo/PDF)</button>
+              <button type="button" class="${!isAi ? 'on' : ''}" data-act="gi-tab" data-tab="json-paste">📋 Paste / Upload JSON</button>
+            </div>
+
+            ${isAi ? `
+              <div style="margin-top:12px">
+                <label for="gi-ai-in" style="margin-top:0">Upload Syllabus Photo or PDF</label>
+                <small>Gemini extracts every topic, chapter, and competency verbatim into milestones for this goal.</small>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button type="button" class="btn main" style="margin-top:0" ${GoalImporter.busy ? 'disabled' : ''} data-act="trigger-gi-ai-file">${GoalImporter.busy ? '⏳ Gemini is reading syllabus...' : '📷 Choose Photo or PDF'}</button>
+                </div>
+                <input id="gi-ai-in" type="file" accept="image/*,application/pdf,.pdf" style="display:none" data-chg="gi-ai-file">
+                <div class="prompt-preview" style="margin-top:10px">
+                  ${(U && U.geminiKey) ? '🔑 Gemini API key configured — supports both images and PDFs natively.' : '💡 Tip: Paste your free Google AI Studio Gemini API key in <b>Settings</b> first.'}
+                </div>
+              </div>
+            ` : `
+              <div style="margin-top:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <b style="font-size:13px">Step 1: Copy prompt &amp; send with syllabus to Gemini</b>
+                  <button type="button" class="btn-scan" data-act="copy-gi-prompt">📋 Copy Prompt for Gemini</button>
+                </div>
+                <label for="gi-json-box" style="margin-top:12px">Step 2: Paste JSON list of topics (or upload .json)</label>
+                <textarea id="gi-json-box" class="imp-textarea" placeholder='[{"topic":"1. Cell Injury and Adaptation"},{"topic":"2. Inflammation and Repair"}]' data-chg="gi-json-text">${esc(GoalImporter.jsonText)}</textarea>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button type="button" class="btn main" style="margin-top:0" data-act="parse-gi-json">Parse &amp; Preview</button>
+                  <button type="button" class="btn" style="flex:none;padding:0 14px" data-act="trigger-gi-json-file">📂 .json file</button>
+                </div>
+                <input id="gi-json-file" type="file" accept=".json,application/json" style="display:none" data-chg="gi-json-file">
+              </div>
+            `}
+
+            ${GoalImporter.status ? `<div class="m" style="margin-top:12px;font-weight:700;color:var(--acc)">${esc(GoalImporter.status)}</div>` : ''}
+
+            ${GoalImporter.items.length > 0 ? `
+              <div style="margin-top:14px">
+                <b>Preview (${GoalImporter.items.filter(x => x.checked).length} of ${GoalImporter.items.length} topics selected)</b>
+                ${GoalImporter.items.map((it, idx) => `
+                  <div class="scan-item" style="padding:9px 11px;margin:7px 0">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <input type="checkbox" ${it.checked ? 'checked' : ''} data-chg="gi-chk" data-idx="${idx}">
+                      <input type="text" value="${esc(it.text)}" style="flex:1;padding:7px 10px;font-size:13.5px" data-chg="gi-topic" data-idx="${idx}">
+                    </div>
+                  </div>
+                `).join('')}
+                <button type="button" class="btn main" data-act="apply-goal-import">✅ Create Goal with Selected Topics</button>
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
@@ -2310,6 +2539,98 @@ Rules:
         }
         break;
       }
+      case 'open-goal-importer':
+        GoalImporter.open = true;
+        GoalImporter.status = '';
+        GoalImporter.items = [];
+        if (U.goalSubFilter && U.goalSubFilter !== 'ALL') GoalImporter.sub = U.goalSubFilter;
+        renderModals();
+        break;
+      case 'close-goal-importer':
+        GoalImporter.open = false;
+        renderModals();
+        break;
+      case 'close-goal-importer-bg':
+        if (e.target === btn) {
+          GoalImporter.open = false;
+          renderModals();
+        }
+        break;
+      case 'gi-tab':
+        GoalImporter.tab = btn.dataset.tab;
+        GoalImporter.status = '';
+        GoalImporter.items = [];
+        renderModals();
+        break;
+      case 'copy-gi-prompt': {
+        const prompt = buildSyllabusPrompt();
+        const ta = document.createElement('textarea');
+        ta.value = prompt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        ta.remove();
+        toast('Syllabus prompt copied!');
+        break;
+      }
+      case 'parse-gi-json': {
+        try {
+          const matched = parseSyllabusJsonInput(GoalImporter.jsonText);
+          GoalImporter.items = matched;
+          GoalImporter.status = matched.length
+            ? `Extracted ${matched.length} topic${matched.length === 1 ? '' : 's'}. Review and save:`
+            : 'No valid syllabus topics found in that JSON.';
+        } catch (err) {
+          GoalImporter.items = [];
+          GoalImporter.status = 'Invalid JSON format. Make sure you pasted a valid JSON array.';
+        }
+        renderModals();
+        break;
+      }
+      case 'trigger-gi-json-file': {
+        const inp = $('#gi-json-file');
+        if (inp) inp.click();
+        break;
+      }
+      case 'trigger-gi-ai-file': {
+        const inp = $('#gi-ai-in');
+        if (inp) inp.click();
+        break;
+      }
+      case 'apply-goal-import': {
+        const selected = GoalImporter.items.filter(x => x.checked && x.text.trim());
+        if (!selected.length) {
+          toast('Select at least one syllabus topic');
+          break;
+        }
+        const title = GoalImporter.title.trim() || `${GoalImporter.sub} Test Syllabus`;
+        if (!Array.isArray(U.goals)) U.goals = [];
+        const baseTs = Date.now().toString(36);
+        U.goals.unshift({
+          id: 'g_' + baseTs,
+          sub: GoalImporter.sub,
+          kind: GoalImporter.kind || 'Test / Exam',
+          title,
+          dueDate: GoalImporter.dueDate,
+          done: false,
+          milestones: selected.map((it, idx) => ({
+            id: `m_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+            text: it.text.trim(),
+            done: false
+          }))
+        });
+        GoalImporter.open = false;
+        GoalImporter.title = '';
+        GoalImporter.dueDate = '';
+        GoalImporter.items = [];
+        save();
+        renderModals();
+        refresh();
+        toast(`Created goal with ${selected.length} syllabus topic${selected.length === 1 ? '' : 's'}!`);
+        break;
+      }
       case 'open-importer':
         Importer.open = true;
         Importer.status = '';
@@ -2677,6 +2998,53 @@ Rules:
         if (Importer.items[idx]) Importer.items[idx].topic = el.value;
         break;
       }
+      case 'gi-sub':
+        GoalImporter.sub = el.value;
+        break;
+      case 'gi-date':
+        GoalImporter.dueDate = el.value;
+        break;
+      case 'gi-title':
+        GoalImporter.title = el.value;
+        break;
+      case 'gi-json-text':
+        GoalImporter.jsonText = el.value;
+        break;
+      case 'gi-json-file': {
+        const f = el.files && el.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          GoalImporter.jsonText = String(r.result || '');
+          try {
+            const matched = parseSyllabusJsonInput(GoalImporter.jsonText);
+            GoalImporter.items = matched;
+            GoalImporter.status = matched.length ? `Extracted ${matched.length} syllabus topics:` : 'No valid topics found.';
+          } catch (err) {
+            GoalImporter.items = [];
+            GoalImporter.status = 'Invalid JSON file.';
+          }
+          renderModals();
+        };
+        r.readAsText(f);
+        el.value = '';
+        break;
+      }
+      case 'gi-ai-file':
+        if (el.files && el.files[0]) extractSyllabusWithGemini(el.files[0]);
+        el.value = '';
+        break;
+      case 'gi-chk': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (GoalImporter.items[idx]) GoalImporter.items[idx].checked = !!el.checked;
+        renderModals();
+        break;
+      }
+      case 'gi-topic': {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (GoalImporter.items[idx]) GoalImporter.items[idx].text = el.value;
+        break;
+      }
       case 'import-file': {
         const file = el.files && el.files[0];
         if (!file) return;
@@ -2710,6 +3078,10 @@ Rules:
   document.addEventListener('input', e => {
     if (e.target && e.target.dataset.chg === 'imp-json-text') {
       Importer.jsonText = e.target.value;
+    } else if (e.target && e.target.dataset.chg === 'gi-json-text') {
+      GoalImporter.jsonText = e.target.value;
+    } else if (e.target && e.target.dataset.chg === 'gi-title') {
+      GoalImporter.title = e.target.value;
     } else if (e.target && e.target.dataset.chg === 'td-text') {
       TaskDetail.text = e.target.value;
     }
