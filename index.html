@@ -331,7 +331,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   const GoalForm = { open: false, sub: 'Pharmacology', kind: 'Test / Exam', title: '', dueDate: '' };
   const Importer = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', items: [] };
   const GoalImporter = { open: false, tab: 'ai-scan', busy: false, status: '', jsonText: '', sub: 'Pharmacology', kind: 'Test / Exam', title: '', dueDate: '', items: [] };
-  const TaskDetail = { open: false, dt: '', sid: '', tid: '', text: '' };
+  const TaskDetail = { open: false, kind: 'task', dt: '', sid: '', tid: '', gid: '', mid: '', text: '' };
   let toastTimer = null;
 
   function toast(msg) {
@@ -1311,13 +1311,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <small>${ms.length ? `${doneCount} of ${ms.length} milestones completed (${pct}%)` : (g.done ? 'Completed (100%)' : 'Add chapters or steps below to track %')}</small>
 
         <div class="agenda-box">
-          ${ms.length ? `<div class="goal-ms-list">${ms.map(m => `
+          ${ms.length ? `<div class="goal-ms-list">${ms.map(m => {
+            const isLong = String(m.text || '').length > 34;
+            return `
             <div class="goal-ms ${m.done ? 'done' : ''}">
               <input type="checkbox" ${m.done ? 'checked' : ''} data-chg="toggle-milestone" data-gid="${esc(g.id)}" data-mid="${esc(m.id)}">
               <input type="text" class="task-inp" value="${esc(m.text)}" data-chg="edit-milestone" data-gid="${esc(g.id)}" data-mid="${esc(m.id)}">
+              ${isLong ? `<button type="button" class="btn-more" data-act="show-ms-detail" data-gid="${esc(g.id)}" data-mid="${esc(m.id)}">Show more</button>` : ''}
               <button type="button" class="t-btn del" data-act="del-milestone" data-gid="${esc(g.id)}" data-mid="${esc(m.id)}">🗑</button>
             </div>
-          `).join('')}</div>` : ''}
+          `;
+          }).join('')}</div>` : ''}
           <div class="add-task-row">
             <input type="text" id="new-ms-${esc(g.id)}" data-enter-gid="${esc(g.id)}" placeholder="+ Add chapter, topic, or test step...">
             <button type="button" data-act="add-milestone" data-gid="${esc(g.id)}">+ Step</button>
@@ -1909,13 +1913,16 @@ Rules:
     if (!root) return;
 
     if (TaskDetail.open) {
+      const subLabel = TaskDetail.kind === 'milestone'
+        ? `Goal: ${esc(TaskDetail.dt)}`
+        : `Class Date: ${esc(TaskDetail.dt)}`;
       root.innerHTML = `
         <div class="modal-backdrop" data-act="close-task-detail-bg">
           <div class="modal-box">
             <div class="slot-hdr-row">
               <div>
-                <h3 style="font-size:18px">📝 Full Task Description</h3>
-                <small>Class Date: ${esc(TaskDetail.dt)}</small>
+                <h3 style="font-size:18px">📝 Full Topic / Task Description</h3>
+                <small>${subLabel}</small>
               </div>
               <button type="button" class="t-btn" data-act="close-task-detail">✕</button>
             </div>
@@ -2003,9 +2010,9 @@ Rules:
                 <b>Preview (${GoalImporter.items.filter(x => x.checked).length} of ${GoalImporter.items.length} topics selected)</b>
                 ${GoalImporter.items.map((it, idx) => `
                   <div class="scan-item" style="padding:9px 11px;margin:7px 0">
-                    <div style="display:flex;align-items:center;gap:8px">
-                      <input type="checkbox" ${it.checked ? 'checked' : ''} data-chg="gi-chk" data-idx="${idx}">
-                      <input type="text" value="${esc(it.text)}" style="flex:1;padding:7px 10px;font-size:13.5px" data-chg="gi-topic" data-idx="${idx}">
+                    <div style="display:flex;align-items:flex-start;gap:8px">
+                      <input type="checkbox" style="margin-top:6px" ${it.checked ? 'checked' : ''} data-chg="gi-chk" data-idx="${idx}">
+                      <textarea rows="2" style="flex:1;padding:7px 10px;font-size:13.5px;resize:vertical" data-chg="gi-topic" data-idx="${idx}">${esc(it.text)}</textarea>
                     </div>
                   </div>
                 `).join('')}
@@ -2209,9 +2216,25 @@ Rules:
         const item = list.find(x => x.id === tid);
         if (item) {
           TaskDetail.open = true;
+          TaskDetail.kind = 'task';
           TaskDetail.dt = dt;
           TaskDetail.sid = sid;
           TaskDetail.tid = tid;
+          TaskDetail.text = item.text;
+          renderModals();
+        }
+        break;
+      }
+      case 'show-ms-detail': {
+        const { gid, mid } = btn.dataset;
+        const g = (U.goals || []).find(x => x.id === gid);
+        const item = g && Array.isArray(g.milestones) ? g.milestones.find(x => x.id === mid) : null;
+        if (item) {
+          TaskDetail.open = true;
+          TaskDetail.kind = 'milestone';
+          TaskDetail.dt = g.title;
+          TaskDetail.gid = gid;
+          TaskDetail.mid = mid;
           TaskDetail.text = item.text;
           renderModals();
         }
@@ -2228,12 +2251,21 @@ Rules:
         }
         break;
       case 'save-task-detail': {
-        const list = (U.tasks[TaskDetail.dt] && U.tasks[TaskDetail.dt][TaskDetail.sid]) || [];
-        const item = list.find(x => x.id === TaskDetail.tid);
-        if (item && TaskDetail.text.trim()) {
-          item.text = TaskDetail.text.trim();
-          item.ts = Date.now();
-          save();
+        if (TaskDetail.kind === 'milestone') {
+          const g = (U.goals || []).find(x => x.id === TaskDetail.gid);
+          const item = g && Array.isArray(g.milestones) ? g.milestones.find(x => x.id === TaskDetail.mid) : null;
+          if (item && TaskDetail.text.trim()) {
+            item.text = TaskDetail.text.trim();
+            save();
+          }
+        } else {
+          const list = (U.tasks[TaskDetail.dt] && U.tasks[TaskDetail.dt][TaskDetail.sid]) || [];
+          const item = list.find(x => x.id === TaskDetail.tid);
+          if (item && TaskDetail.text.trim()) {
+            item.text = TaskDetail.text.trim();
+            item.ts = Date.now();
+            save();
+          }
         }
         TaskDetail.open = false;
         renderModals();
@@ -2908,6 +2940,7 @@ Rules:
           const m = g.milestones.find(x => x.id === mid);
           if (m) m.text = el.value.trim() || m.text;
           save();
+          refresh();
         }
         break;
       }
